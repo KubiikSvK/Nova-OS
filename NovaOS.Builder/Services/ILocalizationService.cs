@@ -9,7 +9,20 @@ public interface ILocalizationService
 
 public class LocalizationService : ILocalizationService
 {
-    private readonly ResourceLoader _loader = ResourceLoader.GetForViewIndependentUse();
+    private readonly ResourceLoader _loader;
+
+    public LocalizationService()
+    {
+        // Use the default resource map; fall back to "Resources" map name.
+        try
+        {
+            _loader = ResourceLoader.GetForViewIndependentUse();
+        }
+        catch
+        {
+            _loader = new ResourceLoader("Resources");
+        }
+    }
 
     public string GetString(string key)
     {

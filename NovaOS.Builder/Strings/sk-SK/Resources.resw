@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -154,6 +154,12 @@
   </data>
   <data name="LabelChecksum.Text" xml:space="preserve">
     <value>Kontrolný súčet (SHA-256)</value>
+  </data>
+  <data name="LabelAvailableEditions.Text" xml:space="preserve">
+    <value>Dostupné edície</value>
+  </data>
+  <data name="LabelChecksumStatus.Text" xml:space="preserve">
+    <value>Stav kontrolného súčtu</value>
   </data>
   <data name="ValueNotVerified.Text" xml:space="preserve">
     <value>Neoverené</value>
@@ -363,4 +369,133 @@
   <data name="ValidationNoConfig.Message" xml:space="preserve"><value>Pred pokračovaním vyberte predvoľbu konfigurácie.</value></data>
   <data name="ValidationNoOutput.Title" xml:space="preserve"><value>Nastavenia výstupu sú povinné</value></data>
   <data name="ValidationNoOutput.Message" xml:space="preserve"><value>Pred pokračovaním nakonfigurujte nastavenia výstupu.</value></data>
+  <data name="PresetPureMinimalDesc.Text" xml:space="preserve"><value>Maximálna odozva, nulový šum na pozadí, telemetria odstránená.</value></data>
+  <data name="PresetDeveloperCore.Text" xml:space="preserve"><value>Vývojárske jadro</value></data>
+  <data name="PresetDeveloperCoreDesc.Text" xml:space="preserve"><value>WSL2, Hyper-V a vývojárske nástroje predinštalované.</value></data>
+  <data name="PresetWorkstationPro.Text" xml:space="preserve"><value>Workstation Pro</value></data>
+  <data name="PresetWorkstationProDesc.Text" xml:space="preserve"><value>Vyvážená správa napájania, plná kompatibilita s hardvérom.</value></data>
+  <data name="PlaceholderMediaSource.PlaceholderText" xml:space="preserve"><value>Vyberte ISO inštalačného média Windows 11 alebo pripojenú jednotku...</value></data>
+  <data name="LabelWindowsSource.Text" xml:space="preserve">
+    <value>Zdroj Windows</value>
+  </data>
+  <data name="LabelGpuVram.Text" xml:space="preserve">
+    <value>GPU VRAM</value>
+  </data>
+  <data name="LabelBuildEngine.Text" xml:space="preserve">
+    <value>Build engine</value>
+  </data>
+  <data name="LabelTarget.Text" xml:space="preserve">
+    <value>Cieľ</value>
+  </data>
+  <data name="LabelConfig.Text" xml:space="preserve">
+    <value>Konfigurácia</value>
+  </data>
+  <data name="LabelSelectedProfile.Text" xml:space="preserve">
+    <value>Vybraný profil</value>
+  </data>
+  <data name="WizardCompletionIntro.Text" xml:space="preserve">
+    <value>Súhrn projektu a pripravenosť.</value>
+  </data>
+  <data name="CardDeploymentTarget.Text" xml:space="preserve">
+    <value>Cieľ nasadenia a výstup</value>
+  </data>
+  <data name="ButtonGenerateImage.Content" xml:space="preserve">
+    <value>Generovať obraz</value>
+  </data>
+  <data name="LabelRam.Text" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="ButtonEditConfig.Content" xml:space="preserve">
+    <value>Upraviť konfiguráciu</value>
+  </data>
+  <data name="LabelBios.Text" xml:space="preserve">
+    <value>BIOS</value>
+  </data>
+  <data name="LabelGpu.Text" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="ButtonDownload.Content" xml:space="preserve">
+    <value>Stiahnuť</value>
+  </data>
+  <data name="LabelCpu.Text" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="DashboardHeroTitle.Text" xml:space="preserve">
+    <value>NØVA OS</value>
+  </data>
+  <data name="LabelOutputLocation.Text" xml:space="preserve">
+    <value>Umiestnenie výstupu</value>
+  </data>
+  <data name="NavWizard.Content" xml:space="preserve">
+    <value>Spustiť konfiguráciu</value>
+  </data>
+  <data name="ButtonReturnDashboard.Content" xml:space="preserve">
+    <value>Späť na prehľad</value>
+  </data>
+  <data name="ButtonNewProject.Content" xml:space="preserve">
+    <value>Nový projekt</value>
+  </data>
+  <data name="LabelSourceIntegrity.Text" xml:space="preserve">
+    <value>Integrita zdroja</value>
+  </data>
+  <data name="LabelEditionArch.Text" xml:space="preserve">
+    <value>Edícia / Architektúra</value>
+  </data>
+  <data name="LabelSource.Text" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="LabelOutputFileName.Text" xml:space="preserve">
+    <value>Názov výstupného súboru</value>
+  </data>
+  <data name="LabelCoresThreads.Text" xml:space="preserve">
+    <value>Jadrá / Vlákna</value>
+  </data>
+  <data name="LabelSecureBoot.Text" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="LabelDefender.Text" xml:space="preserve">
+    <value>Defender</value>
+  </data>
+  <data name="ButtonLoadReleases.Content" xml:space="preserve">
+    <value>Načítať vydania</value>
+  </data>
+  <data name="LabelBuildReadiness.Text" xml:space="preserve">
+    <value>Pripravenosť buildu</value>
+  </data>
+  <data name="ButtonBrowse.Content" xml:space="preserve">
+    <value>Prehľadávať...</value>
+  </data>
+  <data name="LabelFirewall.Text" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="ButtonCancelDownload.Content" xml:space="preserve">
+    <value>Zrušiť</value>
+  </data>
+  <data name="LabelStorage.Text" xml:space="preserve">
+    <value>Úložisko</value>
+  </data>
+  <data name="WizardCompletionTitle.Text" xml:space="preserve">
+    <value>Dokončenie</value>
+  </data>
+  <data name="LabelTpm.Text" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="LabelCpuUsage.Text" xml:space="preserve">
+    <value>Využitie CPU</value>
+  </data>
+  <data name="WizardStepTitle.Text" xml:space="preserve">
+    <value>Krok 1 z 4</value>
+  </data>
+  <data name="LabelOs.Text" xml:space="preserve">
+    <value>OS</value>
+  </data>
+  <data name="WindowsDownloadTitle.Text" xml:space="preserve">
+    <value>Stiahnutie Windows (oficiálny Microsoft)</value>
+  </data>
+  <data name="LabelHost.Text" xml:space="preserve">
+    <value>Hostiteľ</value>
+  </data>
+  <data name="PlaceholderDestinationIso.PlaceholderText" xml:space="preserve">
+    <value>Cesta k cieľovému ISO</value>
+  </data>
 </root>

@@ -11,19 +11,19 @@
 
             <!-- Page Header -->
             <StackPanel Spacing="6">
-                <TextBlock Text="Build ISO" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
-                <TextBlock Text="Package your configured NØVA OS image into a bootable installation media."
+                <TextBlock x:Uid="BuildIsoPageTitle" Text="Build ISO" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                <TextBlock x:Uid="BuildIsoPageIntro" Text="Package your configured NØVA OS image into a bootable installation media."
                            FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
             </StackPanel>
 
             <!-- Output Settings Card -->
             <Border Style="{StaticResource NovaCardStyle}">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="Deployment Target &amp; Output" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+                    <TextBlock x:Uid="CardDeploymentTarget" Text="Deployment Target &amp; Output" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
                     <Grid ColumnDefinitions="*, *" ColumnSpacing="20">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Volume Label" FontSize="12" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelVolumeLabel" Text="Volume Label" FontSize="12" Foreground="#888888" />
                             <TextBox Text="{x:Bind ViewModel.VolumeLabel, Mode=TwoWay}"
                                      Background="{StaticResource GraphiteBlackBrush}"
                                      Foreground="{StaticResource SilverBrightBrush}"
@@ -31,7 +31,7 @@
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Spacing="8">
-                            <TextBlock Text="Output File Name" FontSize="12" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelOutputFileName" Text="Output File Name" FontSize="12" Foreground="#888888" />
                             <TextBox Text="{x:Bind ViewModel.OutputFileName, Mode=TwoWay}"
                                      Background="{StaticResource GraphiteBlackBrush}"
                                      Foreground="{StaticResource SilverBrightBrush}"
@@ -40,13 +40,13 @@
                     </Grid>
 
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Destination Path" FontSize="12" Foreground="#888888" />
+                        <TextBlock x:Uid="LabelDestinationPath" Text="Destination Path" FontSize="12" Foreground="#888888" />
                         <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
                             <TextBox Text="{x:Bind ViewModel.OutputDirectory, Mode=TwoWay}"
                                      Background="{StaticResource GraphiteBlackBrush}"
                                      Foreground="{StaticResource SilverBrightBrush}"
                                      BorderBrush="{StaticResource GraphiteBorderBrush}" />
-                            <Button Grid.Column="1" Content="Browse..."
+                            <Button Grid.Column="1" x:Uid="ButtonBrowse" Content="Browse..."
                                     Background="{StaticResource GraphiteBlackBrush}"
                                     Foreground="{StaticResource SilverBrightBrush}"
                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
@@ -59,14 +59,14 @@
             <!-- Build Execution -->
             <Border Style="{StaticResource NovaCardStyle}">
                 <StackPanel Spacing="18">
-                    <TextBlock Text="Build Execution" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+                    <TextBlock x:Uid="CardBuildExecution" Text="Build Execution" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
                     <ProgressBar Value="{x:Bind ViewModel.Progress, Mode=OneWay}" Maximum="100" />
 
                     <Grid ColumnDefinitions="*, Auto">
                         <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
                                    VerticalAlignment="Center" FontSize="13" Foreground="#9E9E9E" />
-                        <Button Grid.Column="1" Content="Generate Image"
+                        <Button Grid.Column="1" x:Uid="ButtonGenerateImage" Content="Generate Image"
                                 Background="{StaticResource AccentVioletBrush}"
                                 Foreground="White"
                                 FontWeight="SemiBold"

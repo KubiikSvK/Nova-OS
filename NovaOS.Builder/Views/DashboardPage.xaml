@@ -13,7 +13,7 @@
             <!-- Hero Banner -->
             <Border Style="{StaticResource NovaCardStyle}" Padding="28,24">
                 <StackPanel Spacing="6">
-                    <TextBlock Text="NØVA OS" FontSize="26" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" CharacterSpacing="50" />
+                    <TextBlock x:Uid="DashboardHeroTitle" Text="NØVA OS" FontSize="26" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" CharacterSpacing="50" />
                     <TextBlock Text="{x:Bind ViewModel.Tagline, Mode=OneWay}" FontSize="15" Foreground="{StaticResource SilverMainBrush}" />
                     <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,12,0,0">
                         <Button x:Uid="ActionStartConfiguration" Content="Start Configuration" Click="StartConfiguration_Click" />
@@ -40,53 +40,53 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2">
-                            <TextBlock Text="CPU" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelCpu" Text="CPU" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.CpuModel, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2">
-                            <TextBlock Text="CPU Usage" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelCpuUsage" Text="CPU Usage" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.CpuUsageDisplay, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="0" Grid.Column="2" Spacing="2">
-                            <TextBlock Text="Cores / Threads" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelCoresThreads" Text="Cores / Threads" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.LogicalProcessors, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="0" Grid.Column="3" Spacing="2">
-                            <TextBlock Text="RAM" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelRam" Text="RAM" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.RamTotalDisplay, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2">
-                            <TextBlock Text="GPU" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelGpu" Text="GPU" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.GpuModels[0], Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2">
-                            <TextBlock Text="GPU VRAM" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelGpuVram" Text="GPU VRAM" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.GpuVramDisplay, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" Grid.Column="2" Spacing="2">
-                            <TextBlock Text="OS" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelOs" Text="OS" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.OsVersion, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" Grid.Column="3" Spacing="2">
-                            <TextBlock Text="BIOS" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelBios" Text="BIOS" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.BiosManufacturer, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" TextWrapping="Wrap" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="2" Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Defender" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelDefender" Text="Defender" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.DefenderStatus, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="2" Grid.Column="1" Spacing="2">
-                            <TextBlock Text="Firewall" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelFirewall" Text="Firewall" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.FirewallStatus, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="2" Grid.Column="2" Spacing="2">
-                            <TextBlock Text="TPM" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelTpm" Text="TPM" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.TpmVersion, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="2" Grid.Column="3" Spacing="2">
-                            <TextBlock Text="Secure Boot" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelSecureBoot" Text="Secure Boot" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostSystem.SecureBootEnabled, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                     </Grid>
@@ -135,27 +135,27 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Host" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelHost" Text="Host" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.HostReadiness, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2">
-                            <TextBlock Text="Target" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelTarget" Text="Target" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.TargetReadiness, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="0" Grid.Column="2" Spacing="2">
-                            <TextBlock Text="Source" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelSource" Text="Source" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.SourceReadiness, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Config" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelConfig" Text="Config" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.ConfigReadiness, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2">
-                            <TextBlock Text="Storage" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelStorage" Text="Storage" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.StorageReadiness, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" Grid.Column="2" Spacing="2">
-                            <TextBlock Text="Build Engine" FontSize="11" Foreground="#888888" />
+                            <TextBlock x:Uid="LabelBuildEngine" Text="Build Engine" FontSize="11" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.BuildEngineReadiness, Mode=OneWay}" FontSize="13" FontWeight="Medium" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                     </Grid>

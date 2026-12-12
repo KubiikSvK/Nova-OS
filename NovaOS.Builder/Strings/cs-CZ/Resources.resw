@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -154,6 +154,12 @@
   </data>
   <data name="LabelChecksum.Text" xml:space="preserve">
     <value>Kontrolní součet (SHA-256)</value>
+  </data>
+  <data name="LabelChecksumStatus.Text" xml:space="preserve">
+    <value>Stav kontrolního součtu</value>
+  </data>
+  <data name="LabelAvailableEditions.Text" xml:space="preserve">
+    <value>Dostupné edice</value>
   </data>
   <data name="ValueNotVerified.Text" xml:space="preserve">
     <value>Neověřeno</value>
@@ -363,4 +369,133 @@
   <data name="ValidationNoConfig.Message" xml:space="preserve"><value>Před pokračováním vyberte předvolbu konfigurace.</value></data>
   <data name="ValidationNoOutput.Title" xml:space="preserve"><value>Nastavení výstupu je povinné</value></data>
   <data name="ValidationNoOutput.Message" xml:space="preserve"><value>Před pokračováním nakonfigurujte nastavení výstupu.</value></data>
+  <data name="PresetPureMinimalDesc.Text" xml:space="preserve"><value>Maximální odezva, nulový šum na pozadí, telemetrie odstraněna.</value></data>
+  <data name="PresetDeveloperCore.Text" xml:space="preserve"><value>Vývojářské jádro</value></data>
+  <data name="PresetDeveloperCoreDesc.Text" xml:space="preserve"><value>WSL2, Hyper-V a vývojářské nástroje předinstalovány.</value></data>
+  <data name="PresetWorkstationPro.Text" xml:space="preserve"><value>Workstation Pro</value></data>
+  <data name="PresetWorkstationProDesc.Text" xml:space="preserve"><value>Vyvážená správa napájení, plná kompatibilita s hardwarem.</value></data>
+  <data name="PlaceholderMediaSource.PlaceholderText" xml:space="preserve"><value>Vyberte ISO instalačního média Windows 11 nebo připojenou jednotku...</value></data>
+  <data name="LabelWindowsSource.Text" xml:space="preserve">
+    <value>Zdroj Windows</value>
+  </data>
+  <data name="LabelGpuVram.Text" xml:space="preserve">
+    <value>GPU VRAM</value>
+  </data>
+  <data name="LabelBuildEngine.Text" xml:space="preserve">
+    <value>Build engine</value>
+  </data>
+  <data name="LabelTarget.Text" xml:space="preserve">
+    <value>Cíl</value>
+  </data>
+  <data name="LabelConfig.Text" xml:space="preserve">
+    <value>Konfigurace</value>
+  </data>
+  <data name="LabelSelectedProfile.Text" xml:space="preserve">
+    <value>Vybraný profil</value>
+  </data>
+  <data name="WizardCompletionIntro.Text" xml:space="preserve">
+    <value>Souhrn projektu a připravenost.</value>
+  </data>
+  <data name="CardDeploymentTarget.Text" xml:space="preserve">
+    <value>Cíl nasazení a výstup</value>
+  </data>
+  <data name="ButtonGenerateImage.Content" xml:space="preserve">
+    <value>Generovat obraz</value>
+  </data>
+  <data name="LabelRam.Text" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="ButtonEditConfig.Content" xml:space="preserve">
+    <value>Upravit konfiguraci</value>
+  </data>
+  <data name="LabelBios.Text" xml:space="preserve">
+    <value>BIOS</value>
+  </data>
+  <data name="LabelGpu.Text" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="ButtonDownload.Content" xml:space="preserve">
+    <value>Stáhnout</value>
+  </data>
+  <data name="LabelCpu.Text" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="DashboardHeroTitle.Text" xml:space="preserve">
+    <value>NØVA OS</value>
+  </data>
+  <data name="LabelOutputLocation.Text" xml:space="preserve">
+    <value>Umístění výstupu</value>
+  </data>
+  <data name="NavWizard.Content" xml:space="preserve">
+    <value>Spustit konfiguraci</value>
+  </data>
+  <data name="ButtonReturnDashboard.Content" xml:space="preserve">
+    <value>Zpět na přehled</value>
+  </data>
+  <data name="ButtonNewProject.Content" xml:space="preserve">
+    <value>Nový projekt</value>
+  </data>
+  <data name="LabelSourceIntegrity.Text" xml:space="preserve">
+    <value>Integrita zdroje</value>
+  </data>
+  <data name="LabelEditionArch.Text" xml:space="preserve">
+    <value>Edice / Architektura</value>
+  </data>
+  <data name="LabelSource.Text" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="LabelOutputFileName.Text" xml:space="preserve">
+    <value>Název výstupního souboru</value>
+  </data>
+  <data name="LabelCoresThreads.Text" xml:space="preserve">
+    <value>Jádra / Vlákna</value>
+  </data>
+  <data name="LabelSecureBoot.Text" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="LabelDefender.Text" xml:space="preserve">
+    <value>Defender</value>
+  </data>
+  <data name="ButtonLoadReleases.Content" xml:space="preserve">
+    <value>Načíst vydání</value>
+  </data>
+  <data name="LabelBuildReadiness.Text" xml:space="preserve">
+    <value>Připravenost buildu</value>
+  </data>
+  <data name="ButtonBrowse.Content" xml:space="preserve">
+    <value>Procházet...</value>
+  </data>
+  <data name="LabelFirewall.Text" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="ButtonCancelDownload.Content" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="LabelStorage.Text" xml:space="preserve">
+    <value>Úložiště</value>
+  </data>
+  <data name="WizardCompletionTitle.Text" xml:space="preserve">
+    <value>Dokončení</value>
+  </data>
+  <data name="LabelTpm.Text" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="LabelCpuUsage.Text" xml:space="preserve">
+    <value>Využití CPU</value>
+  </data>
+  <data name="WizardStepTitle.Text" xml:space="preserve">
+    <value>Krok 1 z 4</value>
+  </data>
+  <data name="LabelOs.Text" xml:space="preserve">
+    <value>OS</value>
+  </data>
+  <data name="WindowsDownloadTitle.Text" xml:space="preserve">
+    <value>Stažení Windows (oficiální Microsoft)</value>
+  </data>
+  <data name="LabelHost.Text" xml:space="preserve">
+    <value>Hostitel</value>
+  </data>
+  <data name="PlaceholderDestinationIso.PlaceholderText" xml:space="preserve">
+    <value>Cesta k cílovému ISO</value>
+  </data>
 </root>

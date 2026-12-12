@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -154,6 +154,12 @@
   </data>
   <data name="LabelChecksum.Text" xml:space="preserve">
     <value>Checksum (SHA-256)</value>
+  </data>
+  <data name="LabelAvailableEditions.Text" xml:space="preserve">
+    <value>Available editions</value>
+  </data>
+  <data name="LabelChecksumStatus.Text" xml:space="preserve">
+    <value>Checksum status</value>
   </data>
   <data name="ValueNotVerified.Text" xml:space="preserve">
     <value>Not verified</value>
@@ -381,4 +387,127 @@
   <data name="ValidationNoConfig.Message" xml:space="preserve"><value>Please select a configuration preset before continuing.</value></data>
   <data name="ValidationNoOutput.Title" xml:space="preserve"><value>Output Settings Required</value></data>
   <data name="ValidationNoOutput.Message" xml:space="preserve"><value>Please configure output settings before continuing.</value></data>
+  <data name="LabelWindowsSource.Text" xml:space="preserve">
+    <value>Windows Source</value>
+  </data>
+  <data name="LabelGpuVram.Text" xml:space="preserve">
+    <value>GPU VRAM</value>
+  </data>
+  <data name="LabelBuildEngine.Text" xml:space="preserve">
+    <value>Build Engine</value>
+  </data>
+  <data name="LabelTarget.Text" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="LabelConfig.Text" xml:space="preserve">
+    <value>Config</value>
+  </data>
+  <data name="LabelSelectedProfile.Text" xml:space="preserve">
+    <value>Selected Profile</value>
+  </data>
+  <data name="WizardCompletionIntro.Text" xml:space="preserve">
+    <value>Project summary and readiness.</value>
+  </data>
+  <data name="CardDeploymentTarget.Text" xml:space="preserve">
+    <value>Deployment Target &amp; Output</value>
+  </data>
+  <data name="ButtonGenerateImage.Content" xml:space="preserve">
+    <value>Generate Image</value>
+  </data>
+  <data name="LabelRam.Text" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="ButtonEditConfig.Content" xml:space="preserve">
+    <value>Edit Configuration</value>
+  </data>
+  <data name="LabelBios.Text" xml:space="preserve">
+    <value>BIOS</value>
+  </data>
+  <data name="LabelGpu.Text" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="ButtonDownload.Content" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="LabelCpu.Text" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="DashboardHeroTitle.Text" xml:space="preserve">
+    <value>NØVA OS</value>
+  </data>
+  <data name="LabelOutputLocation.Text" xml:space="preserve">
+    <value>Output Location</value>
+  </data>
+  <data name="NavWizard.Content" xml:space="preserve">
+    <value>Start Configuration</value>
+  </data>
+  <data name="ButtonReturnDashboard.Content" xml:space="preserve">
+    <value>Return to Dashboard</value>
+  </data>
+  <data name="ButtonNewProject.Content" xml:space="preserve">
+    <value>New Project</value>
+  </data>
+  <data name="LabelSourceIntegrity.Text" xml:space="preserve">
+    <value>Source Integrity</value>
+  </data>
+  <data name="LabelEditionArch.Text" xml:space="preserve">
+    <value>Edition / Architecture</value>
+  </data>
+  <data name="LabelSource.Text" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="LabelOutputFileName.Text" xml:space="preserve">
+    <value>Output File Name</value>
+  </data>
+  <data name="LabelCoresThreads.Text" xml:space="preserve">
+    <value>Cores / Threads</value>
+  </data>
+  <data name="LabelSecureBoot.Text" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="LabelDefender.Text" xml:space="preserve">
+    <value>Defender</value>
+  </data>
+  <data name="ButtonLoadReleases.Content" xml:space="preserve">
+    <value>Load releases</value>
+  </data>
+  <data name="LabelBuildReadiness.Text" xml:space="preserve">
+    <value>Build Readiness</value>
+  </data>
+  <data name="ButtonBrowse.Content" xml:space="preserve">
+    <value>Browse...</value>
+  </data>
+  <data name="LabelFirewall.Text" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="ButtonCancelDownload.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="LabelStorage.Text" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="WizardCompletionTitle.Text" xml:space="preserve">
+    <value>Completion</value>
+  </data>
+  <data name="LabelTpm.Text" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="LabelCpuUsage.Text" xml:space="preserve">
+    <value>CPU Usage</value>
+  </data>
+  <data name="WizardStepTitle.Text" xml:space="preserve">
+    <value>Step 1 of 4</value>
+  </data>
+  <data name="LabelOs.Text" xml:space="preserve">
+    <value>OS</value>
+  </data>
+  <data name="WindowsDownloadTitle.Text" xml:space="preserve">
+    <value>Windows Download (Official Microsoft)</value>
+  </data>
+  <data name="LabelHost.Text" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="PlaceholderDestinationIso.PlaceholderText" xml:space="preserve">
+    <value>Destination ISO path</value>
+  </data>
 </root>

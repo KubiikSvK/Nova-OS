@@ -29,43 +29,33 @@ public class WindowsImageInspector : IWindowsImageInspector
             result.Warnings.Add($"SHA-256 failed: {ex.Message}");
         }
 
-        // If ISO, mount via PowerShell (Mount-DiskImage) and find install.wim/esd
         string workPath = isoOrWimPath;
         string? mountPoint = null;
         bool mounted = false;
-        if (isoOrWimPath.EndsWith(".iso", StringComparison.OrdinalIgnoreCase))
+        try
         {
-            try
+            if (isoOrWimPath.EndsWith(".iso", StringComparison.OrdinalIgnoreCase))
             {
-                var drive = await RunPowerShellAsync($"(Mount-DiskImage -ImagePath '{isoOrWimPath}' -PassThru | Get-Volume).DriveLetter");
+                var drive = await RunPowerShellAsync($"(Mount-DiskImage -ImagePath '{isoOrWimPath.Replace("'", "''")}' -PassThru | Get-Volume).DriveLetter", ct);
                 drive = drive.Trim();
                 if (!string.IsNullOrEmpty(drive))
                 {
                     mountPoint = drive + ":\\";
                     mounted = true;
-                    // find install.wim or install.esd
-                    var found = await RunPowerShellAsync($"Get-ChildItem -Path '{mountPoint}sources' -Filter 'install.*' | Select-Object -First 1 -ExpandProperty FullName");
-                    found = found.Trim();
-                    if (File.Exists(found)) workPath = found;
+                    var found = await RunPowerShellAsync($"Get-ChildItem -Path '{mountPoint}sources' -Filter 'install.wim' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName; Get-ChildItem -Path '{mountPoint}sources' -Filter 'install.esd' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName", ct);
+                    found = found.Trim().Split('\n').FirstOrDefault(x => File.Exists(x.Trim()))?.Trim();
+                    if (!string.IsNullOrEmpty(found) && File.Exists(found)) workPath = found;
                 }
             }
-            catch (Exception ex)
+
+            if (!File.Exists(workPath))
             {
-                result.Warnings.Add($"ISO mount failed: {ex.Message}");
+                result.Error = "No install.wim/esd found.";
+                return result;
             }
-        }
+            result.ImageFilePath = workPath;
 
-        if (!File.Exists(workPath))
-        {
-            result.Error = "No install.wim/esd found.";
-            if (mounted && mountPoint != null) await DismountAsync(isoOrWimPath);
-            return result;
-        }
-        result.ImageFilePath = workPath;
-
-        // DISM Get-ImageInfo
-        try
-        {
+            // DISM Get-ImageInfo
             var psi = new ProcessStartInfo
             {
                 FileName = "dism.exe",
@@ -77,9 +67,13 @@ public class WindowsImageInspector : IWindowsImageInspector
             };
             using var p = Process.Start(psi)!;
             var output = await p.StandardOutput.ReadToEndAsync(ct);
+            var err = await p.StandardError.ReadToEndAsync(ct);
             await p.WaitForExitAsync(ct);
+            if (p.ExitCode != 0)
+            {
+                result.Warnings.Add($"DISM exited {p.ExitCode}: {err}");
+            }
 
-            // Parse indexes: blocks separated by blank lines containing "Index :"
             var blocks = output.Split(new[] { "\r\n\r\n", "\n\n" }, StringSplitOptions.RemoveEmptyEntries);
             foreach (var block in blocks)
             {
@@ -109,36 +103,71 @@ public class WindowsImageInspector : IWindowsImageInspector
                         if (parts.Length == 2)
                         {
                             var sz = parts[1].Trim();
-                            // parse "12345 bytes" or "12,345 bytes"
                             var num = new string(sz.Where(c => char.IsDigit(c)).ToArray());
                             if (long.TryParse(num, out var b)) idx.SizeBytes = b;
                         }
                     }
+                    else if (t.StartsWith("Version", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var parts = t.Split(':', 2);
+                        if (parts.Length == 2) idx.Version = parts[1].Trim();
+                    }
+                    else if (t.StartsWith("Architecture", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var parts = t.Split(':', 2);
+                        if (parts.Length == 2) idx.Architecture = parts[1].Trim();
+                    }
                 }
-                if (idx.Index > 0) result.Indexes.Add(idx);
+                if (idx.Index > 0)
+                {
+                    idx.Edition = idx.Name;
+                    // Get detailed info per index for architecture/version if missing
+                    if (string.IsNullOrEmpty(idx.Architecture) || string.IsNullOrEmpty(idx.Version))
+                    {
+                        try
+                        {
+                            var detail = await RunPowerShellAsync($"dism.exe /Get-ImageInfo /ImageFile:\"{workPath}\" /Index:{idx.Index}", ct);
+                            foreach (var line in detail.Split('\n'))
+                            {
+                                var t = line.Trim();
+                                if (t.StartsWith("Architecture", StringComparison.OrdinalIgnoreCase) && string.IsNullOrEmpty(idx.Architecture))
+                                {
+                                    var parts = t.Split(':', 2);
+                                    if (parts.Length == 2) idx.Architecture = parts[1].Trim();
+                                }
+                                else if (t.StartsWith("Version", StringComparison.OrdinalIgnoreCase) && string.IsNullOrEmpty(idx.Version))
+                                {
+                                    var parts = t.Split(':', 2);
+                                    if (parts.Length == 2) idx.Version = parts[1].Trim();
+                                }
+                            }
+                        }
+                        catch { }
+                    }
+                    result.Indexes.Add(idx);
+                }
+            }
+
+            // Architecture detection from image metadata (not filename)
+            var archCandidate = result.Indexes.FirstOrDefault()?.Architecture;
+            if (!string.IsNullOrEmpty(archCandidate)) result.Architecture = archCandidate;
+            else result.Architecture = "Unknown";
+
+            if (result.Indexes.Count > 0) result.Success = true;
+            // Build/version from image metadata, not first edition name
+            result.Build = result.Indexes.FirstOrDefault()?.Version ?? "Unknown";
+        }
+        finally
+        {
+            if (mounted && mountPoint != null)
+            {
+                try { await RunPowerShellAsync($"Dismount-DiskImage -ImagePath '{isoOrWimPath.Replace("'", "''")}'", CancellationToken.None); } catch { }
             }
         }
-        catch (Exception ex)
-        {
-            result.Warnings.Add($"DISM inspection failed: {ex.Message}");
-        }
-
-        // Architecture/build via registry of mounted image not available offline; leave as Unknown unless detected from name
-        if (result.Indexes.Count > 0)
-        {
-            result.Success = true;
-        }
-
-        if (mounted && mountPoint != null) await DismountAsync(isoOrWimPath);
         return result;
     }
 
-    private static async Task DismountAsync(string isoPath)
-    {
-        try { await RunPowerShellAsync($"Dismount-DiskImage -ImagePath '{isoPath}'"); } catch { }
-    }
-
-    private static async Task<string> RunPowerShellAsync(string command)
+    private static async Task<string> RunPowerShellAsync(string command, CancellationToken ct)
     {
         var psi = new ProcessStartInfo
         {
@@ -150,8 +179,8 @@ public class WindowsImageInspector : IWindowsImageInspector
             CreateNoWindow = true
         };
         using var p = Process.Start(psi)!;
-        var output = await p.StandardOutput.ReadToEndAsync();
-        await p.WaitForExitAsync();
+        var output = await p.StandardOutput.ReadToEndAsync(ct);
+        await p.WaitForExitAsync(ct);
         return output;
     }
 }

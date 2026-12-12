@@ -8,32 +8,32 @@
 
     <ScrollViewer Padding="36">
         <StackPanel Spacing="20" MaxWidth="800">
-            <TextBlock Text="Completion" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
-            <TextBlock Text="Project summary and readiness." FontSize="13" Foreground="#9E9E9E" />
+            <TextBlock x:Uid="WizardCompletionTitle" Text="Completion" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+            <TextBlock x:Uid="WizardCompletionIntro" Text="Project summary and readiness." FontSize="13" Foreground="#9E9E9E" />
 
             <Border Style="{StaticResource NovaCardStyle}">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Project Name" FontSize="11" Foreground="#888888" />
+                    <TextBlock x:Uid="LabelProjectName" Text="Project Name" FontSize="11" Foreground="#888888" />
                     <TextBlock x:Name="ProjectNameText" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                    <TextBlock Text="Windows Source" FontSize="11" Foreground="#888888" />
+                    <TextBlock x:Uid="LabelWindowsSource" Text="Windows Source" FontSize="11" Foreground="#888888" />
                     <TextBlock x:Name="SourceText" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                    <TextBlock Text="Edition / Architecture" FontSize="11" Foreground="#888888" />
+                    <TextBlock x:Uid="LabelEditionArch" Text="Edition / Architecture" FontSize="11" Foreground="#888888" />
                     <TextBlock x:Name="EditionArchText" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                    <TextBlock Text="Selected Profile" FontSize="11" Foreground="#888888" />
+                    <TextBlock x:Uid="LabelSelectedProfile" Text="Selected Profile" FontSize="11" Foreground="#888888" />
                     <TextBlock x:Name="ProfileText" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                    <TextBlock Text="Source Integrity" FontSize="11" Foreground="#888888" />
+                    <TextBlock x:Uid="LabelSourceIntegrity" Text="Source Integrity" FontSize="11" Foreground="#888888" />
                     <TextBlock x:Name="IntegrityText" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                    <TextBlock Text="Output Location" FontSize="11" Foreground="#888888" />
+                    <TextBlock x:Uid="LabelOutputLocation" Text="Output Location" FontSize="11" Foreground="#888888" />
                     <TextBlock x:Name="OutputText" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                    <TextBlock Text="Build Readiness" FontSize="11" Foreground="#888888" />
+                    <TextBlock x:Uid="LabelBuildReadiness" Text="Build Readiness" FontSize="11" Foreground="#888888" />
                     <TextBlock x:Name="ReadinessText" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
                 </StackPanel>
             </Border>
 
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <Button Content="Edit Configuration" Click="EditConfig_Click" />
-                <Button Content="New Project" Click="NewProject_Click" />
-                <Button Content="Return to Dashboard" Click="ReturnDashboard_Click" Style="{StaticResource AccentButtonStyle}" />
+                <Button x:Uid="ButtonEditConfig" Content="Edit Configuration" Click="EditConfig_Click" />
+                <Button x:Uid="ButtonNewProject" Content="New Project" Click="NewProject_Click" />
+                <Button x:Uid="ButtonReturnDashboard" Content="Return to Dashboard" Click="ReturnDashboard_Click" Style="{StaticResource AccentButtonStyle}" />
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

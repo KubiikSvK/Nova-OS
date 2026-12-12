@@ -11,15 +11,14 @@
 
             <!-- Page Header -->
             <StackPanel Spacing="6">
-                <TextBlock x:Uid="SourcePageTitle" Text="Windows Source" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
-                <TextBlock x:Uid="SourcePageIntro" Text="Specify a genuine, unmodified Microsoft Windows installation image or mounted media."
-                           FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                <TextBlock x:Uid="SourcePageTitle" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                <TextBlock x:Uid="SourcePageIntro" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
             </StackPanel>
 
             <!-- Media Selection Card -->
             <Border Style="{StaticResource NovaCardStyle}">
                 <StackPanel Spacing="18">
-                    <TextBlock x:Uid="CardMediaSource" Text="Installation Media Source" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+                    <TextBlock x:Uid="CardMediaSource" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
                     <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
                         <TextBox Text="{x:Bind ViewModel.SourcePath, Mode=TwoWay}"
@@ -27,7 +26,7 @@
                                  Foreground="{StaticResource SilverBrightBrush}"
                                  BorderBrush="{StaticResource GraphiteBorderBrush}"
                                  IsReadOnly="True" />
-                        <Button Grid.Column="1" Content="Browse Media..."
+                        <Button Grid.Column="1" x:Uid="BrowseMedia"
                                 Background="{StaticResource CosmicPurpleBrush}"
                                 Foreground="{StaticResource SilverBrightBrush}"
                                 BorderBrush="{StaticResource AccentVioletBrush}"
@@ -41,37 +40,40 @@
                 </StackPanel>
             </Border>
 
-            <!-- Image Inspection Details Placeholder -->
+            <!-- Image Inspection Details -->
             <Border Style="{StaticResource NovaCardStyle}">
                 <StackPanel Spacing="16">
-                    <TextBlock x:Uid="CardImageInspection" Text="Image Inspection &amp; Editions" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+                    <TextBlock x:Uid="CardImageInspection" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
                     <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto" RowSpacing="12" ColumnSpacing="20">
                         <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
-                            <TextBlock x:Uid="LabelDetectedArch" Text="Detected Architecture" FontSize="12" Foreground="#888888" />
-                            <TextBlock x:Uid="ValuePendingMedia" Text="Pending media selection" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="LabelDetectedArch" FontSize="12" Foreground="#888888" />
+                            <TextBlock Text="{x:Bind ViewModel.Architecture, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4">
-                            <TextBlock x:Uid="LabelBuildVersion" Text="Build Version" FontSize="12" Foreground="#888888" />
-                            <TextBlock x:Uid="ValuePendingMedia" Text="Pending media selection" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="LabelBuildVersion" FontSize="12" Foreground="#888888" />
+                            <TextBlock Text="{x:Bind ViewModel.Build, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4">
-                            <TextBlock x:Uid="LabelChecksum" Text="Checksum (SHA-256)" FontSize="12" Foreground="#888888" />
-                            <TextBlock x:Uid="ValueNotVerified" Text="Not verified" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="LabelChecksum" FontSize="12" Foreground="#888888" />
+                            <TextBlock Text="{x:Bind ViewModel.Sha256, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SilverBrightBrush}" TextWrapping="Wrap" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
-                            <TextBlock x:Uid="LabelCompression" Text="WIM/ESD Compression" FontSize="12" Foreground="#888888" />
-                            <TextBlock x:Uid="ValueUnknown" Text="Unknown" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="LabelChecksumStatus" FontSize="12" Foreground="#888888" />
+                            <TextBlock Text="{x:Bind ViewModel.ChecksumStatus, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                     </Grid>
 
-                    <Border Background="{StaticResource CosmicPurpleDarkBrush}" CornerRadius="6" Padding="14">
-                        <TextBlock x:Uid="NoticeSourceInspection" Text="Source image inspection will be activated in the next development phase once file analysis pipelines are verified."
-                                   FontStyle="Italic" FontSize="12" Foreground="#9E9E9E" />
-                    </Border>
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="LabelAvailableEditions" FontSize="12" Foreground="#888888" />
+                        <ComboBox ItemsSource="{x:Bind ViewModel.Editions, Mode=OneWay}"
+                                  SelectedItem="{x:Bind ViewModel.SelectedEdition, Mode=TwoWay}"
+                                  DisplayMemberPath="Name"
+                                  HorizontalAlignment="Stretch" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
 

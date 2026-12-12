@@ -20,6 +20,18 @@ public partial class WindowsSourceViewModel : ObservableObject
     [ObservableProperty] public partial bool IsInspecting { get; set; }
     [ObservableProperty] public partial string StatusMessage { get; set; } = string.Empty;
     [ObservableProperty] public partial WindowsSourceInspectionResult? LastResult { get; set; }
+    [ObservableProperty] public partial System.Collections.ObjectModel.ObservableCollection<WindowsImageIndexInfo> Editions { get; set; } = new();
+    [ObservableProperty] public partial WindowsImageIndexInfo? SelectedEdition { get; set; }
+
+    partial void OnSelectedEditionChanged(WindowsImageIndexInfo? value)
+    {
+        var project = _projectService.Current;
+        if (project != null && value != null)
+        {
+            project.Source.Edition = value.Name;
+            _ = _projectService.SaveCurrentAsync();
+        }
+    }
 
     public WindowsSourceViewModel(IWindowsImageInspector inspector, IProjectService projectService)
     {
@@ -58,13 +70,28 @@ public partial class WindowsSourceViewModel : ObservableObject
             Build = res.Build;
             ChecksumStatus = res.Sha256VerifiedAgainstReference ? "Verified" : "Calculated (not matched to reference)";
             StatusMessage = res.Success ? $"Found {res.Indexes.Count} image(s)." : (res.Error ?? "Inspection failed.");
-            // Save into current project
-            var project = _projectService.Current;
-            if (project != null)
+            Editions.Clear();
+            foreach (var idx in res.Indexes) Editions.Add(idx);
+            // Do not silently select index 1; restore from project if available
+            var proj = _projectService.Current;
+            if (proj != null && !string.IsNullOrEmpty(proj.Source.Edition))
             {
-                project.Source.IsoPath = p;
-                project.Source.IntegrityVerified = res.Sha256VerifiedAgainstReference;
-                project.Source.Sha256 = res.Sha256;
+                var restored = Editions.FirstOrDefault(e => e.Name == proj.Source.Edition);
+                if (restored != null) SelectedEdition = restored;
+            }
+            if (SelectedEdition == null && Editions.Count == 1)
+            {
+                SelectedEdition = Editions[0];
+            }
+            // Save into current project
+            var proj2 = _projectService.Current;
+            if (proj2 != null)
+            {
+                proj2.Source.IsoPath = p;
+                proj2.Source.IntegrityVerified = res.Sha256VerifiedAgainstReference;
+                proj2.Source.Sha256 = res.Sha256;
+                proj2.Source.Architecture = res.Architecture;
+                proj2.Source.WindowsVersion = res.Build;
                 await _projectService.SaveCurrentAsync();
             }
         }

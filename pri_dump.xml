@@ -1,0 +1,2085 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PriInfo>
+	<ResourceMap name="055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1" version="1.0" primary="true">
+		<Qualifiers>
+			<AlternateForm>LIGHTUNPLATED,UNPLATED</AlternateForm>
+			<Language>CS-CZ,EN-US,SK-SK</Language>
+			<Scale>200</Scale>
+			<TargetSize>24,48</TargetSize>
+		</Qualifiers>
+		<ResourceMapSubtree name="Files">
+			<NamedResource name="App.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/App.xbf">
+				<Candidate type="EmbeddedData">
+					<Base64Value>[Embedded Binary Data]</Base64Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="MainPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/MainPage.xbf">
+				<Candidate type="EmbeddedData">
+					<Base64Value>[Embedded Binary Data]</Base64Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="MainWindow.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/MainWindow.xbf">
+				<Candidate type="EmbeddedData">
+					<Base64Value>[Embedded Binary Data]</Base64Value>
+				</Candidate>
+			</NamedResource>
+			<ResourceMapSubtree name="Assets">
+				<NamedResource name="AppIcon.ico" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/AppIcon.ico">
+					<Candidate type="Path">
+						<Value>Assets\AppIcon.ico</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="LockScreenLogo.png" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/LockScreenLogo.png">
+					<Candidate qualifiers="Scale-200" isDefault="true" type="Path">
+						<Value>Assets\LockScreenLogo.scale-200.png</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="SplashScreen.png" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/SplashScreen.png">
+					<Candidate qualifiers="Scale-200" isDefault="true" type="Path">
+						<Value>Assets\SplashScreen.scale-200.png</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Square150x150Logo.png" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/Square150x150Logo.png">
+					<Candidate qualifiers="Scale-200" isDefault="true" type="Path">
+						<Value>Assets\Square150x150Logo.scale-200.png</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Square44x44Logo.png" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/Square44x44Logo.png">
+					<Candidate qualifiers="TargetSize-48, AlternateForm-LIGHTUNPLATED" type="Path">
+						<Value>Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png</Value>
+					</Candidate>
+					<Candidate qualifiers="TargetSize-24, AlternateForm-UNPLATED" type="Path">
+						<Value>Assets\Square44x44Logo.targetsize-24_altform-unplated.png</Value>
+					</Candidate>
+					<Candidate qualifiers="Scale-200" isDefault="true" type="Path">
+						<Value>Assets\Square44x44Logo.scale-200.png</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="StoreLogo.png" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/StoreLogo.png">
+					<Candidate type="Path">
+						<Value>Assets\StoreLogo.png</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Wide310x150Logo.png" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/Wide310x150Logo.png">
+					<Candidate qualifiers="Scale-200" isDefault="true" type="Path">
+						<Value>Assets\Wide310x150Logo.scale-200.png</Value>
+					</Candidate>
+				</NamedResource>
+				<ResourceMapSubtree name="Fonts">
+					<NamedResource name="Exo2Variable.ttf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/Fonts/Exo2Variable.ttf">
+						<Candidate type="Path">
+							<Value>Assets\Fonts\Exo2Variable.ttf</Value>
+						</Candidate>
+					</NamedResource>
+					<NamedResource name="OFL.txt" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Assets/Fonts/OFL.txt">
+						<Candidate type="Path">
+							<Value>Assets\Fonts\OFL.txt</Value>
+						</Candidate>
+					</NamedResource>
+				</ResourceMapSubtree>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="Styles">
+				<NamedResource name="ThemeResources.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Styles/ThemeResources.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="Views">
+				<NamedResource name="BuildConfigurationPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/BuildConfigurationPage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="BuildIsoPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/BuildIsoPage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="BuildWizardPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/BuildWizardPage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="DashboardPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/DashboardPage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="SettingsPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/SettingsPage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="WindowsDownloadPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/WindowsDownloadPage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="WindowsSourcePage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/WindowsSourcePage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="WizardCompletionPage.xbf" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Files/Views/WizardCompletionPage.xbf">
+					<Candidate type="EmbeddedData">
+						<Base64Value>[Embedded Binary Data]</Base64Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+		</ResourceMapSubtree>
+		<ResourceMapSubtree name="Resources">
+			<NamedResource name="ActionBuildHistory" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionBuildHistory">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>História zostavení</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Build History</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Historie sestavení</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ActionCreateUsb" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionCreateUsb">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Vytvoriť USB</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Create USB</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Vytvořit USB</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ActionDownloadWindows" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionDownloadWindows">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Stiahnuť Windows</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Download Windows</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Stáhnout Windows</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ActionNewProject" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionNewProject">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Nový projekt</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>New Project</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Nový projekt</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ActionRefreshSystem" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionRefreshSystem">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Obnoviť systém</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Refresh System</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Obnovit systém</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ActionResumeProject" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionResumeProject">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Pokračovať v projekte</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Resume Project</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Pokračovat v projektu</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ActionSettings" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionSettings">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Nastavenia</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Settings</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Nastavení</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ActionStartConfiguration" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ActionStartConfiguration">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Spustiť konfiguráciu</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Start Configuration</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Spustit konfiguraci</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="AppTitle" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/AppTitle">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>NØVA OS Builder</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>NØVA OS Builder</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>NØVA OS Builder</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="DashboardTaglineValue" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/DashboardTaglineValue">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Váš systém. Vaša skúsenosť.</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Your system. Your experience.</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Váš systém. Vaše zkušenost.</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="DefaultProjectName" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/DefaultProjectName">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>NØVA OS</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>NØVA OS</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>NØVA OS</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ProfileEveryday" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ProfileEveryday">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Bežné používanie</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Everyday Use</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Běžné používání</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ProfileGaming" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ProfileGaming">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Gaming</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Gaming</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Gaming</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="ProfileGamingStreaming" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ProfileGamingStreaming">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Gaming &amp; Streaming</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Gaming &amp; Streaming</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Gaming &amp; Streaming</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="StatusNotChecked" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusNotChecked">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Nekontrolované</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Not Checked</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Nekontrolováno</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="StatusNotConfigured" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusNotConfigured">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Nenakonfigurované</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Not Configured</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Nenakonfigurováno</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="StatusNotVerified" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusNotVerified">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Neoverené</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Not Verified</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Neověřeno</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="StatusReady" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusReady">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Pripravené</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Ready</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Připraveno</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="StatusUnavailable" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusUnavailable">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Nedostupné</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Unavailable</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Nedostupné</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="StatusVerified" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusVerified">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Overené</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Verified</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Ověřeno</Value>
+				</Candidate>
+			</NamedResource>
+			<NamedResource name="StatusWarning" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusWarning">
+				<Candidate qualifiers="Language-SK-SK" type="String">
+					<Value>Varovanie</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-EN-US" type="String">
+					<Value>Warning</Value>
+				</Candidate>
+				<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+					<Value>Varování</Value>
+				</Candidate>
+			</NamedResource>
+			<ResourceMapSubtree name="AboutCopyright">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/AboutCopyright/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>© 2026 NØVA OS Project. Všetky práva vyhradené.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>© 2026 NØVA OS Project. All rights reserved.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>© 2026 NØVA OS Project. Všechna práva vyhrazena.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="AboutDescription">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/AboutDescription/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Vytvorené na originálnych, neupravených inštalačných médiách Microsoft Windows. Navrhnuté pre zjednodušený, responzívny a nerušený zážitok z operačného systému.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Engineered on genuine, unmodified Microsoft Windows installation media. Designed to provide a streamlined, responsive, and distraction-free operating system experience.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Vytvořeno na originálních, neupravených instalačních médiích Microsoft Windows. Navrženo pro zjednodušený, responzivní a nerušený zážitek z operačního systému.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="AboutProductName">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/AboutProductName/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>NØVA OS Builder</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>NØVA OS Builder</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>NØVA OS Builder</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="AboutTagline">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/AboutTagline/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>"Your setup. Your experience."</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>"Your setup. Your experience."</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>"Your setup. Your experience."</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="AboutVersion">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/AboutVersion/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>v0.1.0-alpha (Míľnik 1)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>v0.1.0-alpha (Milestone 1)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>v0.1.0-alpha (Milník 1)</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="BeforeYouInstall">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/BeforeYouInstall/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pred inštaláciou</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Before You Install</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Před instalací</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="BrowseMedia">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/BrowseMedia/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Prehľadávať médiá...</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Browse Media...</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Procházet média...</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="BuildIsoPageIntro">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/BuildIsoPageIntro/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zabaľte nakonfigurovaný obraz NØVA OS do zavádzacieho inštalačného média.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Package your configured NØVA OS image into a bootable installation media.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zabalte nakonfigurovaný obraz NØVA OS do zaváděcího instalačního média.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="BuildIsoPageTitle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/BuildIsoPageTitle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zostaviť ISO</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Build ISO</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Sestavit ISO</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardAbout">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardAbout/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>O NØVA OS</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>About NØVA OS</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>O NØVA OS</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardAppPreferences">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardAppPreferences/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Predvoľby aplikácie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Application Preferences</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Předvolby aplikace</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardBuildExecution">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardBuildExecution/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Spustenie zostavenia</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Build Execution</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Spuštění sestavení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardConfigPreset">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardConfigPreset/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Predvoľba konfigurácie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Configuration Preset</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Předvolba konfigurace</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardImageInspection">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardImageInspection/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Image Inspection &amp; Editions</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Image Inspection &amp; Editions</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Image Inspection &amp; Editions</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardLanguage">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardLanguage/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Jazyk aplikácie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Jazyk aplikace</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Jazyk aplikace</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardMediaSource">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardMediaSource/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zdroj inštalačných médií</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Installation Media Source</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zdroj instalačních médií</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardNextSteps">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardNextSteps/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Ďalšie kroky</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Next Steps</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Další kroky</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardOptimizationPreset">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardOptimizationPreset/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Ako chcete počítač používať?</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>How do you want to use your computer?</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Jak chcete počítač používat?</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardOutputSettings">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardOutputSettings/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Deployment Target &amp; Output</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Deployment Target &amp; Output</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Deployment Target &amp; Output</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardProjectStatus">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardProjectStatus/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Stav projektu</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Project Status</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Stav projektu</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardRecentActivity">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardRecentActivity/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Nedávna aktivita</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Recent Activity</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Nedávná aktivita</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardSourceMedia">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardSourceMedia/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zdrojové médiá</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Source Media</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zdrojová média</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardTelemetryNoise">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardTelemetryNoise/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Súkromie a nastavenia systému</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Privacy and system settings</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Soukromí a nastavení systému</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="CardWorkspaceStorage">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/CardWorkspaceStorage/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Workspace &amp; Temporary Storage</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Workspace &amp; Temporary Storage</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Workspace &amp; Temporary Storage</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChangeButton">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChangeButton/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zmeniť...</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Change...</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Změnit...</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChecklistAccountAccess">
+				<NamedResource name="Description" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistAccountAccess/Description">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Uistite sa, že máte prístup k dôležitým účtom.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Make sure you have access to important accounts.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Ujistěte se, že máte přístup k důležitým účtům.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistAccountAccess/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zabezpečiť prístup k účtom</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Ensure account access</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zajistit přístup k účtům</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChecklistBackupData">
+				<NamedResource name="Description" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistBackupData/Description">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Uistite sa, že dôležité súbory sú zálohované pred inštaláciou.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Make sure important files are backed up before installation.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Ujistěte se, že důležité soubory jsou zálohovány před instalací.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistBackupData/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zálohovať osobné dáta</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Back up personal data</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zálohovat osobní data</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChecklistHardwareCompat">
+				<NamedResource name="Description" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistHardwareCompat/Description">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Overte, že CPU, RAM a úložisko spĺňajú požiadavky.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Verify that CPU, RAM and storage meet requirements.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Ověřte, že CPU, RAM a úložiště splňují požadavky.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistHardwareCompat/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Skontrolovať kompatibilitu hardvéru</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Check hardware compatibility</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zkontrolovat kompatibilitu hardware</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChecklistInstallUsb">
+				<NamedResource name="Description" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistInstallUsb/Description">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Majte pripravený USB disk pre zavádzacie médium.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Have a USB drive ready for boot media.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Mějte připravený USB disk pro zaváděcí médium.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistInstallUsb/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pripraviť inštalačné USB</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Prepare install USB</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Připravit instalační USB</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChecklistNetworkDrivers">
+				<NamedResource name="Description" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistNetworkDrivers/Description">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Stiahnite ovládače sieťového adaptéra pre cieľový hardvér.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Download network adapter drivers for target hardware.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Stáhněte ovladače síťového adaptéru pro cílový hardware.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistNetworkDrivers/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pripraviť sieťové ovládače</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Prepare network drivers</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Připravit síťové ovladače</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChecklistPowerConnected">
+				<NamedResource name="Description" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistPowerConnected/Description">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Udržujte počítač pripojený k spoľahlivému zdroju napájania.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Keep the computer connected to a reliable power source.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Udržujte počítač připojený k spolehlivému zdroji napájení.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistPowerConnected/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pripojiť napájanie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Connect power</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Připojit napájení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ChecklistWindowsLicense">
+				<NamedResource name="Description" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistWindowsLicense/Description">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Potvrďte, že je k dispozícii platná licencia Windows.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Confirm a valid Windows license is available.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Potvrďte, že je k dispozici platná licence Windows.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ChecklistWindowsLicense/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Overiť licenciu Windows</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Verify Windows license</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Ověřit licenci Windows</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ConfigPageIntro">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ConfigPageIntro/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Prispôsobte systémové komponenty, služby na pozadí a telemetriu pre nekompromisný výkon.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Tailor system components, background services, and telemetry for uncompromising performance.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Přizpůsobte systémové komponenty, služby na pozadí a telemetrii pro nekompromisní výkon.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ConfigPageTitle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ConfigPageTitle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Konfigurácia zostavenia</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Build Configuration</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Konfigurace sestavení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="DashboardArch">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/DashboardArch/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Architektúra: x64 / ARM64</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Architecture: x64 / ARM64</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Architektura: x64 / ARM64</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="DashboardBadge">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/DashboardBadge/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>BUILDER CORE</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>BUILDER CORE</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>BUILDER CORE</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="DashboardIntro">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/DashboardIntro/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Čistý základ Windows prispôsobený pre maximálnu odozvu, nulový neporiadok a nekompromisnú spoľahlivosť.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Clean Windows foundation customized for peak responsiveness, zero clutter, and uncompromising reliability.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Čistý základ Windows přizpůsobený pro maximální odezvu, nulový nepořádek a nekompromisní spolehlivost.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="DashboardTagline">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/DashboardTagline/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Your setup. Your experience.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Your setup. Your experience.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Your setup. Your experience.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="DashboardTitle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/DashboardTitle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>NØVA OS</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>NØVA OS</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>NØVA OS</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="GenerateButton">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/GenerateButton/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Vygenerovať obraz</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Generate Image</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Vygenerovat obraz</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="HostSystem">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/HostSystem/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Hostiteľský systém</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Host System</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Hostitelský systém</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="InfoGenuine">
+				<NamedResource name="Message" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/InfoGenuine/Message">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>NØVA OS vyžaduje neupravené inštalačné médium Windows 11 stiahnuté z oficiálneho zdroja spoločnosti Microsoft. Upravené inštalačné obrazy nie sú podporované, aby bola zachovaná stabilita a bezpečnosť výsledného systému.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>NØVA OS requires an unmodified Windows 11 (23H2/24H2) retail or enterprise source. Pre-tweaked or modified ISOs are rejected to guarantee system stability and security.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>NØVA OS vyžaduje neupravené instalační médium Windows 11 stažené z oficiálního zdroje Microsoftu. Upravené instalační obrazy nejsou podporovány, aby byla zachována stabilita a bezpečnost výsledného systému.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/InfoGenuine/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Požiadavka na originálny Windows</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Genuine Media Requirement</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Požadavek na originální Windows</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelActiveProfile">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelActiveProfile/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Aktívny profil</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Active Profile</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Aktivní profil</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelAvailableEditions">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelAvailableEditions/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Dostupné edície</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Available editions</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Dostupné edice</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelBuilderVersion">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelBuilderVersion/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Verzia buildera</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Builder Version</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Verze builderu</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelBuildVersion">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelBuildVersion/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Verzia zostavenia</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Build Version</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Verze sestavení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelChecksum">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelChecksum/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Kontrolný súčet (SHA-256)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Checksum (SHA-256)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Kontrolní součet (SHA-256)</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelChecksumStatus">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelChecksumStatus/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Stav kontrolného súčtu</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Checksum status</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Stav kontrolního součtu</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelComponentCacheDir">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelComponentCacheDir/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Adresár medzipamäte komponentov</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Component Cache Directory</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Adresář mezipaměti komponent</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelComponentTweaks">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelComponentTweaks/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Úpravy komponentov</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Component Tweaks</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Úpravy komponent</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelCompression">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelCompression/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Kompresia WIM/ESD</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>WIM/ESD Compression</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Komprese WIM/ESD</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelDestinationPath">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelDestinationPath/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Cieľová cesta</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Destination Path</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Cílová cesta</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelDetectedArch">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelDetectedArch/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zistená architektúra</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Detected Architecture</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zjištěná architektura</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelImageStatus">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelImageStatus/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Stav obrazu</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Image Status</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Stav obrazu</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelIntegrityCheck">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelIntegrityCheck/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Kontrola integrity</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Integrity Check</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Kontrola integrity</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelOutputFormat">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelOutputFormat/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Formát výstupu</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Output Format</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Formát výstupu</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelProjectName">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelProjectName/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Názov projektu</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Project Name</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Název projektu</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelSourceLocation">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelSourceLocation/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Umiestnenie zdroja</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Source Location</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Umístění zdroje</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelTargetBase">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelTargetBase/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Cieľová základňa</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Target Base</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Cílová základna</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelTelemetryNoise">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelTelemetryNoise/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Telemetry &amp; Noise</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Telemetry &amp; Noise</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Telemetry &amp; Noise</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelTempMountDir">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelTempMountDir/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Adresár pre dočasné pripojenie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Temporary Mount Directory</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Adresář pro dočasné připojení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LabelVolumeLabel">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LabelVolumeLabel/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Štítok zväzku</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Volume Label</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Štítek svazku</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="LanguageRestartHint">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/LanguageRestartHint/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Reštartujte aplikáciu pre použitie nového jazyka.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Restart the application to apply the new language.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Restartujte aplikaci pro použití nového jazyka.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NavBuild">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NavBuild/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zostaviť ISO</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Build ISO</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Sestavit ISO</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NavConfig">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NavConfig/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Konfigurácia zostavenia</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Build Configuration</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Konfigurace sestavení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NavDashboard">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NavDashboard/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Prehľad</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Dashboard</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Přehled</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NavPaneHeaderSubtitle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NavPaneHeaderSubtitle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>SYSTÉMOVÝ BUILDER</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>SYSTEM BUILDER</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>SYSTÉMOVÝ BUILDER</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NavPaneHeaderTitle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NavPaneHeaderTitle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>NØVA OS</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>NØVA OS</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>NØVA OS</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NavSource">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NavSource/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zdroj Windows</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Windows Source</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zdroj Windows</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NextStep1">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NextStep1/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>1. Pripojte alebo vyberte neupravené médiá Windows.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>1. Mount or select unmodified Windows media.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>1. Připojte nebo vyberte neupravená média Windows.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NextStep2">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NextStep2/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>2. Vyberte cieľovú edíciu a predvoľbu prispôsobenia.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>2. Select target edition and customization preset.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>2. Vyberte cílovou edici a předvolbu přizpůsobení.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NextStep3">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NextStep3/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>3. Vygenerujte vlastné inštalačné médium alebo ISO.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>3. Generate custom install medium or ISO.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>3. Vygenerujte vlastní instalační médium nebo ISO.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NextStepsIntro">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NextStepsIntro/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Na prípravu vlastného obrazu NØVA OS:</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>To prepare your custom NØVA OS image:</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Pro přípravu vlastního obrazu NØVA OS:</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NoticeConfigSerialization">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NoticeConfigSerialization/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Granulárny výber komponentov a správa vlastných pravidiel budú editovateľné po pripojení serializačnej služby konfigurácie.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Granular component selection and custom rule management will be editable once the configuration serialization service is connected.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Granulární výběr komponent a správa vlastních pravidel budou editovatelné po připojení serializační služby konfigurace.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NoticeGenuineMedia">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NoticeGenuineMedia/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Poznámka: Všetky operácie rešpektujú integritu originálneho zdroja Windows bez úpravy základných bezpečnostných binárnych súborov.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Notice: All operations respect genuine Windows source integrity without modifying core security binaries.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Poznámka: Všechny operace respektují integritu originálního zdroje Windows bez úpravy základních bezpečnostních binárních souborů.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NoticeIsoPipeline">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NoticeIsoPipeline/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Priame generovanie ISO a montážne pipeline DISM sú v míľniku 1 neaktívne podľa bezpečnostných pravidiel projektu.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Direct ISO generation and DISM mounting pipelines are inactive during milestone 1 according to project safety rules.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Přímé generování ISO a montážní pipeline DISM jsou v milníku 1 neaktivní podle bezpečnostních pravidel projektu.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="NoticeSourceInspection">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/NoticeSourceInspection/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Kontrola zdrojového obrazu bude aktivovaná v ďalšej fáze vývoja po overení analytických pipeline.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Source image inspection will be activated in the next development phase once file analysis pipelines are verified.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Kontrola zdrojového obrazu bude aktivována v další fázi vývoje po ověření analytických pipeline.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PlaceholderMediaSource">
+				<NamedResource name="PlaceholderText" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PlaceholderMediaSource/PlaceholderText">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Vyberte ISO inštalačného média Windows 11 alebo pripojenú jednotku...</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Select Windows 11 installation ISO or mounted drive...</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Vyberte ISO instalačního média Windows 11 nebo připojenou jednotku...</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetDeveloperCore">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetDeveloperCore/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Vývojárske jadro</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Developer Core</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Vývojářské jádro</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetDeveloperCoreDesc">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetDeveloperCoreDesc/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>WSL2, Hyper-V a vývojárske nástroje predinštalované.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>WSL2, Hyper-V, and developer toolchains pre-provisioned.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>WSL2, Hyper-V a vývojářské nástroje předinstalovány.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetEveryday">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetEveryday/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Bežné používanie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Everyday Use</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Běžné používání</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetEverydayDesc">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetEverydayDesc/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pre každodennú prácu, internet, multimédiá a bežné aplikácie. Bez zbytočného predinštalovaného softvéru a s dôrazom na súkromie.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>For daily work, internet, multimedia and common applications. No unnecessary preinstalled software, privacy focused.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Pro každodenní práci, internet, multimédia a běžné aplikace. Bez zbytečného předinstalovaného softwaru a s důrazem na soukromí.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetGaming">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetGaming/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Gaming</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Gaming</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Gaming</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetGamingDesc">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetGamingDesc/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Profil zameraný na hranie hier, nízku záťaž na pozadí a odstránenie nepotrebných aplikácií.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Profile focused on gaming, low background load, and removal of unnecessary applications.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Profil zaměřený na hraní her, nízkou zátěž na pozadí a odstranění nepotřebných aplikací.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetGamingStreaming">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetGamingStreaming/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Gaming &amp; Streaming</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Gaming &amp; Streaming</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Gaming &amp; Streaming</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetGamingStreamingDesc">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetGamingStreamingDesc/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pre hranie a súčasné streamovanie. Zachováva potrebné komponenty pre OBS, zvuk, záznam a vysielanie.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>For gaming and simultaneous streaming. Preserves necessary components for OBS, audio, capture and broadcasting.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Pro hraní a současné streamování. Zachovává potřebné komponenty pro OBS, zvuk, záznam a vysílání.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetPureMinimalDesc">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetPureMinimalDesc/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Maximálna odozva, nulový šum na pozadí, telemetria odstránená.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Maximum responsiveness, zero background noise, telemetry stripped.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Maximální odezva, nulový šum na pozadí, telemetrie odstraněna.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetWorkstationPro">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetWorkstationPro/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Workstation Pro</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Workstation Pro</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Workstation Pro</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="PresetWorkstationProDesc">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/PresetWorkstationProDesc/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Vyvážená správa napájania, plná kompatibilita s hardvérom.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Balanced power management, full hardware compatibility.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Vyvážená správa napájení, plná kompatibilita s hardwarem.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ProjectOverview">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ProjectOverview/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Prehľad projektu</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Project Overview</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Přehled projektu</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="QuickActions">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/QuickActions/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Rýchle akcie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Quick Actions</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Rychlé akce</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="SettingsPageIntro">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/SettingsPageIntro/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Spravujte predvoľby buildera, adresáre medzipamäte a chovanie aplikácie.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Manage Builder preferences, cache directories, and application behavior.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Spravujte předvolby builderu, adresáře mezipaměti a chování aplikace.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="SettingsPageTitle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/SettingsPageTitle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Settings</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Settings</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Settings</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="SourcePageIntro">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/SourcePageIntro/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zadajte originálny, neupravený inštalačný obraz Microsoft Windows alebo pripojené médiá.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Specify a genuine, unmodified Microsoft Windows installation image or mounted media.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zadejte originální, neupravený instalační obraz Microsoft Windows nebo připojená média.</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="SourcePageTitle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/SourcePageTitle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zdroj Windows</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Windows Source</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zdroj Windows</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="StatusAwaitingMedia">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusAwaitingMedia/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Čaká na originálne médiá</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Awaiting Genuine Media</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Čeká na originální média</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="StatusIdle">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/StatusIdle/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Stav: Nečinný (čaká na overenie zdroja)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Status: Idle (Awaiting source validation)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Stav: Nečinný (čeká na ověření zdroje)</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="SystemReadiness">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/SystemReadiness/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pripravenosť systému</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>System Readiness</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Připravenost systému</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ToggleAdvertising">
+				<NamedResource name="Header" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ToggleAdvertising/Header">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zakázať reklamné ID a sledovacie háčiky</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Disable Advertising ID and Tracking Hooks</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zakázat reklamní ID a sledovací háčky</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ToggleAutoVerify">
+				<NamedResource name="Header" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ToggleAutoVerify/Header">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Automaticky overovať kontrolné súčty originálnych Microsoft ISO</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Auto-verify genuine Microsoft ISO checksums</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Automaticky ověřovat kontrolní součty originálních Microsoft ISO</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ToggleConsumerExp">
+				<NamedResource name="Header" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ToggleConsumerExp/Header">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Remove Consumer Experience &amp; Suggested Apps</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Remove Consumer Experience &amp; Suggested Apps</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Remove Consumer Experience &amp; Suggested Apps</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ToggleDarkTheme">
+				<NamedResource name="Header" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ToggleDarkTheme/Header">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Tmavá téma (Cosmic Graphite)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Dark Theme (Cosmic Graphite)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Tmavé téma (Cosmic Graphite)</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ToggleDiagnosticLogging">
+				<NamedResource name="Header" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ToggleDiagnosticLogging/Header">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Podrobné diagnostické protokolovanie počas fáz zostavenia</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Detailed diagnostic logging during build stages</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Podrobné diagnostické protokolování během fází sestavení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ToggleDiagnostics">
+				<NamedResource name="Header" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ToggleDiagnostics/Header">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zakázať diagnostické a telemetrické služby</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Disable Diagnostics and Telemetry Services</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zakázat diagnostické a telemetrické služby</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ToggleSearchIndex">
+				<NamedResource name="Header" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ToggleSearchIndex/Header">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Optimalizovať indexovanie Windows Search pre úložisko NVMe</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Optimize Windows Search Indexing for NVMe Storage</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Optimalizovat indexování Windows Search pro úložiště NVMe</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValidationNoConfig">
+				<NamedResource name="Message" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValidationNoConfig/Message">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pred pokračovaním vyberte predvoľbu konfigurácie.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Please select a configuration preset before continuing.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Před pokračováním vyberte předvolbu konfigurace.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValidationNoConfig/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Konfigurácia je povinná</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Configuration Required</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Konfigurace je povinná</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValidationNoOutput">
+				<NamedResource name="Message" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValidationNoOutput/Message">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pred pokračovaním nakonfigurujte nastavenia výstupu.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Please configure output settings before continuing.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Před pokračováním nakonfigurujte nastavení výstupu.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValidationNoOutput/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Nastavenia výstupu sú povinné</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Output Settings Required</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Nastavení výstupu je povinné</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValidationNoSource">
+				<NamedResource name="Message" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValidationNoSource/Message">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Pred pokračovaním vyberte originálny inštalačný zdroj Windows.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Please select a genuine Windows installation source before continuing.</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Před pokračováním vyberte originální instalační zdroj Windows.</Value>
+					</Candidate>
+				</NamedResource>
+				<NamedResource name="Title" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValidationNoSource/Title">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zdroj je povinný</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Source Required</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zdroj je povinný</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValueComponentTweaks">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValueComponentTweaks/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Nenakonfigurované</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Not configured</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Nenakonfigurováno</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValueNotVerified">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValueNotVerified/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Neoverené</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Not verified</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Neověřeno</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValueOutputFormat">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValueOutputFormat/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Štandardné zavádzacie ISO UEFI (.iso)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Standard UEFI Bootable ISO (.iso)</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Standardní zaváděcí ISO UEFI (.iso)</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValuePendingMedia">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValuePendingMedia/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Čaká na výber média</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Pending media selection</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Čeká na výběr média</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValueTelemetryStripped">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValueTelemetryStripped/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Nenakonfigurované</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Not configured</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Nenakonfigurováno</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="ValueUnknown">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/ValueUnknown/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Neznáme</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Unknown</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Neznámé</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardNavBack">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardNavBack/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Späť</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Back</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zpět</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardNavCancel">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardNavCancel/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zrušiť</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Cancel</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zrušit</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardNavFinish">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardNavFinish/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Dokončiť</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Finish</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Dokončit</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardNavNext">
+				<NamedResource name="Content" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardNavNext/Content">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Ďalší</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Next</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Další</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardStepBuildIso">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardStepBuildIso/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zostaviť ISO</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Build ISO</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Sestavit ISO</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardStepCompletion">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardStepCompletion/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Dokončenie</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Completion</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Dokončení</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardStepSystemConfig">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardStepSystemConfig/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Konfigurácia systému</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>System Configuration</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Konfigurace systému</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardStepTitleFormat">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardStepTitleFormat/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Krok {0} z 4</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Step {0} of 4</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Krok {0} z 4</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+			<ResourceMapSubtree name="WizardStepWindowsSource">
+				<NamedResource name="Text" uri="ms-resource://055C0A7B-5970-4A8F-A76B-9CDF7B06E9A1/Resources/WizardStepWindowsSource/Text">
+					<Candidate qualifiers="Language-SK-SK" type="String">
+						<Value>Zdroj Windows</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-EN-US" type="String">
+						<Value>Windows Source</Value>
+					</Candidate>
+					<Candidate qualifiers="Language-CS-CZ" isDefault="true" type="String">
+						<Value>Zdroj Windows</Value>
+					</Candidate>
+				</NamedResource>
+			</ResourceMapSubtree>
+		</ResourceMapSubtree>
+	</ResourceMap>
+</PriInfo>

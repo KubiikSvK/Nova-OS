@@ -30,4 +30,6 @@ public sealed class WindowsImageIndexInfo
     public string Description { get; set; } = string.Empty;
     public long SizeBytes { get; set; }
     public string Edition { get; set; } = string.Empty;
+    public string Architecture { get; set; } = string.Empty;
+    public string Version { get; set; } = string.Empty;
 }
