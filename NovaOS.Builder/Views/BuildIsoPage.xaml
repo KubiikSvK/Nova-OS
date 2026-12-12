@@ -1,0 +1,89 @@
+<Page
+    x:Class="NovaOS.Builder.Views.BuildIsoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="36,24,36,36">
+        <StackPanel Spacing="24" MaxWidth="1000" HorizontalAlignment="Stretch">
+
+            <!-- Page Header -->
+            <StackPanel Spacing="6">
+                <TextBlock x:Uid="BuildIsoPageTitle" Text="Build ISO" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                <TextBlock x:Uid="BuildIsoPageIntro" Text="Package your configured NØVA OS image into a bootable installation media."
+                           FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+            </StackPanel>
+
+            <!-- Output Settings Card -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="CardOutputSettings" Text="Deployment Target &amp; Output" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="20">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Uid="LabelVolumeLabel" Text="Volume Label" FontSize="12" Foreground="#888888" />
+                            <TextBox Text="NOVA_OS_24H2_PRO"
+                                     Background="{StaticResource GraphiteBlackBrush}"
+                                     Foreground="{StaticResource SilverBrightBrush}"
+                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
+                                     IsReadOnly="True" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <TextBlock x:Uid="LabelOutputFormat" Text="Output Format" FontSize="12" Foreground="#888888" />
+                            <TextBox x:Uid="ValueOutputFormat" Text="Standard UEFI Bootable ISO (.iso)"
+                                     Background="{StaticResource GraphiteBlackBrush}"
+                                     Foreground="{StaticResource SilverBrightBrush}"
+                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
+                                     IsReadOnly="True" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="LabelDestinationPath" Text="Destination Path" FontSize="12" Foreground="#888888" />
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                            <TextBox Text="C:\NovaOS\Builds\NovaOS_24H2_x64.iso"
+                                     Background="{StaticResource GraphiteBlackBrush}"
+                                     Foreground="{StaticResource SilverBrightBrush}"
+                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
+                                     IsReadOnly="True" />
+                            <Button Grid.Column="1" x:Uid="ChangeButton" Content="Change..."
+                                    Background="{StaticResource GraphiteBlackBrush}"
+                                    Foreground="{StaticResource SilverBrightBrush}"
+                                    BorderBrush="{StaticResource GraphiteBorderBrush}"
+                                    IsEnabled="False" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Build Execution & Progress Placeholder -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="18">
+                    <TextBlock x:Uid="CardBuildExecution" Text="Build Execution" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <ProgressBar Value="0" Maximum="100" />
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock x:Uid="StatusIdle" Text="Status: Idle (Awaiting source validation)"
+                                   VerticalAlignment="Center" FontSize="13" Foreground="#9E9E9E" />
+                        <Button Grid.Column="1" x:Uid="GenerateButton" Content="Generate Image"
+                                Background="{StaticResource AccentVioletBrush}"
+                                Foreground="White"
+                                FontWeight="SemiBold"
+                                Padding="20,10"
+                                IsEnabled="False" />
+                    </Grid>
+
+                    <Border Background="{StaticResource CosmicPurpleDarkBrush}" CornerRadius="6" Padding="14">
+                        <TextBlock x:Uid="NoticeIsoPipeline" Text="Direct ISO generation and DISM mounting pipelines are inactive during milestone 1 according to project safety rules."
+                                   FontStyle="Italic" FontSize="12" Foreground="#9E9E9E" />
+                    </Border>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

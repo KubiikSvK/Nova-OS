@@ -1,0 +1,36 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+bin/
+obj/
+out/
+publish/
+
+# .NET
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+
+# WinUI / Windows App SDK generated
+*.pri
+*.appx
+*.msix
+*.msixbundle
+
+# Local settings / secrets
+*.env
+appsettings.local.json
+local.settings.json
+secrets.json
+
+# Temp
+*.tmp
+Thumbs.db
+Desktop.ini

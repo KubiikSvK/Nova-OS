@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NovaOS.Builder (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "NovaOS.Builder (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

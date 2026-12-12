@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5e4bfe9be13f</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5e4bfe9be13f</value>
+  </resheader>
+
+  <!-- MainPage / Navigation -->
+  <data name="NavPaneHeaderTitle.Text" xml:space="preserve">
+    <value>NØVA OS</value>
+  </data>
+  <data name="NavPaneHeaderSubtitle.Text" xml:space="preserve">
+    <value>SYSTÉMOVÝ BUILDER</value>
+  </data>
+  <data name="NavDashboard.Content" xml:space="preserve">
+    <value>Prehľad</value>
+  </data>
+  <data name="NavSource.Content" xml:space="preserve">
+    <value>Zdroj Windows</value>
+  </data>
+  <data name="NavConfig.Content" xml:space="preserve">
+    <value>Konfigurácia zostavenia</value>
+  </data>
+  <data name="NavBuild.Content" xml:space="preserve">
+    <value>Zostaviť ISO</value>
+  </data>
+
+  <!-- MainWindow -->
+  <data name="AppTitle" xml:space="preserve">
+    <value>NØVA OS Builder</value>
+  </data>
+
+  <!-- Dashboard -->
+  <data name="DashboardTitle.Text" xml:space="preserve">
+    <value>NØVA OS</value>
+  </data>
+  <data name="DashboardBadge.Text" xml:space="preserve">
+    <value>BUILDER CORE</value>
+  </data>
+  <data name="DashboardTagline.Text" xml:space="preserve">
+    <value>Your setup. Your experience.</value>
+  </data>
+  <data name="DashboardIntro.Text" xml:space="preserve">
+    <value>Čistý základ Windows prispôsobený pre maximálnu odozvu, nulový neporiadok a nekompromisnú spoľahlivosť.</value>
+  </data>
+  <data name="DashboardArch.Text" xml:space="preserve">
+    <value>Architektúra: x64 / ARM64</value>
+  </data>
+  <data name="CardProjectStatus.Text" xml:space="preserve">
+    <value>Stav projektu</value>
+  </data>
+  <data name="LabelProjectName.Text" xml:space="preserve">
+    <value>Názov projektu</value>
+  </data>
+  <data name="LabelTargetBase.Text" xml:space="preserve">
+    <value>Cieľová základňa</value>
+  </data>
+  <data name="LabelBuilderVersion.Text" xml:space="preserve">
+    <value>Verzia buildera</value>
+  </data>
+  <data name="CardSourceMedia.Text" xml:space="preserve">
+    <value>Zdrojové médiá</value>
+  </data>
+  <data name="LabelImageStatus.Text" xml:space="preserve">
+    <value>Stav obrazu</value>
+  </data>
+  <data name="StatusAwaitingMedia.Text" xml:space="preserve">
+    <value>Čaká na originálne médiá</value>
+  </data>
+  <data name="LabelSourceLocation.Text" xml:space="preserve">
+    <value>Umiestnenie zdroja</value>
+  </data>
+  <data name="LabelIntegrityCheck.Text" xml:space="preserve">
+    <value>Kontrola integrity</value>
+  </data>
+  <data name="CardConfigPreset.Text" xml:space="preserve">
+    <value>Predvoľba konfigurácie</value>
+  </data>
+  <data name="LabelActiveProfile.Text" xml:space="preserve">
+    <value>Aktívny profil</value>
+  </data>
+  <data name="LabelComponentTweaks.Text" xml:space="preserve">
+    <value>Úpravy komponentov</value>
+  </data>
+  <data name="ValueComponentTweaks.Text" xml:space="preserve">
+    <value>14 komponentov / 28 optimalizácií</value>
+  </data>
+  <data name="LabelTelemetryNoise.Text" xml:space="preserve">
+    <value>Telemetry &amp; Noise</value>
+  </data>
+  <data name="ValueTelemetryStripped.Text" xml:space="preserve">
+    <value>Stripped &amp; Neutralized</value>
+  </data>
+  <data name="CardRecentActivity.Text" xml:space="preserve">
+    <value>Nedávna aktivita</value>
+  </data>
+  <data name="CardNextSteps.Text" xml:space="preserve">
+    <value>Ďalšie kroky</value>
+  </data>
+  <data name="NextStepsIntro.Text" xml:space="preserve">
+    <value>Na prípravu vlastného obrazu NØVA OS:</value>
+  </data>
+  <data name="NextStep1.Text" xml:space="preserve">
+    <value>1. Pripojte alebo vyberte neupravené médiá Windows.</value>
+  </data>
+  <data name="NextStep2.Text" xml:space="preserve">
+    <value>2. Vyberte cieľovú edíciu a predvoľbu prispôsobenia.</value>
+  </data>
+  <data name="NextStep3.Text" xml:space="preserve">
+    <value>3. Vygenerujte vlastné inštalačné médium alebo ISO.</value>
+  </data>
+  <data name="NoticeGenuineMedia.Text" xml:space="preserve">
+    <value>Poznámka: Všetky operácie rešpektujú integritu originálneho zdroja Windows bez úpravy základných bezpečnostných binárnych súborov.</value>
+  </data>
+
+  <!-- Windows Source -->
+  <data name="SourcePageTitle.Text" xml:space="preserve">
+    <value>Zdroj Windows</value>
+  </data>
+  <data name="SourcePageIntro.Text" xml:space="preserve">
+    <value>Zadajte originálny, neupravený inštalačný obraz Microsoft Windows alebo pripojené médiá.</value>
+  </data>
+  <data name="CardMediaSource.Text" xml:space="preserve">
+    <value>Zdroj inštalačných médií</value>
+  </data>
+  <data name="BrowseMedia.Content" xml:space="preserve">
+    <value>Prehľadávať médiá...</value>
+  </data>
+  <data name="InfoGenuine.Title" xml:space="preserve">
+    <value>Požiadavka na originálny Windows</value>
+  </data>
+  <data name="InfoGenuine.Message" xml:space="preserve">
+    <value>NØVA OS vyžaduje neupravené inštalačné médium Windows 11 stiahnuté z oficiálneho zdroja spoločnosti Microsoft. Upravené inštalačné obrazy nie sú podporované, aby bola zachovaná stabilita a bezpečnosť výsledného systému.</value>
+  </data>
+  <data name="CardImageInspection.Text" xml:space="preserve">
+    <value>Image Inspection &amp; Editions</value>
+  </data>
+  <data name="LabelDetectedArch.Text" xml:space="preserve">
+    <value>Zistená architektúra</value>
+  </data>
+  <data name="ValuePendingMedia.Text" xml:space="preserve">
+    <value>Čaká na výber média</value>
+  </data>
+  <data name="LabelBuildVersion.Text" xml:space="preserve">
+    <value>Verzia zostavenia</value>
+  </data>
+  <data name="LabelChecksum.Text" xml:space="preserve">
+    <value>Kontrolný súčet (SHA-256)</value>
+  </data>
+  <data name="ValueNotVerified.Text" xml:space="preserve">
+    <value>Neoverené</value>
+  </data>
+  <data name="LabelCompression.Text" xml:space="preserve">
+    <value>Kompresia WIM/ESD</value>
+  </data>
+  <data name="ValueUnknown.Text" xml:space="preserve">
+    <value>Neznáme</value>
+  </data>
+  <data name="NoticeSourceInspection.Text" xml:space="preserve">
+    <value>Kontrola zdrojového obrazu bude aktivovaná v ďalšej fáze vývoja po overení analytických pipeline.</value>
+  </data>
+
+  <!-- Build Configuration -->
+  <data name="ConfigPageTitle.Text" xml:space="preserve">
+    <value>Konfigurácia zostavenia</value>
+  </data>
+  <data name="ConfigPageIntro.Text" xml:space="preserve">
+    <value>Prispôsobte systémové komponenty, služby na pozadí a telemetriu pre nekompromisný výkon.</value>
+  </data>
+  <data name="CardOptimizationPreset.Text" xml:space="preserve">
+    <value>Ako chcete počítač používať?</value>
+  </data>
+  <data name="PresetGaming.Text" xml:space="preserve">
+    <value>Gaming</value>
+  </data>
+  <data name="PresetGamingDesc.Text" xml:space="preserve">
+    <value>Profil zameraný na hranie hier, nízku záťaž na pozadí a odstránenie nepotrebných aplikácií.</value>
+  </data>
+  <data name="PresetGamingStreaming.Text" xml:space="preserve">
+    <value>Gaming &amp; Streaming</value>
+  </data>
+  <data name="PresetGamingStreamingDesc.Text" xml:space="preserve">
+    <value>Pre hranie a súčasné streamovanie. Zachováva potrebné komponenty pre OBS, zvuk, záznam a vysielanie.</value>
+  </data>
+  <data name="PresetEveryday.Text" xml:space="preserve">
+    <value>Bežné používanie</value>
+  </data>
+  <data name="PresetEverydayDesc.Text" xml:space="preserve">
+    <value>Pre každodennú prácu, internet, multimédiá a bežné aplikácie. Bez zbytočného predinštalovaného softvéru a s dôrazom na súkromie.</value>
+  </data>
+  <data name="CardTelemetryNoise.Text" xml:space="preserve">
+    <value>Súkromie a nastavenia systému</value>
+  </data>
+  <data name="ToggleDiagnostics.Header" xml:space="preserve">
+    <value>Zakázať diagnostické a telemetrické služby</value>
+  </data>
+  <data name="ToggleConsumerExp.Header" xml:space="preserve">
+    <value>Remove Consumer Experience &amp; Suggested Apps</value>
+  </data>
+  <data name="ToggleAdvertising.Header" xml:space="preserve">
+    <value>Zakázať reklamné ID a sledovacie háčiky</value>
+  </data>
+  <data name="ToggleSearchIndex.Header" xml:space="preserve">
+    <value>Optimalizovať indexovanie Windows Search pre úložisko NVMe</value>
+  </data>
+  <data name="NoticeConfigSerialization.Text" xml:space="preserve">
+    <value>Granulárny výber komponentov a správa vlastných pravidiel budú editovateľné po pripojení serializačnej služby konfigurácie.</value>
+  </data>
+
+  <!-- Build ISO -->
+  <data name="BuildIsoPageTitle.Text" xml:space="preserve">
+    <value>Zostaviť ISO</value>
+  </data>
+  <data name="BuildIsoPageIntro.Text" xml:space="preserve">
+    <value>Zabaľte nakonfigurovaný obraz NØVA OS do zavádzacieho inštalačného média.</value>
+  </data>
+  <data name="CardOutputSettings.Text" xml:space="preserve">
+    <value>Deployment Target &amp; Output</value>
+  </data>
+  <data name="LabelVolumeLabel.Text" xml:space="preserve">
+    <value>Štítok zväzku</value>
+  </data>
+  <data name="LabelOutputFormat.Text" xml:space="preserve">
+    <value>Formát výstupu</value>
+  </data>
+  <data name="ValueOutputFormat.Text" xml:space="preserve">
+    <value>Štandardné zavádzacie ISO UEFI (.iso)</value>
+  </data>
+  <data name="LabelDestinationPath.Text" xml:space="preserve">
+    <value>Cieľová cesta</value>
+  </data>
+  <data name="ChangeButton.Content" xml:space="preserve">
+    <value>Zmeniť...</value>
+  </data>
+  <data name="CardBuildExecution.Text" xml:space="preserve">
+    <value>Spustenie zostavenia</value>
+  </data>
+  <data name="StatusIdle.Text" xml:space="preserve">
+    <value>Stav: Nečinný (čaká na overenie zdroja)</value>
+  </data>
+  <data name="GenerateButton.Content" xml:space="preserve">
+    <value>Vygenerovať obraz</value>
+  </data>
+  <data name="NoticeIsoPipeline.Text" xml:space="preserve">
+    <value>Priame generovanie ISO a montážne pipeline DISM sú v míľniku 1 neaktívne podľa bezpečnostných pravidiel projektu.</value>
+  </data>
+
+  <!-- Settings -->
+  <data name="SettingsPageTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsPageIntro.Text" xml:space="preserve">
+    <value>Spravujte predvoľby buildera, adresáre medzipamäte a chovanie aplikácie.</value>
+  </data>
+  <data name="CardAppPreferences.Text" xml:space="preserve">
+    <value>Predvoľby aplikácie</value>
+  </data>
+  <data name="ToggleDarkTheme.Header" xml:space="preserve">
+    <value>Tmavá téma (Cosmic Graphite)</value>
+  </data>
+  <data name="ToggleAutoVerify.Header" xml:space="preserve">
+    <value>Automaticky overovať kontrolné súčty originálnych Microsoft ISO</value>
+  </data>
+  <data name="ToggleDiagnosticLogging.Header" xml:space="preserve">
+    <value>Podrobné diagnostické protokolovanie počas fáz zostavenia</value>
+  </data>
+  <data name="CardWorkspaceStorage.Text" xml:space="preserve">
+    <value>Workspace &amp; Temporary Storage</value>
+  </data>
+  <data name="LabelTempMountDir.Text" xml:space="preserve">
+    <value>Adresár pre dočasné pripojenie</value>
+  </data>
+  <data name="LabelComponentCacheDir.Text" xml:space="preserve">
+    <value>Adresár medzipamäte komponentov</value>
+  </data>
+  <data name="CardAbout.Text" xml:space="preserve">
+    <value>O NØVA OS</value>
+  </data>
+  <data name="AboutProductName.Text" xml:space="preserve">
+    <value>NØVA OS Builder</value>
+  </data>
+  <data name="AboutVersion.Text" xml:space="preserve">
+    <value>v0.1.0-alpha (Míľnik 1)</value>
+  </data>
+  <data name="AboutTagline.Text" xml:space="preserve">
+    <value>"Your setup. Your experience."</value>
+  </data>
+  <data name="AboutDescription.Text" xml:space="preserve">
+    <value>Vytvorené na originálnych, neupravených inštalačných médiách Microsoft Windows. Navrhnuté pre zjednodušený, responzívny a nerušený zážitok z operačného systému.</value>
+  </data>
+  <data name="AboutCopyright.Text" xml:space="preserve">
+    <value>© 2026 NØVA OS Project. Všetky práva vyhradené.</value>
+  </data>
+  <data name="CardLanguage.Text" xml:space="preserve">
+    <value>Jazyk aplikácie</value>
+  </data>
+  <data name="LanguageRestartHint.Text" xml:space="preserve">
+    <value>Reštartujte aplikáciu pre použitie nového jazyka.</value>
+  </data>
+</root>

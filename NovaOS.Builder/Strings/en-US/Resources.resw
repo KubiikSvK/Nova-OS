@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5e4bfe9be13f</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5e4bfe9be13f</value>
+  </resheader>
+
+  <!-- MainPage / Navigation -->
+  <data name="NavPaneHeaderTitle.Text" xml:space="preserve">
+    <value>NØVA OS</value>
+  </data>
+  <data name="NavPaneHeaderSubtitle.Text" xml:space="preserve">
+    <value>SYSTEM BUILDER</value>
+  </data>
+  <data name="NavDashboard.Content" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="NavSource.Content" xml:space="preserve">
+    <value>Windows Source</value>
+  </data>
+  <data name="NavConfig.Content" xml:space="preserve">
+    <value>Build Configuration</value>
+  </data>
+  <data name="NavBuild.Content" xml:space="preserve">
+    <value>Build ISO</value>
+  </data>
+
+  <!-- MainWindow -->
+  <data name="AppTitle" xml:space="preserve">
+    <value>NØVA OS Builder</value>
+  </data>
+
+  <!-- Dashboard -->
+  <data name="DashboardTitle.Text" xml:space="preserve">
+    <value>NØVA OS</value>
+  </data>
+  <data name="DashboardBadge.Text" xml:space="preserve">
+    <value>BUILDER CORE</value>
+  </data>
+  <data name="DashboardTagline.Text" xml:space="preserve">
+    <value>Your setup. Your experience.</value>
+  </data>
+  <data name="DashboardIntro.Text" xml:space="preserve">
+    <value>Clean Windows foundation customized for peak responsiveness, zero clutter, and uncompromising reliability.</value>
+  </data>
+  <data name="DashboardArch.Text" xml:space="preserve">
+    <value>Architecture: x64 / ARM64</value>
+  </data>
+  <data name="CardProjectStatus.Text" xml:space="preserve">
+    <value>Project Status</value>
+  </data>
+  <data name="LabelProjectName.Text" xml:space="preserve">
+    <value>Project Name</value>
+  </data>
+  <data name="LabelTargetBase.Text" xml:space="preserve">
+    <value>Target Base</value>
+  </data>
+  <data name="LabelBuilderVersion.Text" xml:space="preserve">
+    <value>Builder Version</value>
+  </data>
+  <data name="CardSourceMedia.Text" xml:space="preserve">
+    <value>Source Media</value>
+  </data>
+  <data name="LabelImageStatus.Text" xml:space="preserve">
+    <value>Image Status</value>
+  </data>
+  <data name="StatusAwaitingMedia.Text" xml:space="preserve">
+    <value>Awaiting Genuine Media</value>
+  </data>
+  <data name="LabelSourceLocation.Text" xml:space="preserve">
+    <value>Source Location</value>
+  </data>
+  <data name="LabelIntegrityCheck.Text" xml:space="preserve">
+    <value>Integrity Check</value>
+  </data>
+  <data name="CardConfigPreset.Text" xml:space="preserve">
+    <value>Configuration Preset</value>
+  </data>
+  <data name="LabelActiveProfile.Text" xml:space="preserve">
+    <value>Active Profile</value>
+  </data>
+  <data name="LabelComponentTweaks.Text" xml:space="preserve">
+    <value>Component Tweaks</value>
+  </data>
+  <data name="ValueComponentTweaks.Text" xml:space="preserve">
+    <value>14 Components / 28 Optimizations</value>
+  </data>
+  <data name="LabelTelemetryNoise.Text" xml:space="preserve">
+    <value>Telemetry &amp; Noise</value>
+  </data>
+  <data name="ValueTelemetryStripped.Text" xml:space="preserve">
+    <value>Stripped &amp; Neutralized</value>
+  </data>
+  <data name="CardRecentActivity.Text" xml:space="preserve">
+    <value>Recent Activity</value>
+  </data>
+  <data name="CardNextSteps.Text" xml:space="preserve">
+    <value>Next Steps</value>
+  </data>
+  <data name="NextStepsIntro.Text" xml:space="preserve">
+    <value>To prepare your custom NØVA OS image:</value>
+  </data>
+  <data name="NextStep1.Text" xml:space="preserve">
+    <value>1. Mount or select unmodified Windows media.</value>
+  </data>
+  <data name="NextStep2.Text" xml:space="preserve">
+    <value>2. Select target edition and customization preset.</value>
+  </data>
+  <data name="NextStep3.Text" xml:space="preserve">
+    <value>3. Generate custom install medium or ISO.</value>
+  </data>
+  <data name="NoticeGenuineMedia.Text" xml:space="preserve">
+    <value>Notice: All operations respect genuine Windows source integrity without modifying core security binaries.</value>
+  </data>
+
+  <!-- Windows Source -->
+  <data name="SourcePageTitle.Text" xml:space="preserve">
+    <value>Windows Source</value>
+  </data>
+  <data name="SourcePageIntro.Text" xml:space="preserve">
+    <value>Specify a genuine, unmodified Microsoft Windows installation image or mounted media.</value>
+  </data>
+  <data name="CardMediaSource.Text" xml:space="preserve">
+    <value>Installation Media Source</value>
+  </data>
+  <data name="BrowseMedia.Content" xml:space="preserve">
+    <value>Browse Media...</value>
+  </data>
+  <data name="InfoGenuine.Title" xml:space="preserve">
+    <value>Genuine Media Requirement</value>
+  </data>
+  <data name="InfoGenuine.Message" xml:space="preserve">
+    <value>NØVA OS requires an unmodified Windows 11 (23H2/24H2) retail or enterprise source. Pre-tweaked or modified ISOs are rejected to guarantee system stability and security.</value>
+  </data>
+  <data name="CardImageInspection.Text" xml:space="preserve">
+    <value>Image Inspection &amp; Editions</value>
+  </data>
+  <data name="LabelDetectedArch.Text" xml:space="preserve">
+    <value>Detected Architecture</value>
+  </data>
+  <data name="ValuePendingMedia.Text" xml:space="preserve">
+    <value>Pending media selection</value>
+  </data>
+  <data name="LabelBuildVersion.Text" xml:space="preserve">
+    <value>Build Version</value>
+  </data>
+  <data name="LabelChecksum.Text" xml:space="preserve">
+    <value>Checksum (SHA-256)</value>
+  </data>
+  <data name="ValueNotVerified.Text" xml:space="preserve">
+    <value>Not verified</value>
+  </data>
+  <data name="LabelCompression.Text" xml:space="preserve">
+    <value>WIM/ESD Compression</value>
+  </data>
+  <data name="ValueUnknown.Text" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="NoticeSourceInspection.Text" xml:space="preserve">
+    <value>Source image inspection will be activated in the next development phase once file analysis pipelines are verified.</value>
+  </data>
+
+  <!-- Build Configuration -->
+  <data name="ConfigPageTitle.Text" xml:space="preserve">
+    <value>Build Configuration</value>
+  </data>
+  <data name="ConfigPageIntro.Text" xml:space="preserve">
+    <value>Tailor system components, background services, and telemetry for uncompromising performance.</value>
+  </data>
+  <data name="CardOptimizationPreset.Text" xml:space="preserve">
+    <value>How do you want to use your computer?</value>
+  </data>
+  <data name="PresetGaming.Text" xml:space="preserve">
+    <value>Gaming</value>
+  </data>
+  <data name="PresetGamingDesc.Text" xml:space="preserve">
+    <value>Profile focused on gaming, low background load, and removal of unnecessary applications.</value>
+  </data>
+  <data name="PresetGamingStreaming.Text" xml:space="preserve">
+    <value>Gaming &amp; Streaming</value>
+  </data>
+  <data name="PresetGamingStreamingDesc.Text" xml:space="preserve">
+    <value>For gaming and simultaneous streaming. Preserves necessary components for OBS, audio, capture and broadcasting.</value>
+  </data>
+  <data name="PresetEveryday.Text" xml:space="preserve">
+    <value>Everyday Use</value>
+  </data>
+  <data name="PresetEverydayDesc.Text" xml:space="preserve">
+    <value>For daily work, internet, multimedia and common applications. No unnecessary preinstalled software, privacy focused.</value>
+  </data>
+  <data name="PresetPureMinimalDesc.Text" xml:space="preserve">
+    <value>Maximum responsiveness, zero background noise, telemetry stripped.</value>
+  </data>
+  <data name="PresetDeveloperCore.Text" xml:space="preserve">
+    <value>Developer Core</value>
+  </data>
+  <data name="PresetDeveloperCoreDesc.Text" xml:space="preserve">
+    <value>WSL2, Hyper-V, and developer toolchains pre-provisioned.</value>
+  </data>
+  <data name="PresetWorkstationPro.Text" xml:space="preserve">
+    <value>Workstation Pro</value>
+  </data>
+  <data name="PresetWorkstationProDesc.Text" xml:space="preserve">
+    <value>Balanced power management, full hardware compatibility.</value>
+  </data>
+  <data name="CardTelemetryNoise.Text" xml:space="preserve">
+    <value>Privacy and system settings</value>
+  </data>
+  <data name="ToggleDiagnostics.Header" xml:space="preserve">
+    <value>Disable Diagnostics and Telemetry Services</value>
+  </data>
+  <data name="ToggleConsumerExp.Header" xml:space="preserve">
+    <value>Remove Consumer Experience &amp; Suggested Apps</value>
+  </data>
+  <data name="ToggleAdvertising.Header" xml:space="preserve">
+    <value>Disable Advertising ID and Tracking Hooks</value>
+  </data>
+  <data name="ToggleSearchIndex.Header" xml:space="preserve">
+    <value>Optimize Windows Search Indexing for NVMe Storage</value>
+  </data>
+  <data name="NoticeConfigSerialization.Text" xml:space="preserve">
+    <value>Granular component selection and custom rule management will be editable once the configuration serialization service is connected.</value>
+  </data>
+
+  <!-- Build ISO -->
+  <data name="BuildIsoPageTitle.Text" xml:space="preserve">
+    <value>Build ISO</value>
+  </data>
+  <data name="BuildIsoPageIntro.Text" xml:space="preserve">
+    <value>Package your configured NØVA OS image into a bootable installation media.</value>
+  </data>
+  <data name="CardOutputSettings.Text" xml:space="preserve">
+    <value>Deployment Target &amp; Output</value>
+  </data>
+  <data name="LabelVolumeLabel.Text" xml:space="preserve">
+    <value>Volume Label</value>
+  </data>
+  <data name="LabelOutputFormat.Text" xml:space="preserve">
+    <value>Output Format</value>
+  </data>
+  <data name="ValueOutputFormat.Text" xml:space="preserve">
+    <value>Standard UEFI Bootable ISO (.iso)</value>
+  </data>
+  <data name="LabelDestinationPath.Text" xml:space="preserve">
+    <value>Destination Path</value>
+  </data>
+  <data name="ChangeButton.Content" xml:space="preserve">
+    <value>Change...</value>
+  </data>
+  <data name="CardBuildExecution.Text" xml:space="preserve">
+    <value>Build Execution</value>
+  </data>
+  <data name="StatusIdle.Text" xml:space="preserve">
+    <value>Status: Idle (Awaiting source validation)</value>
+  </data>
+  <data name="GenerateButton.Content" xml:space="preserve">
+    <value>Generate Image</value>
+  </data>
+  <data name="NoticeIsoPipeline.Text" xml:space="preserve">
+    <value>Direct ISO generation and DISM mounting pipelines are inactive during milestone 1 according to project safety rules.</value>
+  </data>
+
+  <!-- Settings -->
+  <data name="SettingsPageTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsPageIntro.Text" xml:space="preserve">
+    <value>Manage Builder preferences, cache directories, and application behavior.</value>
+  </data>
+  <data name="CardAppPreferences.Text" xml:space="preserve">
+    <value>Application Preferences</value>
+  </data>
+  <data name="ToggleDarkTheme.Header" xml:space="preserve">
+    <value>Dark Theme (Cosmic Graphite)</value>
+  </data>
+  <data name="ToggleAutoVerify.Header" xml:space="preserve">
+    <value>Auto-verify genuine Microsoft ISO checksums</value>
+  </data>
+  <data name="ToggleDiagnosticLogging.Header" xml:space="preserve">
+    <value>Detailed diagnostic logging during build stages</value>
+  </data>
+  <data name="CardWorkspaceStorage.Text" xml:space="preserve">
+    <value>Workspace &amp; Temporary Storage</value>
+  </data>
+  <data name="LabelTempMountDir.Text" xml:space="preserve">
+    <value>Temporary Mount Directory</value>
+  </data>
+  <data name="LabelComponentCacheDir.Text" xml:space="preserve">
+    <value>Component Cache Directory</value>
+  </data>
+  <data name="CardAbout.Text" xml:space="preserve">
+    <value>About NØVA OS</value>
+  </data>
+  <data name="AboutProductName.Text" xml:space="preserve">
+    <value>NØVA OS Builder</value>
+  </data>
+  <data name="AboutVersion.Text" xml:space="preserve">
+    <value>v0.1.0-alpha (Milestone 1)</value>
+  </data>
+  <data name="AboutTagline.Text" xml:space="preserve">
+    <value>"Your setup. Your experience."</value>
+  </data>
+  <data name="AboutDescription.Text" xml:space="preserve">
+    <value>Engineered on genuine, unmodified Microsoft Windows installation media. Designed to provide a streamlined, responsive, and distraction-free operating system experience.</value>
+  </data>
+  <data name="AboutCopyright.Text" xml:space="preserve">
+    <value>© 2026 NØVA OS Project. All rights reserved.</value>
+  </data>
+  <data name="PlaceholderMediaSource.PlaceholderText" xml:space="preserve">
+    <value>Select Windows 11 installation ISO or mounted drive...</value>
+  </data>
+  <data name="CardLanguage.Text" xml:space="preserve">
+    <value>Jazyk aplikace</value>
+  </data>
+  <data name="LanguageRestartHint.Text" xml:space="preserve">
+    <value>Restart the application to apply the new language.</value>
+  </data>
+</root>
