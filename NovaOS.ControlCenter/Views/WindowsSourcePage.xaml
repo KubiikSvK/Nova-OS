@@ -1,0 +1,78 @@
+<Page
+    x:Class="NovaOS.ControlCenter.Views.WindowsSourcePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="36,24,36,36">
+        <StackPanel Spacing="24" MaxWidth="1000" HorizontalAlignment="Stretch">
+
+            <!-- Page Header -->
+            <StackPanel Spacing="6">
+                <TextBlock x:Uid="SourcePageTitle" Text="Windows Source" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                <TextBlock x:Uid="SourcePageIntro" Text="Specify a genuine, unmodified Microsoft Windows installation image or mounted media."
+                           FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+            </StackPanel>
+
+            <!-- Media Selection Card -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="18">
+                    <TextBlock x:Uid="CardMediaSource" Text="Installation Media Source" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                        <TextBox x:Uid="PlaceholderMediaSource" PlaceholderText="Select Windows 11 installation ISO or mounted drive..."
+                                 Background="{StaticResource GraphiteBlackBrush}"
+                                 Foreground="{StaticResource SilverBrightBrush}"
+                                 BorderBrush="{StaticResource GraphiteBorderBrush}"
+                                 IsReadOnly="True" />
+                        <Button Grid.Column="1" x:Uid="BrowseMedia" Content="Browse Media..."
+                                Background="{StaticResource CosmicPurpleBrush}"
+                                Foreground="{StaticResource SilverBrightBrush}"
+                                BorderBrush="{StaticResource AccentVioletBrush}"
+                                IsEnabled="False" />
+                    </Grid>
+
+                    <InfoBar IsOpen="True" IsClosable="False" Severity="Informational"
+                             x:Uid="InfoGenuine" />
+                </StackPanel>
+            </Border>
+
+            <!-- Image Inspection Details Placeholder -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="CardImageInspection" Text="Image Inspection &amp; Editions" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto" RowSpacing="12" ColumnSpacing="20">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                            <TextBlock x:Uid="LabelDetectedArch" Text="Detected Architecture" FontSize="12" Foreground="#888888" />
+                            <TextBlock x:Uid="ValuePendingMedia" Text="Pending media selection" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4">
+                            <TextBlock x:Uid="LabelBuildVersion" Text="Build Version" FontSize="12" Foreground="#888888" />
+                            <TextBlock x:Uid="ValuePendingMedia" Text="Pending media selection" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4">
+                            <TextBlock x:Uid="LabelChecksum" Text="Checksum (SHA-256)" FontSize="12" Foreground="#888888" />
+                            <TextBlock x:Uid="ValueNotVerified" Text="Not verified" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                            <TextBlock x:Uid="LabelCompression" Text="WIM/ESD Compression" FontSize="12" Foreground="#888888" />
+                            <TextBlock x:Uid="ValueUnknown" Text="Unknown" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Background="{StaticResource CosmicPurpleDarkBrush}" CornerRadius="6" Padding="14">
+                        <TextBlock x:Uid="NoticeSourceInspection" Text="Source image inspection will be activated in the next development phase once file analysis pipelines are verified."
+                                   FontStyle="Italic" FontSize="12" Foreground="#9E9E9E" />
+                    </Border>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

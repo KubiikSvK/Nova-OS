@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -305,4 +305,62 @@
   <data name="LanguageRestartHint.Text" xml:space="preserve">
     <value>Restartujte aplikaci pro použití nového jazyka.</value>
   </data>
+  <data name="HostSystem.Text" xml:space="preserve"><value>Hostitelský systém</value></data>
+  <data name="BeforeYouInstall.Text" xml:space="preserve"><value>Před instalací</value></data>
+  <data name="ProjectOverview.Text" xml:space="preserve"><value>Přehled projektu</value></data>
+  <data name="SystemReadiness.Text" xml:space="preserve"><value>Připravenost systému</value></data>
+  <data name="QuickActions.Text" xml:space="preserve"><value>Rychlé akce</value></data>
+  <data name="ActionNewProject" xml:space="preserve"><value>Nový projekt</value></data>
+  <data name="ActionResumeProject" xml:space="preserve"><value>Pokračovat v projektu</value></data>
+  <data name="ActionDownloadWindows" xml:space="preserve"><value>Stáhnout Windows</value></data>
+  <data name="ActionCreateUsb" xml:space="preserve"><value>Vytvořit USB</value></data>
+  <data name="ActionBuildHistory" xml:space="preserve"><value>Historie sestavení</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="ActionRefreshSystem" xml:space="preserve"><value>Obnovit systém</value></data>
+  <data name="ActionStartConfiguration" xml:space="preserve"><value>Spustit konfiguraci</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Připraveno</value></data>
+  <data name="StatusNotChecked" xml:space="preserve"><value>Nekontrolováno</value></data>
+  <data name="StatusVerified" xml:space="preserve"><value>Ověřeno</value></data>
+  <data name="StatusNotVerified" xml:space="preserve"><value>Neověřeno</value></data>
+  <data name="StatusUnavailable" xml:space="preserve"><value>Nedostupné</value></data>
+  <data name="StatusWarning" xml:space="preserve"><value>Varování</value></data>
+  <data name="StatusNotConfigured" xml:space="preserve"><value>Nenakonfigurováno</value></data>
+  <data name="DefaultProjectName" xml:space="preserve"><value>NØVA OS</value></data>
+  <data name="ProfileGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="ProfileGamingStreaming" xml:space="preserve"><value>Gaming &amp; Streaming</value></data>
+  <data name="ProfileEveryday" xml:space="preserve"><value>Běžné používání</value></data>
+  <data name="DashboardTaglineValue" xml:space="preserve"><value>Váš systém. Vaše zkušenost.</value></data>
+  <data name="ChecklistBackupData.Title" xml:space="preserve"><value>Zálohovat osobní data</value></data>
+  <data name="ChecklistBackupData.Description" xml:space="preserve"><value>Ujistěte se, že důležité soubory jsou zálohovány před instalací.</value></data>
+  <data name="ChecklistNetworkDrivers.Title" xml:space="preserve"><value>Připravit síťové ovladače</value></data>
+  <data name="ChecklistNetworkDrivers.Description" xml:space="preserve"><value>Stáhněte ovladače síťového adaptéru pro cílový hardware.</value></data>
+  <data name="ChecklistHardwareCompat.Title" xml:space="preserve"><value>Zkontrolovat kompatibilitu hardware</value></data>
+  <data name="ChecklistHardwareCompat.Description" xml:space="preserve"><value>Ověřte, že CPU, RAM a úložiště splňují požadavky.</value></data>
+  <data name="ChecklistInstallUsb.Title" xml:space="preserve"><value>Připravit instalační USB</value></data>
+  <data name="ChecklistInstallUsb.Description" xml:space="preserve"><value>Mějte připravený USB disk pro zaváděcí médium.</value></data>
+  <data name="ChecklistWindowsLicense.Title" xml:space="preserve"><value>Ověřit licenci Windows</value></data>
+  <data name="ChecklistWindowsLicense.Description" xml:space="preserve"><value>Potvrďte, že je k dispozici platná licence Windows.</value></data>
+  <data name="ChecklistPowerConnected.Title" xml:space="preserve"><value>Připojit napájení</value></data>
+  <data name="ChecklistPowerConnected.Description" xml:space="preserve"><value>Udržujte počítač připojený k spolehlivému zdroji napájení.</value></data>
+  <data name="ChecklistAccountAccess.Title" xml:space="preserve"><value>Zajistit přístup k účtům</value></data>
+  <data name="ChecklistAccountAccess.Description" xml:space="preserve"><value>Ujistěte se, že máte přístup k důležitým účtům.</value></data>
+
+  <!-- Wizard Steps -->
+  <data name="WizardStepWindowsSource.Text" xml:space="preserve"><value>Zdroj Windows</value></data>
+  <data name="WizardStepSystemConfig.Text" xml:space="preserve"><value>Konfigurace systému</value></data>
+  <data name="WizardStepBuildIso.Text" xml:space="preserve"><value>Sestavit ISO</value></data>
+  <data name="WizardStepCompletion.Text" xml:space="preserve"><value>Dokončení</value></data>
+  <data name="WizardStepTitleFormat.Text" xml:space="preserve"><value>Krok {0} z 4</value></data>
+  <data name="WizardNavBack.Content" xml:space="preserve"><value>Zpět</value></data>
+  <data name="WizardNavNext.Content" xml:space="preserve"><value>Další</value></data>
+  <data name="WizardNavFinish.Content" xml:space="preserve"><value>Dokončit</value></data>
+  <data name="WizardNavCancel.Content" xml:space="preserve"><value>Zrušit</value></data>
+
+  <!-- Wizard Validation -->
+  <data name="ValidationNoSource.Title" xml:space="preserve"><value>Zdroj je povinný</value></data>
+  <data name="ValidationNoSource.Message" xml:space="preserve"><value>Před pokračováním vyberte originální instalační zdroj Windows.</value></data>
+  <data name="ValidationNoConfig.Title" xml:space="preserve"><value>Konfigurace je povinná</value></data>
+  <data name="ValidationNoConfig.Message" xml:space="preserve"><value>Před pokračováním vyberte předvolbu konfigurace.</value></data>
+  <data name="ValidationNoOutput.Title" xml:space="preserve"><value>Nastavení výstupu je povinné</value></data>
+  <data name="ValidationNoOutput.Message" xml:space="preserve"><value>Před pokračováním nakonfigurujte nastavení výstupu.</value></data>
 </root>

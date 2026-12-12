@@ -11,76 +11,73 @@
 
             <!-- Page Header -->
             <StackPanel Spacing="6">
-                <TextBlock x:Uid="BuildIsoPageTitle" Text="Build ISO" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
-                <TextBlock x:Uid="BuildIsoPageIntro" Text="Package your configured NØVA OS image into a bootable installation media."
+                <TextBlock Text="Build ISO" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                <TextBlock Text="Package your configured NØVA OS image into a bootable installation media."
                            FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
             </StackPanel>
 
             <!-- Output Settings Card -->
             <Border Style="{StaticResource NovaCardStyle}">
                 <StackPanel Spacing="16">
-                    <TextBlock x:Uid="CardOutputSettings" Text="Deployment Target &amp; Output" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+                    <TextBlock Text="Deployment Target &amp; Output" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
                     <Grid ColumnDefinitions="*, *" ColumnSpacing="20">
                         <StackPanel Spacing="8">
-                            <TextBlock x:Uid="LabelVolumeLabel" Text="Volume Label" FontSize="12" Foreground="#888888" />
-                            <TextBox Text="NOVA_OS_24H2_PRO"
+                            <TextBlock Text="Volume Label" FontSize="12" Foreground="#888888" />
+                            <TextBox Text="{x:Bind ViewModel.VolumeLabel, Mode=TwoWay}"
                                      Background="{StaticResource GraphiteBlackBrush}"
                                      Foreground="{StaticResource SilverBrightBrush}"
-                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
-                                     IsReadOnly="True" />
+                                     BorderBrush="{StaticResource GraphiteBorderBrush}" />
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Spacing="8">
-                            <TextBlock x:Uid="LabelOutputFormat" Text="Output Format" FontSize="12" Foreground="#888888" />
-                            <TextBox x:Uid="ValueOutputFormat" Text="Standard UEFI Bootable ISO (.iso)"
+                            <TextBlock Text="Output File Name" FontSize="12" Foreground="#888888" />
+                            <TextBox Text="{x:Bind ViewModel.OutputFileName, Mode=TwoWay}"
                                      Background="{StaticResource GraphiteBlackBrush}"
                                      Foreground="{StaticResource SilverBrightBrush}"
-                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
-                                     IsReadOnly="True" />
+                                     BorderBrush="{StaticResource GraphiteBorderBrush}" />
                         </StackPanel>
                     </Grid>
 
                     <StackPanel Spacing="8">
-                        <TextBlock x:Uid="LabelDestinationPath" Text="Destination Path" FontSize="12" Foreground="#888888" />
+                        <TextBlock Text="Destination Path" FontSize="12" Foreground="#888888" />
                         <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
-                            <TextBox Text="C:\NovaOS\Builds\NovaOS_24H2_x64.iso"
+                            <TextBox Text="{x:Bind ViewModel.OutputDirectory, Mode=TwoWay}"
                                      Background="{StaticResource GraphiteBlackBrush}"
                                      Foreground="{StaticResource SilverBrightBrush}"
-                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
-                                     IsReadOnly="True" />
-                            <Button Grid.Column="1" x:Uid="ChangeButton" Content="Change..."
+                                     BorderBrush="{StaticResource GraphiteBorderBrush}" />
+                            <Button Grid.Column="1" Content="Browse..."
                                     Background="{StaticResource GraphiteBlackBrush}"
                                     Foreground="{StaticResource SilverBrightBrush}"
                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
-                                    IsEnabled="False" />
+                                    Click="BrowseOutput_Click" />
                         </Grid>
                     </StackPanel>
                 </StackPanel>
             </Border>
 
-            <!-- Build Execution & Progress Placeholder -->
+            <!-- Build Execution -->
             <Border Style="{StaticResource NovaCardStyle}">
                 <StackPanel Spacing="18">
-                    <TextBlock x:Uid="CardBuildExecution" Text="Build Execution" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+                    <TextBlock Text="Build Execution" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
-                    <ProgressBar Value="0" Maximum="100" />
+                    <ProgressBar Value="{x:Bind ViewModel.Progress, Mode=OneWay}" Maximum="100" />
 
                     <Grid ColumnDefinitions="*, Auto">
-                        <TextBlock x:Uid="StatusIdle" Text="Status: Idle (Awaiting source validation)"
+                        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
                                    VerticalAlignment="Center" FontSize="13" Foreground="#9E9E9E" />
-                        <Button Grid.Column="1" x:Uid="GenerateButton" Content="Generate Image"
+                        <Button Grid.Column="1" Content="Generate Image"
                                 Background="{StaticResource AccentVioletBrush}"
                                 Foreground="White"
                                 FontWeight="SemiBold"
                                 Padding="20,10"
-                                IsEnabled="False" />
+                                IsEnabled="{x:Bind ViewModel.IsBuilding, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}"
+                                Click="Build_Click" />
                     </Grid>
 
-                    <Border Background="{StaticResource CosmicPurpleDarkBrush}" CornerRadius="6" Padding="14">
-                        <TextBlock x:Uid="NoticeIsoPipeline" Text="Direct ISO generation and DISM mounting pipelines are inactive during milestone 1 according to project safety rules."
-                                   FontStyle="Italic" FontSize="12" Foreground="#9E9E9E" />
-                    </Border>
+                    <TextBlock Text="{x:Bind ViewModel.Error, Mode=OneWay}" Foreground="Red" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.OutputPath, Mode=OneWay}" Foreground="#9E9E9E" FontSize="12" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.OutputSha256, Mode=OneWay}" Foreground="#9E9E9E" FontSize="12" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
 

@@ -3,13 +3,15 @@
     "mtime": 1797080603.3520622,
     "seen": 1797082378.210199,
     "ast_hash": "8b5b2d19fc489a9ec4049091397342ff",
-    "semantic_hash": "8b5b2d19fc489a9ec4049091397342ff"
+    "semantic_hash": "8b5b2d19fc489a9ec4049091397342ff",
+    "ast_empty": true
   },
   "NovaOS.Builder/.vscode/launch.json": {
     "mtime": 1797080603.3530686,
     "seen": 1797082378.210199,
     "ast_hash": "4ab8d8c4c2aed78af0bbd5fac6e4edef",
-    "semantic_hash": "4ab8d8c4c2aed78af0bbd5fac6e4edef"
+    "semantic_hash": "4ab8d8c4c2aed78af0bbd5fac6e4edef",
+    "ast_empty": true
   },
   "NovaOS.Builder/App.xaml": {
     "mtime": 1797080976.3034937,
@@ -19,21 +21,21 @@
   },
   "NovaOS.Builder/App.xaml.cs": {
     "mtime": 1797089838.9051125,
-    "seen": 1797090866.784111,
+    "seen": 1797113098.2726865,
     "ast_hash": "a7d9dfa73346b0a7e2d2f08f9c102d4e",
-    "semantic_hash": ""
+    "semantic_hash": "a7d9dfa73346b0a7e2d2f08f9c102d4e"
   },
   "NovaOS.Builder/MainPage.xaml": {
-    "mtime": 1797085755.788528,
-    "seen": 1797090866.784111,
-    "ast_hash": "e9f87b758abbc1e35516c7cc4d1a9d25",
-    "semantic_hash": ""
+    "mtime": 1797102493.4660394,
+    "seen": 1797113098.2732027,
+    "ast_hash": "c9a49ac497b4eced2046feed76f7a6b5",
+    "semantic_hash": "c9a49ac497b4eced2046feed76f7a6b5"
   },
   "NovaOS.Builder/MainPage.xaml.cs": {
-    "mtime": 1797080950.3271756,
-    "seen": 1797082378.210199,
-    "ast_hash": "634f7cb7941486cb8e7429ca465dcfc6",
-    "semantic_hash": "634f7cb7941486cb8e7429ca465dcfc6"
+    "mtime": 1797107121.2641075,
+    "seen": 1797113098.2737112,
+    "ast_hash": "083d448bf7ac0fb1a671f8d9ec15d88d",
+    "semantic_hash": "083d448bf7ac0fb1a671f8d9ec15d88d"
   },
   "NovaOS.Builder/MainWindow.xaml": {
     "mtime": 1797085755.7870102,
@@ -55,15 +57,15 @@
   },
   "NovaOS.Builder/Models/BuildConfigInfo.cs": {
     "mtime": 1797089844.2069938,
-    "seen": 1797090866.784111,
+    "seen": 1797113098.2737112,
     "ast_hash": "f15f995f331f992906318e31ecb36141",
-    "semantic_hash": ""
+    "semantic_hash": "f15f995f331f992906318e31ecb36141"
   },
   "NovaOS.Builder/Models/ProjectStatus.cs": {
     "mtime": 1797089844.1572952,
-    "seen": 1797090866.784111,
+    "seen": 1797113098.275247,
     "ast_hash": "f357a4c39a77b94b06ff2495e01e5ec8",
-    "semantic_hash": ""
+    "semantic_hash": "f357a4c39a77b94b06ff2495e01e5ec8"
   },
   "NovaOS.Builder/Models/WindowsSourceInfo.cs": {
     "mtime": 1797080765.15082,
@@ -73,123 +75,124 @@
   },
   "NovaOS.Builder/NovaOS.Builder.csproj": {
     "mtime": 1797087063.9438796,
-    "seen": 1797090866.784111,
+    "seen": 1797113098.275247,
     "ast_hash": "b14809e92a08320ea64d44b1eb332a4c",
-    "semantic_hash": ""
+    "semantic_hash": "b14809e92a08320ea64d44b1eb332a4c"
   },
   "NovaOS.Builder/NovaOS.Builder.slnx": {
-    "mtime": 1797080622.890297,
-    "seen": 1797082378.210199,
-    "ast_hash": "19c1ffa05e9adea6b965d70da2873a36",
-    "semantic_hash": "19c1ffa05e9adea6b965d70da2873a36"
+    "mtime": 1797104718.5905354,
+    "seen": 1797113098.275247,
+    "ast_hash": "129e196aecf3f34a6f2493c3fac88ca0",
+    "semantic_hash": "129e196aecf3f34a6f2493c3fac88ca0"
   },
   "NovaOS.Builder/Properties/launchSettings.json": {
     "mtime": 1797080603.4550128,
     "seen": 1797082378.210199,
     "ast_hash": "16ed331fecb8ae8685d51ad674c24b3f",
-    "semantic_hash": "16ed331fecb8ae8685d51ad674c24b3f"
+    "semantic_hash": "16ed331fecb8ae8685d51ad674c24b3f",
+    "ast_empty": true
   },
   "NovaOS.Builder/Services/INavigationService.cs": {
-    "mtime": 1797080833.8182688,
-    "seen": 1797082378.210199,
-    "ast_hash": "d5a7b16e7efbb01259b975fcf04a07a3",
-    "semantic_hash": "d5a7b16e7efbb01259b975fcf04a07a3"
+    "mtime": 1797109237.1084323,
+    "seen": 1797113098.2767613,
+    "ast_hash": "c153b200abe20cc78cedbc809e2e6509",
+    "semantic_hash": "c153b200abe20cc78cedbc809e2e6509"
   },
   "NovaOS.Builder/Services/IProjectDataService.cs": {
     "mtime": 1797089848.2653613,
-    "seen": 1797090866.784111,
+    "seen": 1797113098.2767613,
     "ast_hash": "67fc5ca98cfe21e8f947558fcd399bfd",
-    "semantic_hash": ""
+    "semantic_hash": "67fc5ca98cfe21e8f947558fcd399bfd"
   },
   "NovaOS.Builder/Styles/ThemeResources.xaml": {
     "mtime": 1797087186.1421146,
-    "seen": 1797090866.784111,
+    "seen": 1797113098.277767,
     "ast_hash": "416d6a56d0c8151a7f149465f25bbeff",
-    "semantic_hash": ""
+    "semantic_hash": "416d6a56d0c8151a7f149465f25bbeff"
   },
   "NovaOS.Builder/ViewModelLocator.cs": {
-    "mtime": 1797089833.6402793,
-    "seen": 1797090866.785633,
-    "ast_hash": "695bf4811775b9101ed74ec813b0a484",
-    "semantic_hash": ""
+    "mtime": 1797112190.5611124,
+    "seen": 1797113098.27827,
+    "ast_hash": "a5a133145093c0b7c04f4519ca5d6837",
+    "semantic_hash": "a5a133145093c0b7c04f4519ca5d6837"
   },
   "NovaOS.Builder/ViewModels/DashboardViewModel.cs": {
-    "mtime": 1797092035.8035161,
-    "seen": 1797092668.4214146,
-    "ast_hash": "c3a295df36e8cd69d9ed9e6667f86691",
-    "semantic_hash": ""
+    "mtime": 1797105586.7185254,
+    "seen": 1797113098.27827,
+    "ast_hash": "b2a47bab1ec588e85c4610e2cadbfffe",
+    "semantic_hash": "b2a47bab1ec588e85c4610e2cadbfffe"
   },
   "NovaOS.Builder/ViewModels/MainViewModel.cs": {
-    "mtime": 1797080841.0898244,
-    "seen": 1797082378.210199,
-    "ast_hash": "439d3f3e2a93b3c24ab06daa26787047",
-    "semantic_hash": "439d3f3e2a93b3c24ab06daa26787047"
+    "mtime": 1797106982.5137863,
+    "seen": 1797113098.27827,
+    "ast_hash": "4295886531a975cab5bfc5eb13842fb0",
+    "semantic_hash": "4295886531a975cab5bfc5eb13842fb0"
   },
   "NovaOS.Builder/ViewModels/PlaceholderViewModels.cs": {
-    "mtime": 1797092032.4314172,
-    "seen": 1797092668.4214146,
-    "ast_hash": "2477fcac16934d7cf84505ddffbb749d",
-    "semantic_hash": ""
+    "mtime": 1797112399.6535964,
+    "seen": 1797113098.27827,
+    "ast_hash": "5897e2120f626218149937c6d93f6a18",
+    "semantic_hash": "5897e2120f626218149937c6d93f6a18"
   },
   "NovaOS.Builder/Views/BuildConfigurationPage.xaml": {
     "mtime": 1797092026.3189895,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.27827,
     "ast_hash": "0e615f4b8cb00fc5dfaa1fc364541a37",
-    "semantic_hash": ""
+    "semantic_hash": "0e615f4b8cb00fc5dfaa1fc364541a37"
   },
   "NovaOS.Builder/Views/BuildConfigurationPage.xaml.cs": {
     "mtime": 1797092049.8837821,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.27827,
     "ast_hash": "33fd9ec087520d30f3c32999248e9aef",
-    "semantic_hash": ""
+    "semantic_hash": "33fd9ec087520d30f3c32999248e9aef"
   },
   "NovaOS.Builder/Views/BuildIsoPage.xaml": {
-    "mtime": 1797087388.0082996,
-    "seen": 1797090866.785633,
-    "ast_hash": "892af0931a6e2b7bd1f3882961db6559",
-    "semantic_hash": ""
+    "mtime": 1797112724.379792,
+    "seen": 1797113098.27827,
+    "ast_hash": "a399870861ce3c7fbf451a22fe395ccb",
+    "semantic_hash": "a399870861ce3c7fbf451a22fe395ccb"
   },
   "NovaOS.Builder/Views/BuildIsoPage.xaml.cs": {
-    "mtime": 1797080853.130275,
-    "seen": 1797082378.210199,
-    "ast_hash": "09c1b64f19c3d93ecc29ab898531743a",
-    "semantic_hash": "09c1b64f19c3d93ecc29ab898531743a"
+    "mtime": 1797112718.9238627,
+    "seen": 1797113098.27827,
+    "ast_hash": "9ff671c53394050a7a6c97f7d21cbc78",
+    "semantic_hash": "9ff671c53394050a7a6c97f7d21cbc78"
   },
   "NovaOS.Builder/Views/DashboardPage.xaml": {
-    "mtime": 1797090455.8303525,
-    "seen": 1797090866.785633,
-    "ast_hash": "fd06bed4eee9ea0fa30c0a889a16351d",
-    "semantic_hash": ""
+    "mtime": 1797108733.9429505,
+    "seen": 1797113098.27827,
+    "ast_hash": "20f947a8012288fdc59264ccf17ac283",
+    "semantic_hash": "20f947a8012288fdc59264ccf17ac283"
   },
   "NovaOS.Builder/Views/DashboardPage.xaml.cs": {
-    "mtime": 1797080843.5557494,
-    "seen": 1797082378.210199,
-    "ast_hash": "c3560e69a6fcef0605b1835b06845d52",
-    "semantic_hash": "c3560e69a6fcef0605b1835b06845d52"
+    "mtime": 1797107682.698658,
+    "seen": 1797113098.2797818,
+    "ast_hash": "93c468b891a921b976428677f18bff63",
+    "semantic_hash": "93c468b891a921b976428677f18bff63"
   },
   "NovaOS.Builder/Views/SettingsPage.xaml": {
     "mtime": 1797087688.938144,
-    "seen": 1797090866.785633,
+    "seen": 1797113098.2797818,
     "ast_hash": "73477401854d7ae705c8c440bea06366",
-    "semantic_hash": ""
+    "semantic_hash": "73477401854d7ae705c8c440bea06366"
   },
   "NovaOS.Builder/Views/SettingsPage.xaml.cs": {
     "mtime": 1797087710.3223298,
-    "seen": 1797090866.785633,
+    "seen": 1797113098.2797818,
     "ast_hash": "5cf61680c11d61bc179f1ebc0d117d35",
-    "semantic_hash": ""
+    "semantic_hash": "5cf61680c11d61bc179f1ebc0d117d35"
   },
   "NovaOS.Builder/Views/WindowsSourcePage.xaml": {
-    "mtime": 1797088380.717197,
-    "seen": 1797090866.785633,
-    "ast_hash": "4ecea9c67609d287e10d13ffd1ee7bb1",
-    "semantic_hash": ""
+    "mtime": 1797112451.9937983,
+    "seen": 1797113098.2797818,
+    "ast_hash": "bcc04128b4304c42c5f4b40f7df95f97",
+    "semantic_hash": "bcc04128b4304c42c5f4b40f7df95f97"
   },
   "NovaOS.Builder/Views/WindowsSourcePage.xaml.cs": {
-    "mtime": 1797080846.6901946,
-    "seen": 1797082378.210199,
-    "ast_hash": "d794cb288c497bc67f3f3540d6c4761d",
-    "semantic_hash": "d794cb288c497bc67f3f3540d6c4761d"
+    "mtime": 1797112432.350022,
+    "seen": 1797113098.2797818,
+    "ast_hash": "8d4e4e53e40179ae96e4c5ce481f07b1",
+    "semantic_hash": "8d4e4e53e40179ae96e4c5ce481f07b1"
   },
   "NovaOS.Builder/AGENTS.md": {
     "mtime": 1797080603.356313,
@@ -199,27 +202,27 @@
   },
   "NovaOS.Builder/Models/NovaConfiguration.cs": {
     "mtime": 1797091995.6851432,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.275247,
     "ast_hash": "f965b3dc7632ff64687da7b98012e9a7",
-    "semantic_hash": ""
+    "semantic_hash": "f965b3dc7632ff64687da7b98012e9a7"
   },
   "NovaOS.Builder/Models/NovaConfigurationJsonContext.cs": {
     "mtime": 1797092000.1560843,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.275247,
     "ast_hash": "3288170b218f316031eb318f9e4a4003",
-    "semantic_hash": ""
+    "semantic_hash": "3288170b218f316031eb318f9e4a4003"
   },
   "NovaOS.Builder/Services/ConfigurationService.cs": {
     "mtime": 1797092042.5233288,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.275247,
     "ast_hash": "b37b204f5693e1178a99aac441956d39",
-    "semantic_hash": ""
+    "semantic_hash": "b37b204f5693e1178a99aac441956d39"
   },
   "NovaOS.Builder/Services/IConfigurationService.cs": {
     "mtime": 1797089322.1621327,
-    "seen": 1797090866.784111,
+    "seen": 1797113098.2767613,
     "ast_hash": "729dc71fca241e93f8e2f241f0e6b21f",
-    "semantic_hash": ""
+    "semantic_hash": "729dc71fca241e93f8e2f241f0e6b21f"
   },
   "NovaOS.Builder/Assets/Fonts/OFL.txt": {
     "mtime": 1797087061.220665,
@@ -331,26 +334,792 @@
   },
   "NovaOS.Builder/Converters/BoolToVisibilityConverter.cs": {
     "mtime": 1797091989.1891413,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.2726865,
     "ast_hash": "2a8e4d29844c9bdf3089b2e35f55fe1f",
-    "semantic_hash": ""
+    "semantic_hash": "2a8e4d29844c9bdf3089b2e35f55fe1f"
   },
   "NovaOS.Builder/Converters/SelectedCardBackgroundConverter.cs": {
     "mtime": 1797091989.2975075,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.2732027,
     "ast_hash": "12da5cd296bcf0f483fbdadc520c0595",
-    "semantic_hash": ""
+    "semantic_hash": "12da5cd296bcf0f483fbdadc520c0595"
   },
   "NovaOS.Builder/Converters/SelectedCardBorderBrushConverter.cs": {
     "mtime": 1797091989.2454011,
-    "seen": 1797092668.4214146,
+    "seen": 1797113098.2732027,
     "ast_hash": "d8275881bee957b171cc7dd8ed24e432",
-    "semantic_hash": ""
+    "semantic_hash": "d8275881bee957b171cc7dd8ed24e432"
   },
   "README.cs-CZ.md": {
     "mtime": 1797090889.0543687,
     "seen": 1797092668.4214146,
     "ast_hash": "f908c5eccdc060b7e84907603e9566b8",
     "semantic_hash": ""
+  },
+  "NovaOS.Builder/Models/BuildProject.cs": {
+    "mtime": 1797102493.5546415,
+    "seen": 1797113098.2737112,
+    "ast_hash": "2d9ef5e0f345d812b60af7ff1e2cd19a",
+    "semantic_hash": "2d9ef5e0f345d812b60af7ff1e2cd19a"
+  },
+  "NovaOS.Builder/Models/BuildProjectJsonContext.cs": {
+    "mtime": 1797102493.5561583,
+    "seen": 1797113098.2737112,
+    "ast_hash": "ae95da33b185a581c5653b214e9608e8",
+    "semantic_hash": "ae95da33b185a581c5653b214e9608e8"
+  },
+  "NovaOS.Builder/Models/SystemInfo.cs": {
+    "mtime": 1797102493.5561583,
+    "seen": 1797113098.275247,
+    "ast_hash": "ceaa542230ae29034956aebbaa1a181f",
+    "semantic_hash": "ceaa542230ae29034956aebbaa1a181f"
+  },
+  "NovaOS.Builder/Services/ILocalizationService.cs": {
+    "mtime": 1797104863.2758884,
+    "seen": 1797113098.2767613,
+    "ast_hash": "b842929e9b7ed607352ca82b415fec25",
+    "semantic_hash": "b842929e9b7ed607352ca82b415fec25"
+  },
+  "NovaOS.Builder/Services/IProjectService.cs": {
+    "mtime": 1797102493.5561583,
+    "seen": 1797113098.2767613,
+    "ast_hash": "ade443810c695d168ed2952daa4e80f9",
+    "semantic_hash": "ade443810c695d168ed2952daa4e80f9"
+  },
+  "NovaOS.Builder/Services/ISystemInfoService.cs": {
+    "mtime": 1797102493.5576804,
+    "seen": 1797113098.2767613,
+    "ast_hash": "9dabe8d148ffd762ad8c101467ab1614",
+    "semantic_hash": "9dabe8d148ffd762ad8c101467ab1614"
+  },
+  "NovaOS.Builder/Services/ProjectService.cs": {
+    "mtime": 1797102493.5586877,
+    "seen": 1797113098.277767,
+    "ast_hash": "68b9b09bca4f827fa8c4c9308a938b92",
+    "semantic_hash": "68b9b09bca4f827fa8c4c9308a938b92"
+  },
+  "NovaOS.Builder/Services/SystemInfoService.cs": {
+    "mtime": 1797105245.620113,
+    "seen": 1797113098.277767,
+    "ast_hash": "e865747557eccc2f2cffdeae1d48fb70",
+    "semantic_hash": "e865747557eccc2f2cffdeae1d48fb70"
+  },
+  "NovaOS.Builder/Views/BuildWizardPage.xaml": {
+    "mtime": 1797107450.2340047,
+    "seen": 1797113098.27827,
+    "ast_hash": "73faebfdce5cb8380822cfc9897aa4ad",
+    "semantic_hash": "73faebfdce5cb8380822cfc9897aa4ad"
+  },
+  "NovaOS.Builder/Views/BuildWizardPage.xaml.cs": {
+    "mtime": 1797107838.2667675,
+    "seen": 1797113098.27827,
+    "ast_hash": "80ac1c0e4a6a1a88dda7b43d25d4b6d6",
+    "semantic_hash": "80ac1c0e4a6a1a88dda7b43d25d4b6d6"
+  },
+  "NovaOS.Builder/Views/WizardCompletionPage.xaml": {
+    "mtime": 1797102493.5607126,
+    "seen": 1797113098.2797818,
+    "ast_hash": "282ba31a3f1e9092a999070f6e43d831",
+    "semantic_hash": "282ba31a3f1e9092a999070f6e43d831"
+  },
+  "NovaOS.Builder/Views/WizardCompletionPage.xaml.cs": {
+    "mtime": 1797107890.0913532,
+    "seen": 1797113098.2797818,
+    "ast_hash": "448aeb35d7f9999b422b6c43eaf08089",
+    "semantic_hash": "448aeb35d7f9999b422b6c43eaf08089"
+  },
+  "NovaOS.Builder/Documentation/REDESIGN_1.0_PHASE_A_AUDIT.md": {
+    "mtime": 1797102493.5546415,
+    "seen": 1797104560.5275633,
+    "ast_hash": "860bf3aec7e3caf07fb90c11dce1aff5",
+    "semantic_hash": ""
+  },
+  "NovaOS.Builder/Services/NavigationRoute.cs": {
+    "mtime": 1797107811.0747561,
+    "seen": 1797113098.2767613,
+    "ast_hash": "b283df6aef6b93da520140e354fd5c6a",
+    "semantic_hash": "b283df6aef6b93da520140e354fd5c6a"
+  },
+  "NovaOS.Builder/Documentation/Vision/NOVA_CONTROL_CENTER.md": {
+    "mtime": 1797104516.0,
+    "seen": 1797108219.5157506,
+    "ast_hash": "a7868933df6495a17a4a18ea2b38b270",
+    "semantic_hash": ""
+  },
+  "NovaOS.Builder/Documentation/Vision/NOVA_OS_BUILDER.md": {
+    "mtime": 1797104516.0,
+    "seen": 1797108219.5157506,
+    "ast_hash": "2c56b248f6062fa4784d9cc3cd2419bc",
+    "semantic_hash": ""
+  },
+  "NovaOS.Builder/Documentation/Vision/NOVA_WELCOME.md": {
+    "mtime": 1797104516.0,
+    "seen": 1797108219.5157506,
+    "ast_hash": "8e2ccb9050c6b1fbbb05ef9fdffcadab",
+    "semantic_hash": ""
+  },
+  "NovaOS.Builder/Documentation/Vision/README.md": {
+    "mtime": 1797104516.0,
+    "seen": 1797108219.5157506,
+    "ast_hash": "c635eb5d7de85a44ffae2510e88cd74a",
+    "semantic_hash": ""
+  },
+  "NovaOS.Builder/Converters/InverseBoolConverter.cs": {
+    "mtime": 1797112730.4723203,
+    "seen": 1797113098.2732027,
+    "ast_hash": "c72cb5cb16446760afaee6a6ece4b91e",
+    "semantic_hash": "c72cb5cb16446760afaee6a6ece4b91e"
+  },
+  "NovaOS.Builder/Services/IWindowsImageInspector.cs": {
+    "mtime": 1797112131.0276575,
+    "seen": 1797113098.2767613,
+    "ast_hash": "0412273f4361c51b4164e56e056f525f",
+    "semantic_hash": "0412273f4361c51b4164e56e056f525f"
+  },
+  "NovaOS.Builder/Services/WindowsImageInspector.cs": {
+    "mtime": 1797112155.9586892,
+    "seen": 1797113098.277767,
+    "ast_hash": "e96dece4aa44222e9d9b17911f4c5250",
+    "semantic_hash": "e96dece4aa44222e9d9b17911f4c5250"
+  },
+  "NovaOS.Builder/ViewModels/BuildIsoViewModel.cs": {
+    "mtime": 1797112715.5616972,
+    "seen": 1797113098.27827,
+    "ast_hash": "b86c191fa852a7647fe13b451389cc7f",
+    "semantic_hash": "b86c191fa852a7647fe13b451389cc7f"
+  },
+  "NovaOS.Builder/ViewModels/WindowsSourceViewModel.cs": {
+    "mtime": 1797112399.3192718,
+    "seen": 1797113098.27827,
+    "ast_hash": "499e50ea944a5993312d7a0d9a2de4aa",
+    "semantic_hash": "499e50ea944a5993312d7a0d9a2de4aa"
+  },
+  "NovaOS.ControlCenter/App.xaml": {
+    "mtime": 1797110263.916609,
+    "seen": 1797113098.2797818,
+    "ast_hash": "4c6bd6cc3cf149bcf38c766482e9c052",
+    "semantic_hash": "4c6bd6cc3cf149bcf38c766482e9c052"
+  },
+  "NovaOS.ControlCenter/App.xaml.cs": {
+    "mtime": 1797110263.951188,
+    "seen": 1797113098.2813604,
+    "ast_hash": "8b4952e41e68b6de72e4776807221f4a",
+    "semantic_hash": "8b4952e41e68b6de72e4776807221f4a"
+  },
+  "NovaOS.ControlCenter/Converters/BoolToVisibilityConverter.cs": {
+    "mtime": 1797110263.992502,
+    "seen": 1797113098.2813604,
+    "ast_hash": "dc86b6469e2b485fcac0be388b4dcd60",
+    "semantic_hash": "dc86b6469e2b485fcac0be388b4dcd60"
+  },
+  "NovaOS.ControlCenter/Converters/SelectedCardBackgroundConverter.cs": {
+    "mtime": 1797110264.023969,
+    "seen": 1797113098.2813604,
+    "ast_hash": "01ea887a47fcad64fd6b5a172f49a217",
+    "semantic_hash": "01ea887a47fcad64fd6b5a172f49a217"
+  },
+  "NovaOS.ControlCenter/Converters/SelectedCardBorderBrushConverter.cs": {
+    "mtime": 1797110264.0611815,
+    "seen": 1797113098.2813604,
+    "ast_hash": "824337b3836d2c0fdcdb966cfd556270",
+    "semantic_hash": "824337b3836d2c0fdcdb966cfd556270"
+  },
+  "NovaOS.ControlCenter/MainPage.xaml": {
+    "mtime": 1797110264.095363,
+    "seen": 1797113098.2813604,
+    "ast_hash": "84b8c3d078dc599969f0540dded02a58",
+    "semantic_hash": "84b8c3d078dc599969f0540dded02a58"
+  },
+  "NovaOS.ControlCenter/MainPage.xaml.cs": {
+    "mtime": 1797110264.1290967,
+    "seen": 1797113098.2813604,
+    "ast_hash": "7275cd71eb49c4cc78a09c7e8ea97bed",
+    "semantic_hash": "7275cd71eb49c4cc78a09c7e8ea97bed"
+  },
+  "NovaOS.ControlCenter/MainWindow.xaml": {
+    "mtime": 1797110264.1636958,
+    "seen": 1797113098.2813604,
+    "ast_hash": "022d978d307c2f6d6fc8979b2076289c",
+    "semantic_hash": "022d978d307c2f6d6fc8979b2076289c"
+  },
+  "NovaOS.ControlCenter/MainWindow.xaml.cs": {
+    "mtime": 1797110264.1971488,
+    "seen": 1797113098.2813604,
+    "ast_hash": "978a966405f37048d3003357762ab221",
+    "semantic_hash": "978a966405f37048d3003357762ab221"
+  },
+  "NovaOS.ControlCenter/Models/ActivityItem.cs": {
+    "mtime": 1797110264.23231,
+    "seen": 1797113098.2813604,
+    "ast_hash": "0700973a3d40d603beaa2de8ddff917b",
+    "semantic_hash": "0700973a3d40d603beaa2de8ddff917b"
+  },
+  "NovaOS.ControlCenter/Models/BuildConfigInfo.cs": {
+    "mtime": 1797110264.2683346,
+    "seen": 1797113098.2813604,
+    "ast_hash": "387f5eb793724a39b387253b885408fd",
+    "semantic_hash": "387f5eb793724a39b387253b885408fd"
+  },
+  "NovaOS.ControlCenter/Models/BuildProject.cs": {
+    "mtime": 1797110264.3026671,
+    "seen": 1797113098.2813604,
+    "ast_hash": "51a124f43c46d28b60c2af68d8507308",
+    "semantic_hash": "51a124f43c46d28b60c2af68d8507308"
+  },
+  "NovaOS.ControlCenter/Models/BuildProjectJsonContext.cs": {
+    "mtime": 1797110264.3388977,
+    "seen": 1797113098.2813604,
+    "ast_hash": "383b8d9672edc95d915df17f68414693",
+    "semantic_hash": "383b8d9672edc95d915df17f68414693"
+  },
+  "NovaOS.ControlCenter/Models/NovaConfiguration.cs": {
+    "mtime": 1797110264.3698277,
+    "seen": 1797113098.2829094,
+    "ast_hash": "007af6aee8d318f43e8e5d4ac2c591d7",
+    "semantic_hash": "007af6aee8d318f43e8e5d4ac2c591d7"
+  },
+  "NovaOS.ControlCenter/Models/NovaConfigurationJsonContext.cs": {
+    "mtime": 1797110264.4056494,
+    "seen": 1797113098.2829094,
+    "ast_hash": "a7336c8f3fa90f16497fcd0158c426a1",
+    "semantic_hash": "a7336c8f3fa90f16497fcd0158c426a1"
+  },
+  "NovaOS.ControlCenter/Models/ProjectStatus.cs": {
+    "mtime": 1797110264.4371529,
+    "seen": 1797113098.2829094,
+    "ast_hash": "6e4b4b50c1a3e51f4be4ea704df19ef9",
+    "semantic_hash": "6e4b4b50c1a3e51f4be4ea704df19ef9"
+  },
+  "NovaOS.ControlCenter/Models/SystemInfo.cs": {
+    "mtime": 1797110264.4698849,
+    "seen": 1797113098.2829094,
+    "ast_hash": "79b28efcf382afd9e25e2249b38afc48",
+    "semantic_hash": "79b28efcf382afd9e25e2249b38afc48"
+  },
+  "NovaOS.ControlCenter/Models/WindowsSourceInfo.cs": {
+    "mtime": 1797110264.5039442,
+    "seen": 1797113098.2834272,
+    "ast_hash": "ef00ed3dce9855d10121249130d59d7b",
+    "semantic_hash": "ef00ed3dce9855d10121249130d59d7b"
+  },
+  "NovaOS.ControlCenter/NovaOS.ControlCenter.csproj": {
+    "mtime": 1797110245.6962643,
+    "seen": 1797113098.2834272,
+    "ast_hash": "8439f91d8464d05b1ad7343acc0ac753",
+    "semantic_hash": "8439f91d8464d05b1ad7343acc0ac753"
+  },
+  "NovaOS.ControlCenter/NovaOS.ControlCenter.slnx": {
+    "mtime": 1797110245.7313373,
+    "seen": 1797113098.2834272,
+    "ast_hash": "482c3fc170e61361af5e9c1763e2d795",
+    "semantic_hash": "482c3fc170e61361af5e9c1763e2d795"
+  },
+  "NovaOS.ControlCenter/Properties/launchSettings.json": {
+    "mtime": 1797110277.2775478,
+    "seen": 1797113098.2834272,
+    "ast_hash": "ecb609156e7808e37e7fe8b190eae5eb",
+    "semantic_hash": "ecb609156e7808e37e7fe8b190eae5eb",
+    "ast_empty": true
+  },
+  "NovaOS.ControlCenter/Services/ConfigurationService.cs": {
+    "mtime": 1797110264.5841901,
+    "seen": 1797113098.2834272,
+    "ast_hash": "bed491d3c5b34a7ce5bda84f6569f02e",
+    "semantic_hash": "bed491d3c5b34a7ce5bda84f6569f02e"
+  },
+  "NovaOS.ControlCenter/Services/IConfigurationService.cs": {
+    "mtime": 1797110264.6213713,
+    "seen": 1797113098.2839358,
+    "ast_hash": "5d2e79fa49c40a465c5d0be573a97618",
+    "semantic_hash": "5d2e79fa49c40a465c5d0be573a97618"
+  },
+  "NovaOS.ControlCenter/Services/ILocalizationService.cs": {
+    "mtime": 1797110264.6539874,
+    "seen": 1797113098.2839358,
+    "ast_hash": "2daa0c446c9cba3b5a62a4dddb17dfe1",
+    "semantic_hash": "2daa0c446c9cba3b5a62a4dddb17dfe1"
+  },
+  "NovaOS.ControlCenter/Services/INavigationService.cs": {
+    "mtime": 1797110264.6896415,
+    "seen": 1797113098.2839358,
+    "ast_hash": "9ec67b2608914e1e1f5ef6eb8f7c6483",
+    "semantic_hash": "9ec67b2608914e1e1f5ef6eb8f7c6483"
+  },
+  "NovaOS.ControlCenter/Services/IProjectDataService.cs": {
+    "mtime": 1797110264.725316,
+    "seen": 1797113098.2839358,
+    "ast_hash": "a00cba2bc360e7ed0042f00426f0235e",
+    "semantic_hash": "a00cba2bc360e7ed0042f00426f0235e"
+  },
+  "NovaOS.ControlCenter/Services/IProjectService.cs": {
+    "mtime": 1797110264.7614148,
+    "seen": 1797113098.2839358,
+    "ast_hash": "ec8457364e9f1abad1610639f009d773",
+    "semantic_hash": "ec8457364e9f1abad1610639f009d773"
+  },
+  "NovaOS.ControlCenter/Services/ISystemInfoService.cs": {
+    "mtime": 1797110264.7934344,
+    "seen": 1797113098.2839358,
+    "ast_hash": "fc2dde3f5a900acc13e7043b8304d410",
+    "semantic_hash": "fc2dde3f5a900acc13e7043b8304d410"
+  },
+  "NovaOS.ControlCenter/Services/NavigationRoute.cs": {
+    "mtime": 1797110264.8255043,
+    "seen": 1797113098.2839358,
+    "ast_hash": "0bcb6fcb33fde27378c51fa19a971df0",
+    "semantic_hash": "0bcb6fcb33fde27378c51fa19a971df0"
+  },
+  "NovaOS.ControlCenter/Services/ProjectService.cs": {
+    "mtime": 1797110264.8581705,
+    "seen": 1797113098.2839358,
+    "ast_hash": "a880bb953238bbc28050af5d015cc887",
+    "semantic_hash": "a880bb953238bbc28050af5d015cc887"
+  },
+  "NovaOS.ControlCenter/Services/SystemInfoService.cs": {
+    "mtime": 1797110264.8996975,
+    "seen": 1797113098.2839358,
+    "ast_hash": "7ccb139844954920725ddcb8419dcdfc",
+    "semantic_hash": "7ccb139844954920725ddcb8419dcdfc"
+  },
+  "NovaOS.ControlCenter/Styles/ThemeResources.xaml": {
+    "mtime": 1797110196.8468544,
+    "seen": 1797113098.2839358,
+    "ast_hash": "416d6a56d0c8151a7f149465f25bbeff",
+    "semantic_hash": "416d6a56d0c8151a7f149465f25bbeff"
+  },
+  "NovaOS.ControlCenter/ViewModelLocator.cs": {
+    "mtime": 1797110264.9398189,
+    "seen": 1797113098.2839358,
+    "ast_hash": "166dd6baf82dc345f2683773bc2ad2da",
+    "semantic_hash": "166dd6baf82dc345f2683773bc2ad2da"
+  },
+  "NovaOS.ControlCenter/ViewModels/DashboardViewModel.cs": {
+    "mtime": 1797110264.9742267,
+    "seen": 1797113098.2839358,
+    "ast_hash": "6eac088d31edb713f78e71db2180e83c",
+    "semantic_hash": "6eac088d31edb713f78e71db2180e83c"
+  },
+  "NovaOS.ControlCenter/ViewModels/MainViewModel.cs": {
+    "mtime": 1797110265.0114102,
+    "seen": 1797113098.2839358,
+    "ast_hash": "d59d0dd670baafc5d868d41239735e27",
+    "semantic_hash": "d59d0dd670baafc5d868d41239735e27"
+  },
+  "NovaOS.ControlCenter/ViewModels/PlaceholderViewModels.cs": {
+    "mtime": 1797110265.0465484,
+    "seen": 1797113098.2854474,
+    "ast_hash": "dee3a9ff71cdf51571db61b040ef6dd1",
+    "semantic_hash": "dee3a9ff71cdf51571db61b040ef6dd1"
+  },
+  "NovaOS.ControlCenter/Views/BuildConfigurationPage.xaml": {
+    "mtime": 1797110265.079608,
+    "seen": 1797113098.2854474,
+    "ast_hash": "99c3bd3b98473b187f8293cbae6560a6",
+    "semantic_hash": "99c3bd3b98473b187f8293cbae6560a6"
+  },
+  "NovaOS.ControlCenter/Views/BuildConfigurationPage.xaml.cs": {
+    "mtime": 1797110265.116842,
+    "seen": 1797113098.2854474,
+    "ast_hash": "d567d61c578c920767ee86eb5889a7ab",
+    "semantic_hash": "d567d61c578c920767ee86eb5889a7ab"
+  },
+  "NovaOS.ControlCenter/Views/BuildIsoPage.xaml": {
+    "mtime": 1797110265.1473339,
+    "seen": 1797113098.2854474,
+    "ast_hash": "3d1dcd3e0fd5f192aac1e95e6057ba5f",
+    "semantic_hash": "3d1dcd3e0fd5f192aac1e95e6057ba5f"
+  },
+  "NovaOS.ControlCenter/Views/BuildIsoPage.xaml.cs": {
+    "mtime": 1797110265.181611,
+    "seen": 1797113098.2854474,
+    "ast_hash": "5fb96bec32d31eb589b8ccab59b2578e",
+    "semantic_hash": "5fb96bec32d31eb589b8ccab59b2578e"
+  },
+  "NovaOS.ControlCenter/Views/BuildWizardPage.xaml": {
+    "mtime": 1797110265.2158287,
+    "seen": 1797113098.2854474,
+    "ast_hash": "78f561700d40283731c764287a5cc125",
+    "semantic_hash": "78f561700d40283731c764287a5cc125"
+  },
+  "NovaOS.ControlCenter/Views/BuildWizardPage.xaml.cs": {
+    "mtime": 1797110265.2555895,
+    "seen": 1797113098.2854474,
+    "ast_hash": "ccfebcdafd13920459ffa7e605ad60c2",
+    "semantic_hash": "ccfebcdafd13920459ffa7e605ad60c2"
+  },
+  "NovaOS.ControlCenter/Views/DashboardPage.xaml": {
+    "mtime": 1797110265.2934327,
+    "seen": 1797113098.2854474,
+    "ast_hash": "af6367b8b83db0ea445b2537f01cb586",
+    "semantic_hash": "af6367b8b83db0ea445b2537f01cb586"
+  },
+  "NovaOS.ControlCenter/Views/DashboardPage.xaml.cs": {
+    "mtime": 1797110265.3297112,
+    "seen": 1797113098.2854474,
+    "ast_hash": "c7dd430957f3945cd9b5db78f2ed29ed",
+    "semantic_hash": "c7dd430957f3945cd9b5db78f2ed29ed"
+  },
+  "NovaOS.ControlCenter/Views/SettingsPage.xaml": {
+    "mtime": 1797110265.3636713,
+    "seen": 1797113098.2870364,
+    "ast_hash": "b33f744d8052d1096cc360da825ce807",
+    "semantic_hash": "b33f744d8052d1096cc360da825ce807"
+  },
+  "NovaOS.ControlCenter/Views/SettingsPage.xaml.cs": {
+    "mtime": 1797110265.3996058,
+    "seen": 1797113098.2870364,
+    "ast_hash": "b52fcf5ed39d139053641502073dd10a",
+    "semantic_hash": "b52fcf5ed39d139053641502073dd10a"
+  },
+  "NovaOS.ControlCenter/Views/WindowsSourcePage.xaml": {
+    "mtime": 1797110265.433992,
+    "seen": 1797113098.2870364,
+    "ast_hash": "ac6b870de33bf679ea4907a99231aeaa",
+    "semantic_hash": "ac6b870de33bf679ea4907a99231aeaa"
+  },
+  "NovaOS.ControlCenter/Views/WindowsSourcePage.xaml.cs": {
+    "mtime": 1797110265.4828691,
+    "seen": 1797113098.2870364,
+    "ast_hash": "f0f75d817120739fdb98fe423a1b5184",
+    "semantic_hash": "f0f75d817120739fdb98fe423a1b5184"
+  },
+  "NovaOS.ControlCenter/Views/WizardCompletionPage.xaml": {
+    "mtime": 1797110265.5170784,
+    "seen": 1797113098.2870364,
+    "ast_hash": "c34623c79d84f89e6410efa29682ec8d",
+    "semantic_hash": "c34623c79d84f89e6410efa29682ec8d"
+  },
+  "NovaOS.ControlCenter/Views/WizardCompletionPage.xaml.cs": {
+    "mtime": 1797110265.555804,
+    "seen": 1797113098.2870364,
+    "ast_hash": "f56d3edd4c1a6a491900c393aaac362e",
+    "semantic_hash": "f56d3edd4c1a6a491900c393aaac362e"
+  },
+  "NovaOS.Shared.Contracts/NovaOS.Shared.Contracts.csproj": {
+    "mtime": 1797110373.5430949,
+    "seen": 1797113098.2870364,
+    "ast_hash": "a4c1e5d5a20394a50e29cee376463c39",
+    "semantic_hash": "a4c1e5d5a20394a50e29cee376463c39"
+  },
+  "NovaOS.Welcome/.vscode/extensions.json": {
+    "mtime": 1797109667.4648588,
+    "seen": 1797113098.2870364,
+    "ast_hash": "8b5b2d19fc489a9ec4049091397342ff",
+    "semantic_hash": "8b5b2d19fc489a9ec4049091397342ff",
+    "ast_empty": true
+  },
+  "NovaOS.Welcome/.vscode/launch.json": {
+    "mtime": 1797109667.4673986,
+    "seen": 1797113098.2870364,
+    "ast_hash": "4ab8d8c4c2aed78af0bbd5fac6e4edef",
+    "semantic_hash": "4ab8d8c4c2aed78af0bbd5fac6e4edef",
+    "ast_empty": true
+  },
+  "NovaOS.Welcome/App.xaml": {
+    "mtime": 1797110261.8524075,
+    "seen": 1797113098.2870364,
+    "ast_hash": "fc7a12480d80715394fa36db611d6bea",
+    "semantic_hash": "fc7a12480d80715394fa36db611d6bea"
+  },
+  "NovaOS.Welcome/App.xaml.cs": {
+    "mtime": 1797110261.8866997,
+    "seen": 1797113098.2880414,
+    "ast_hash": "d14ff0a3f61b9eefd88ce09bc3a66287",
+    "semantic_hash": "d14ff0a3f61b9eefd88ce09bc3a66287"
+  },
+  "NovaOS.Welcome/Converters/BoolToVisibilityConverter.cs": {
+    "mtime": 1797110261.924413,
+    "seen": 1797113098.2880414,
+    "ast_hash": "33a56445a0334eb348e1cb0413de2fe0",
+    "semantic_hash": "33a56445a0334eb348e1cb0413de2fe0"
+  },
+  "NovaOS.Welcome/Converters/SelectedCardBackgroundConverter.cs": {
+    "mtime": 1797110261.9565587,
+    "seen": 1797113098.2880414,
+    "ast_hash": "685d2e09a05d1e63369a4dcaa7e73c8d",
+    "semantic_hash": "685d2e09a05d1e63369a4dcaa7e73c8d"
+  },
+  "NovaOS.Welcome/Converters/SelectedCardBorderBrushConverter.cs": {
+    "mtime": 1797110261.989343,
+    "seen": 1797113098.2880414,
+    "ast_hash": "610993a951c5f314bbf52d4e3749f1e9",
+    "semantic_hash": "610993a951c5f314bbf52d4e3749f1e9"
+  },
+  "NovaOS.Welcome/MainPage.xaml": {
+    "mtime": 1797110262.0238252,
+    "seen": 1797113098.2885444,
+    "ast_hash": "d76d35c13db720a985db3a91734f2882",
+    "semantic_hash": "d76d35c13db720a985db3a91734f2882"
+  },
+  "NovaOS.Welcome/MainPage.xaml.cs": {
+    "mtime": 1797110262.0594895,
+    "seen": 1797113098.2885444,
+    "ast_hash": "1f1bb40d073c96f8d00831218329460d",
+    "semantic_hash": "1f1bb40d073c96f8d00831218329460d"
+  },
+  "NovaOS.Welcome/MainWindow.xaml": {
+    "mtime": 1797110262.0987813,
+    "seen": 1797113098.2885444,
+    "ast_hash": "78e367e29dd2b7c91ac0f2fcc000ab85",
+    "semantic_hash": "78e367e29dd2b7c91ac0f2fcc000ab85"
+  },
+  "NovaOS.Welcome/MainWindow.xaml.cs": {
+    "mtime": 1797110262.1338296,
+    "seen": 1797113098.2885444,
+    "ast_hash": "b45011bf60fcbae8199b280178cd0f84",
+    "semantic_hash": "b45011bf60fcbae8199b280178cd0f84"
+  },
+  "NovaOS.Welcome/Models/ActivityItem.cs": {
+    "mtime": 1797110262.169379,
+    "seen": 1797113098.2885444,
+    "ast_hash": "fb629782a2f9cb44f9d3a093b2c5d941",
+    "semantic_hash": "fb629782a2f9cb44f9d3a093b2c5d941"
+  },
+  "NovaOS.Welcome/Models/BuildConfigInfo.cs": {
+    "mtime": 1797110262.2006743,
+    "seen": 1797113098.2885444,
+    "ast_hash": "5c2c4113387f992316bbb33d8c8c3cf2",
+    "semantic_hash": "5c2c4113387f992316bbb33d8c8c3cf2"
+  },
+  "NovaOS.Welcome/Models/BuildProject.cs": {
+    "mtime": 1797110262.233337,
+    "seen": 1797113098.2885444,
+    "ast_hash": "f28b83211f5e4bc83bf0939fbafd4f6f",
+    "semantic_hash": "f28b83211f5e4bc83bf0939fbafd4f6f"
+  },
+  "NovaOS.Welcome/Models/BuildProjectJsonContext.cs": {
+    "mtime": 1797110262.2690716,
+    "seen": 1797113098.2885444,
+    "ast_hash": "de362699ecd9dc9ad0ece75ce6500977",
+    "semantic_hash": "de362699ecd9dc9ad0ece75ce6500977"
+  },
+  "NovaOS.Welcome/Models/NovaConfiguration.cs": {
+    "mtime": 1797110262.3007133,
+    "seen": 1797113098.2885444,
+    "ast_hash": "0e284dea353f5b31ee971612e6e5480c",
+    "semantic_hash": "0e284dea353f5b31ee971612e6e5480c"
+  },
+  "NovaOS.Welcome/Models/NovaConfigurationJsonContext.cs": {
+    "mtime": 1797110262.336316,
+    "seen": 1797113098.2885444,
+    "ast_hash": "70eed57ab2aceb7b1d42d81262f668a6",
+    "semantic_hash": "70eed57ab2aceb7b1d42d81262f668a6"
+  },
+  "NovaOS.Welcome/Models/ProjectStatus.cs": {
+    "mtime": 1797110262.3693974,
+    "seen": 1797113098.2885444,
+    "ast_hash": "90031536ddd0e318115d73d8b2ffb3db",
+    "semantic_hash": "90031536ddd0e318115d73d8b2ffb3db"
+  },
+  "NovaOS.Welcome/Models/SystemInfo.cs": {
+    "mtime": 1797110262.4046807,
+    "seen": 1797113098.2885444,
+    "ast_hash": "bbf745a789d8afe0ffd09207ab038ff2",
+    "semantic_hash": "bbf745a789d8afe0ffd09207ab038ff2"
+  },
+  "NovaOS.Welcome/Models/WindowsSourceInfo.cs": {
+    "mtime": 1797110262.4389708,
+    "seen": 1797113098.2885444,
+    "ast_hash": "c7db55ae445720b704503d3366155e30",
+    "semantic_hash": "c7db55ae445720b704503d3366155e30"
+  },
+  "NovaOS.Welcome/NovaOS.Welcome.csproj": {
+    "mtime": 1797110245.6328032,
+    "seen": 1797113098.2900527,
+    "ast_hash": "6301e07863005296cbf329102d3e3890",
+    "semantic_hash": "6301e07863005296cbf329102d3e3890"
+  },
+  "NovaOS.Welcome/NovaOS.Welcome.slnx": {
+    "mtime": 1797110245.6640694,
+    "seen": 1797113098.2900527,
+    "ast_hash": "5febf60ce1220e49331ddf15e4f163a4",
+    "semantic_hash": "5febf60ce1220e49331ddf15e4f163a4"
+  },
+  "NovaOS.Welcome/Properties/launchSettings.json": {
+    "mtime": 1797110277.208911,
+    "seen": 1797113098.2900527,
+    "ast_hash": "301f8e743aa8ef54c7d89c78814bd02b",
+    "semantic_hash": "301f8e743aa8ef54c7d89c78814bd02b",
+    "ast_empty": true
+  },
+  "NovaOS.Welcome/Services/ConfigurationService.cs": {
+    "mtime": 1797110262.5091333,
+    "seen": 1797113098.2900527,
+    "ast_hash": "499e996f802d6b8ac966cdcfb436a907",
+    "semantic_hash": "499e996f802d6b8ac966cdcfb436a907"
+  },
+  "NovaOS.Welcome/Services/IConfigurationService.cs": {
+    "mtime": 1797110262.546738,
+    "seen": 1797113098.2900527,
+    "ast_hash": "94c0a643d84207649d313fb6f63fbff2",
+    "semantic_hash": "94c0a643d84207649d313fb6f63fbff2"
+  },
+  "NovaOS.Welcome/Services/ILocalizationService.cs": {
+    "mtime": 1797110262.5836208,
+    "seen": 1797113098.2900527,
+    "ast_hash": "632f7aab361dd97e963f283307cbab92",
+    "semantic_hash": "632f7aab361dd97e963f283307cbab92"
+  },
+  "NovaOS.Welcome/Services/INavigationService.cs": {
+    "mtime": 1797110262.619277,
+    "seen": 1797113098.2900527,
+    "ast_hash": "da1710ae2011e51da755726124fa566e",
+    "semantic_hash": "da1710ae2011e51da755726124fa566e"
+  },
+  "NovaOS.Welcome/Services/IProjectDataService.cs": {
+    "mtime": 1797110262.6522236,
+    "seen": 1797113098.2900527,
+    "ast_hash": "5f4495b7a16efdc9273c8d52be21cb7e",
+    "semantic_hash": "5f4495b7a16efdc9273c8d52be21cb7e"
+  },
+  "NovaOS.Welcome/Services/IProjectService.cs": {
+    "mtime": 1797110262.684781,
+    "seen": 1797113098.2900527,
+    "ast_hash": "9b964f0f42f7cbac0ac32aa404c6abb6",
+    "semantic_hash": "9b964f0f42f7cbac0ac32aa404c6abb6"
+  },
+  "NovaOS.Welcome/Services/ISystemInfoService.cs": {
+    "mtime": 1797110262.7231557,
+    "seen": 1797113098.2900527,
+    "ast_hash": "c792a197550cc5bab7a4f3dd62da1723",
+    "semantic_hash": "c792a197550cc5bab7a4f3dd62da1723"
+  },
+  "NovaOS.Welcome/Services/NavigationRoute.cs": {
+    "mtime": 1797110262.7650945,
+    "seen": 1797113098.2900527,
+    "ast_hash": "406969eb08b550f57b32edc701d4a702",
+    "semantic_hash": "406969eb08b550f57b32edc701d4a702"
+  },
+  "NovaOS.Welcome/Services/ProjectService.cs": {
+    "mtime": 1797110262.8037617,
+    "seen": 1797113098.2900527,
+    "ast_hash": "e87661375234fa50a29387ee7a54b18a",
+    "semantic_hash": "e87661375234fa50a29387ee7a54b18a"
+  },
+  "NovaOS.Welcome/Services/SystemInfoService.cs": {
+    "mtime": 1797110262.8431113,
+    "seen": 1797113098.2900527,
+    "ast_hash": "b623fee725b8f3f0271e675ed01699ba",
+    "semantic_hash": "b623fee725b8f3f0271e675ed01699ba"
+  },
+  "NovaOS.Welcome/Styles/ThemeResources.xaml": {
+    "mtime": 1797110192.3581367,
+    "seen": 1797113098.2915707,
+    "ast_hash": "416d6a56d0c8151a7f149465f25bbeff",
+    "semantic_hash": "416d6a56d0c8151a7f149465f25bbeff"
+  },
+  "NovaOS.Welcome/ViewModelLocator.cs": {
+    "mtime": 1797110262.8806403,
+    "seen": 1797113098.2915707,
+    "ast_hash": "1569b73cb98b65c9f01ea1342f9c06d9",
+    "semantic_hash": "1569b73cb98b65c9f01ea1342f9c06d9"
+  },
+  "NovaOS.Welcome/ViewModels/DashboardViewModel.cs": {
+    "mtime": 1797110262.9152548,
+    "seen": 1797113098.2915707,
+    "ast_hash": "67f4780513fe04df18f17b9a4fd812e4",
+    "semantic_hash": "67f4780513fe04df18f17b9a4fd812e4"
+  },
+  "NovaOS.Welcome/ViewModels/MainViewModel.cs": {
+    "mtime": 1797110262.9540458,
+    "seen": 1797113098.2915707,
+    "ast_hash": "cbab430de5885545340a81bbfe209456",
+    "semantic_hash": "cbab430de5885545340a81bbfe209456"
+  },
+  "NovaOS.Welcome/ViewModels/PlaceholderViewModels.cs": {
+    "mtime": 1797110262.9881656,
+    "seen": 1797113098.2915707,
+    "ast_hash": "4554fa52c07366da47966d9137c741e1",
+    "semantic_hash": "4554fa52c07366da47966d9137c741e1"
+  },
+  "NovaOS.Welcome/Views/BuildConfigurationPage.xaml": {
+    "mtime": 1797110263.0238836,
+    "seen": 1797113098.2915707,
+    "ast_hash": "ba3318121d1257ec5ff73bfea43b5a9d",
+    "semantic_hash": "ba3318121d1257ec5ff73bfea43b5a9d"
+  },
+  "NovaOS.Welcome/Views/BuildConfigurationPage.xaml.cs": {
+    "mtime": 1797110263.0593297,
+    "seen": 1797113098.2915707,
+    "ast_hash": "86997239780ebd651f837e37fc341d39",
+    "semantic_hash": "86997239780ebd651f837e37fc341d39"
+  },
+  "NovaOS.Welcome/Views/BuildIsoPage.xaml": {
+    "mtime": 1797110263.090917,
+    "seen": 1797113098.2915707,
+    "ast_hash": "1896625628c031e753651a79ba7a145d",
+    "semantic_hash": "1896625628c031e753651a79ba7a145d"
+  },
+  "NovaOS.Welcome/Views/BuildIsoPage.xaml.cs": {
+    "mtime": 1797110263.1270027,
+    "seen": 1797113098.2915707,
+    "ast_hash": "f2e92fa54417d3a1bcf538b591b7ace7",
+    "semantic_hash": "f2e92fa54417d3a1bcf538b591b7ace7"
+  },
+  "NovaOS.Welcome/Views/BuildWizardPage.xaml": {
+    "mtime": 1797110263.1582115,
+    "seen": 1797113098.2915707,
+    "ast_hash": "c086c790bf2e3cab734288b7d0ab092e",
+    "semantic_hash": "c086c790bf2e3cab734288b7d0ab092e"
+  },
+  "NovaOS.Welcome/Views/BuildWizardPage.xaml.cs": {
+    "mtime": 1797110263.1909068,
+    "seen": 1797113098.2915707,
+    "ast_hash": "7169877fbc14c2470a247a8df8cc0018",
+    "semantic_hash": "7169877fbc14c2470a247a8df8cc0018"
+  },
+  "NovaOS.Welcome/Views/DashboardPage.xaml": {
+    "mtime": 1797110263.229366,
+    "seen": 1797113098.293087,
+    "ast_hash": "fa46302ca4c634a3619ea8e4197546db",
+    "semantic_hash": "fa46302ca4c634a3619ea8e4197546db"
+  },
+  "NovaOS.Welcome/Views/DashboardPage.xaml.cs": {
+    "mtime": 1797110263.2653086,
+    "seen": 1797113098.293087,
+    "ast_hash": "f71c5e1c3f55078a35f87aac89dd8e2c",
+    "semantic_hash": "f71c5e1c3f55078a35f87aac89dd8e2c"
+  },
+  "NovaOS.Welcome/Views/SettingsPage.xaml": {
+    "mtime": 1797110263.2983155,
+    "seen": 1797113098.293087,
+    "ast_hash": "cebe1a92831719b9d35971d404d2faae",
+    "semantic_hash": "cebe1a92831719b9d35971d404d2faae"
+  },
+  "NovaOS.Welcome/Views/SettingsPage.xaml.cs": {
+    "mtime": 1797110263.3339262,
+    "seen": 1797113098.293087,
+    "ast_hash": "b7bdeb6d42ededac0ccbb9cde9ad264e",
+    "semantic_hash": "b7bdeb6d42ededac0ccbb9cde9ad264e"
+  },
+  "NovaOS.Welcome/Views/WindowsSourcePage.xaml": {
+    "mtime": 1797110263.3706968,
+    "seen": 1797113098.293087,
+    "ast_hash": "7560298ad0d78bd9cf1735109a9e9101",
+    "semantic_hash": "7560298ad0d78bd9cf1735109a9e9101"
+  },
+  "NovaOS.Welcome/Views/WindowsSourcePage.xaml.cs": {
+    "mtime": 1797110263.4038227,
+    "seen": 1797113098.293087,
+    "ast_hash": "8fd24afc28e2fc1f5c5c64582b7d3e06",
+    "semantic_hash": "8fd24afc28e2fc1f5c5c64582b7d3e06"
+  },
+  "NovaOS.Welcome/Views/WizardCompletionPage.xaml": {
+    "mtime": 1797110263.438942,
+    "seen": 1797113098.293087,
+    "ast_hash": "50ac4ad051ee8bdf953e0cb585e741ca",
+    "semantic_hash": "50ac4ad051ee8bdf953e0cb585e741ca"
+  },
+  "NovaOS.Welcome/Views/WizardCompletionPage.xaml.cs": {
+    "mtime": 1797110263.4694605,
+    "seen": 1797113098.293087,
+    "ast_hash": "0c1585f61bf0d94ca7c4851a21b11c8f",
+    "semantic_hash": "0c1585f61bf0d94ca7c4851a21b11c8f"
+  },
+  "NovaOS.slnx": {
+    "mtime": 1797110319.2317796,
+    "seen": 1797113098.293087,
+    "ast_hash": "ccfb016c394c3addced1409db3729872",
+    "semantic_hash": "ccfb016c394c3addced1409db3729872"
   }
 }

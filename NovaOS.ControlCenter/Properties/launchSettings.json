@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NovaOS.ControlCenter (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "NovaOS.ControlCenter (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

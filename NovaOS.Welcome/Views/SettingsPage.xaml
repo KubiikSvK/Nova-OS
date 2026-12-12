@@ -1,0 +1,91 @@
+<Page
+    x:Class="NovaOS.Welcome.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="36,24,36,36">
+        <StackPanel Spacing="24" MaxWidth="1000" HorizontalAlignment="Stretch">
+
+            <!-- Page Header -->
+            <StackPanel Spacing="6">
+                <TextBlock x:Uid="SettingsPageTitle" Text="Settings" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                <TextBlock x:Uid="SettingsPageIntro" Text="Manage Builder preferences, cache directories, and application behavior."
+                           FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+            </StackPanel>
+
+            <!-- Preferences Card -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="CardAppPreferences" Text="Application Preferences" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <StackPanel Spacing="12">
+                        <ToggleSwitch x:Uid="ToggleDarkTheme" Header="Dark Theme (Cosmic Graphite)" IsOn="True" IsEnabled="False" />
+                        <ToggleSwitch x:Uid="ToggleAutoVerify" Header="Auto-verify genuine Microsoft ISO checksums" IsOn="True" IsEnabled="False" />
+                        <ToggleSwitch x:Uid="ToggleDiagnosticLogging" Header="Detailed diagnostic logging during build stages" IsOn="True" IsEnabled="False" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Storage & Paths Card -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="CardWorkspaceStorage" Text="Workspace &amp; Temporary Storage" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="LabelTempMountDir" Text="Temporary Mount Directory" FontSize="12" Foreground="#888888" />
+                        <TextBox Text="C:\NovaOS\Temp"
+                                 Background="{StaticResource GraphiteBlackBrush}"
+                                 Foreground="{StaticResource SilverBrightBrush}"
+                                 BorderBrush="{StaticResource GraphiteBorderBrush}"
+                                 IsReadOnly="True" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="LabelComponentCacheDir" Text="Component Cache Directory" FontSize="12" Foreground="#888888" />
+                        <TextBox Text="C:\NovaOS\Cache"
+                                 Background="{StaticResource GraphiteBlackBrush}"
+                                 Foreground="{StaticResource SilverBrightBrush}"
+                                 BorderBrush="{StaticResource GraphiteBorderBrush}"
+                                 IsReadOnly="True" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Language Card -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Uid="CardLanguage" Text="Jazyk aplikace" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+                    <ComboBox x:Name="LanguageComboBox" SelectionChanged="LanguageComboBox_SelectionChanged" Width="240" HorizontalAlignment="Left">
+                        <ComboBoxItem Tag="cs-CZ" Content="Čeština" />
+                        <ComboBoxItem Tag="en-US" Content="English" />
+                        <ComboBoxItem Tag="sk-SK" Content="Slovenčina" />
+                    </ComboBox>
+                    <TextBlock x:Uid="LanguageRestartHint" Text="Restart the application to apply the new language." FontSize="11" Foreground="#9E9E9E" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- About Section Card -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Uid="CardAbout" Text="About NØVA OS" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Uid="AppTitle" Text="NØVA OS Builder" FontSize="14" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                        <TextBlock x:Uid="AboutVersion" Text="v0.1.0-alpha (Milestone 1)" FontSize="14" Foreground="{StaticResource AccentVioletGlowBrush}" />
+                    </StackPanel>
+
+                    <TextBlock x:Uid="AboutTagline" Text="&quot;Your setup. Your experience.&quot;" FontSize="13" FontStyle="Italic" Foreground="{StaticResource SilverMainBrush}" />
+
+                    <TextBlock x:Uid="AboutDescription" Text="Engineered on genuine, unmodified Microsoft Windows installation media. Designed to provide a streamlined, responsive, and distraction-free operating system experience."
+                               FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
+
+                    <TextBlock x:Uid="AboutCopyright" Text="© 2026 NØVA OS Project. All rights reserved." FontSize="11" Foreground="#666666" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

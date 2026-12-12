@@ -1,16 +1,17 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using NovaOS.Builder.Services;
-using NovaOS.Builder.ViewModels;
 
 namespace NovaOS.Builder.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
     private readonly INavigationService _navigationService;
+    private readonly IProjectService _projectService;
 
-    public MainViewModel(INavigationService navigationService)
+    public MainViewModel(INavigationService navigationService, IProjectService projectService)
     {
         _navigationService = navigationService;
+        _projectService = projectService;
     }
 
     public void InitializeNavigation(Microsoft.UI.Xaml.Controls.Frame frame)
@@ -18,24 +19,26 @@ public partial class MainViewModel : ObservableObject
         _navigationService.SetFrame(frame);
     }
 
-    public void NavigateTo(string tag)
+    public void NavigateTo(NavigationRoute route, NavigationParameters? parameters = null)
     {
-        switch (tag)
+        switch (route)
         {
-            case "dashboard":
-                _navigationService.Navigate(typeof(Views.DashboardPage));
+            case NavigationRoute.Dashboard:
+                _navigationService.Navigate(NavigationRoute.Dashboard);
                 break;
-            case "source":
-                _navigationService.Navigate(typeof(Views.WindowsSourcePage));
+
+            case NavigationRoute.BuildWizard:
+                // For BuildWizard, we need to either create a new project or resume existing
+                // If no parameters with ProjectId, create new project
+                if (parameters?.Has(NavigationParameters.ProjectIdKey) != true)
+                {
+                    _projectService.CreateProject();
+                }
+                _navigationService.Navigate(NavigationRoute.BuildWizard, parameters);
                 break;
-            case "config":
-                _navigationService.Navigate(typeof(Views.BuildConfigurationPage));
-                break;
-            case "build":
-                _navigationService.Navigate(typeof(Views.BuildIsoPage));
-                break;
-            case "settings":
-                _navigationService.Navigate(typeof(Views.SettingsPage));
+
+            case NavigationRoute.Settings:
+                _navigationService.Navigate(NavigationRoute.Settings);
                 break;
         }
     }

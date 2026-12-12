@@ -1,6 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Navigation;
+using NovaOS.Builder.Services;
 using NovaOS.Builder.ViewModels;
 
 namespace NovaOS.Builder;
@@ -25,11 +25,17 @@ public sealed partial class MainPage : Page
     {
         if (args.IsSettingsSelected)
         {
-            ViewModel.NavigateTo("settings");
+            ViewModel.NavigateTo(NavigationRoute.Settings);
         }
         else if (args.SelectedItemContainer is NavigationViewItem item && item.Tag is string tag)
         {
-            ViewModel.NavigateTo(tag);
+            var route = tag switch
+            {
+                "dashboard" => NavigationRoute.Dashboard,
+                "wizard" => NavigationRoute.BuildWizard,
+                _ => NavigationRoute.Dashboard
+            };
+            ViewModel.NavigateTo(route);
         }
     }
 }

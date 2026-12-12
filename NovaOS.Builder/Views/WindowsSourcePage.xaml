@@ -22,17 +22,19 @@
                     <TextBlock x:Uid="CardMediaSource" Text="Installation Media Source" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
                     <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
-                        <TextBox x:Uid="PlaceholderMediaSource" PlaceholderText="Select Windows 11 installation ISO or mounted drive..."
+                        <TextBox Text="{x:Bind ViewModel.SourcePath, Mode=TwoWay}"
                                  Background="{StaticResource GraphiteBlackBrush}"
                                  Foreground="{StaticResource SilverBrightBrush}"
                                  BorderBrush="{StaticResource GraphiteBorderBrush}"
                                  IsReadOnly="True" />
-                        <Button Grid.Column="1" x:Uid="BrowseMedia" Content="Browse Media..."
+                        <Button Grid.Column="1" Content="Browse Media..."
                                 Background="{StaticResource CosmicPurpleBrush}"
                                 Foreground="{StaticResource SilverBrightBrush}"
                                 BorderBrush="{StaticResource AccentVioletBrush}"
-                                IsEnabled="False" />
+                                Command="{x:Bind ViewModel.BrowseCommand}" />
                     </Grid>
+                    <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
+                    <ProgressBar IsIndeterminate="{x:Bind ViewModel.IsInspecting, Mode=OneWay}" />
 
                     <InfoBar IsOpen="True" IsClosable="False" Severity="Informational"
                              x:Uid="InfoGenuine" />

@@ -1,0 +1,58 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Color Palette Definitions -->
+    <!-- Graphite Black Base -->
+    <Color x:Key="GraphiteBlackColor">#121214</Color>
+    <Color x:Key="GraphiteCardColor">#1E1E22</Color>
+    <Color x:Key="GraphiteBorderColor">#2E2E34</Color>
+
+    <!-- Deep Cosmic Purple -->
+    <Color x:Key="CosmicPurpleDarkColor">#151022</Color>
+    <Color x:Key="CosmicPurpleColor">#241B38</Color>
+    <Color x:Key="CosmicPurpleLightColor">#362954</Color>
+
+    <!-- Violet Accents -->
+    <Color x:Key="AccentVioletColor">#8A2BE2</Color>
+    <Color x:Key="AccentVioletBrightColor">#9D4EDD</Color>
+    <Color x:Key="AccentVioletGlowColor">#C77DFF</Color>
+
+    <!-- Silver & Text Colors -->
+    <Color x:Key="SilverBrightColor">#F8F9FA</Color>
+    <Color x:Key="SilverMainColor">#E0E0E0</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="GraphiteBlackBrush" Color="{StaticResource GraphiteBlackColor}" />
+    <SolidColorBrush x:Key="GraphiteCardBrush" Color="{StaticResource GraphiteCardColor}" />
+    <SolidColorBrush x:Key="GraphiteBorderBrush" Color="{StaticResource GraphiteBorderColor}" />
+
+    <SolidColorBrush x:Key="CosmicPurpleDarkBrush" Color="{StaticResource CosmicPurpleDarkColor}" />
+    <SolidColorBrush x:Key="CosmicPurpleBrush" Color="{StaticResource CosmicPurpleColor}" />
+    <SolidColorBrush x:Key="CosmicPurpleLightBrush" Color="{StaticResource CosmicPurpleLightColor}" />
+
+    <SolidColorBrush x:Key="AccentVioletBrush" Color="{StaticResource AccentVioletColor}" />
+    <SolidColorBrush x:Key="AccentVioletBrightBrush" Color="{StaticResource AccentVioletBrightColor}" />
+    <SolidColorBrush x:Key="AccentVioletGlowBrush" Color="{StaticResource AccentVioletGlowColor}" />
+
+    <SolidColorBrush x:Key="SilverBrightBrush" Color="{StaticResource SilverBrightColor}" />
+    <SolidColorBrush x:Key="SilverMainBrush" Color="{StaticResource SilverMainColor}" />
+
+    <!-- Card Container Style -->
+    <Style x:Key="NovaCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource GraphiteCardBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Exo2Regular}" />
+    </Style>
+
+    <!-- Exo 2 Typography -->
+    <FontFamily x:Key="Exo2Regular">ms-appx:///Assets/Fonts/Exo2Variable.ttf#Exo 2</FontFamily>
+    <FontFamily x:Key="Exo2Medium">ms-appx:///Assets/Fonts/Exo2Variable.ttf#Exo 2</FontFamily>
+    <FontFamily x:Key="Exo2SemiBold">ms-appx:///Assets/Fonts/Exo2Variable.ttf#Exo 2</FontFamily>
+</ResourceDictionary>

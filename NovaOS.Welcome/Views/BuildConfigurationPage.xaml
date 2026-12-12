@@ -1,0 +1,92 @@
+<Page
+    x:Class="NovaOS.Welcome.Views.BuildConfigurationPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:NovaOS.Welcome.Models"
+    xmlns:converters="using:NovaOS.Welcome.Converters"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <converters:SelectedCardBorderBrushConverter x:Key="SelectedCardBorderBrushConverter" />
+        <converters:SelectedCardBackgroundConverter x:Key="SelectedCardBackgroundConverter" />
+    </Page.Resources>
+
+    <ScrollViewer Padding="36,24,36,36">
+        <StackPanel Spacing="24" MaxWidth="1000" HorizontalAlignment="Stretch">
+
+            <!-- Page Header -->
+            <StackPanel Spacing="6">
+                <TextBlock x:Uid="ConfigPageTitle" Text="Build Configuration" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
+                <TextBlock x:Uid="ConfigPageIntro" Text="Tailor system components, background services, and telemetry for uncompromising performance."
+                           FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
+            </StackPanel>
+
+            <!-- Presets Section -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="CardOptimizationPreset" Text="Jak chcete počítač používat?" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="12">
+                        <!-- Gaming -->
+                        <Border Grid.Column="0" CornerRadius="8" Padding="20"
+                                BorderBrush="{x:Bind ViewModel.IsGamingSelected, Converter={StaticResource SelectedCardBorderBrushConverter}, Mode=OneWay}"
+                                BorderThickness="2"
+                                Background="{x:Bind ViewModel.IsGamingSelected, Converter={StaticResource SelectedCardBackgroundConverter}, Mode=OneWay}"
+                                Tapped="GamingCard_Tapped" IsTapEnabled="True" AutomationProperties.Name="Gaming profile">
+                            <StackPanel Spacing="8">
+                                <TextBlock x:Uid="PresetGaming" Text="Gaming" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SilverBrightBrush}" />
+                                <TextBlock x:Uid="PresetGamingDesc" Text="Profil zaměřený na hraní her, nízkou zátěž na pozadí a odstranění nepotřebných aplikací." FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Gaming & Streaming -->
+                        <Border Grid.Column="1" CornerRadius="8" Padding="20"
+                                BorderBrush="{x:Bind ViewModel.IsGamingStreamingSelected, Converter={StaticResource SelectedCardBorderBrushConverter}, Mode=OneWay}"
+                                BorderThickness="2"
+                                Background="{x:Bind ViewModel.IsGamingStreamingSelected, Converter={StaticResource SelectedCardBackgroundConverter}, Mode=OneWay}"
+                                Tapped="GamingStreamingCard_Tapped" IsTapEnabled="True" AutomationProperties.Name="Gaming and Streaming profile">
+                            <StackPanel Spacing="8">
+                                <TextBlock x:Uid="PresetGamingStreaming" Text="Gaming &amp; Streaming" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SilverBrightBrush}" />
+                                <TextBlock x:Uid="PresetGamingStreamingDesc" Text="Pro hraní a současné streamování. Zachovává potřebné komponenty pro OBS, zvuk, záznam a vysílání." FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Everyday -->
+                        <Border Grid.Column="2" CornerRadius="8" Padding="20"
+                                BorderBrush="{x:Bind ViewModel.IsEverydaySelected, Converter={StaticResource SelectedCardBorderBrushConverter}, Mode=OneWay}"
+                                BorderThickness="2"
+                                Background="{x:Bind ViewModel.IsEverydaySelected, Converter={StaticResource SelectedCardBackgroundConverter}, Mode=OneWay}"
+                                Tapped="EverydayCard_Tapped" IsTapEnabled="True" AutomationProperties.Name="Everyday profile">
+                            <StackPanel Spacing="8">
+                                <TextBlock x:Uid="PresetEveryday" Text="Běžné používání" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SilverBrightBrush}" />
+                                <TextBlock x:Uid="PresetEverydayDesc" Text="Pro každodenní práci, internet, multimédia a běžné aplikace. Bez zbytečného předinstalovaného softwaru a s důrazem na soukromí." FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Customization Modules -->
+            <Border Style="{StaticResource NovaCardStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="CardTelemetryNoise" Text="Soukromí a nastavení systému" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
+
+                    <StackPanel Spacing="12">
+                        <ToggleSwitch x:Uid="ToggleDiagnostics" Header="Disable Diagnostics and Telemetry Services" IsOn="True" IsEnabled="False" />
+                        <ToggleSwitch x:Uid="ToggleConsumerExp" Header="Remove Consumer Experience &amp; Suggested Apps" IsOn="True" IsEnabled="False" />
+                        <ToggleSwitch x:Uid="ToggleAdvertising" Header="Disable Advertising ID and Tracking Hooks" IsOn="True" IsEnabled="False" />
+                        <ToggleSwitch x:Uid="ToggleSearchIndex" Header="Optimize Windows Search Indexing for NVMe Storage" IsOn="True" IsEnabled="False" />
+                    </StackPanel>
+
+                    <Border Background="{StaticResource CosmicPurpleDarkBrush}" CornerRadius="6" Padding="14">
+                        <TextBlock x:Uid="NoticeConfigSerialization" Text="Granular component selection and custom rule management will be editable once the configuration serialization service is connected."
+                                   FontStyle="Italic" FontSize="12" Foreground="#9E9E9E" />
+                    </Border>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

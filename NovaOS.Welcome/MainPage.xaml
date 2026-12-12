@@ -1,0 +1,49 @@
+<Page
+    x:Class="NovaOS.Welcome.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <NavigationView
+        x:Name="NavView"
+        PaneDisplayMode="Left"
+        IsSettingsVisible="True"
+        IsBackButtonVisible="Collapsed"
+        OpenPaneLength="260"
+        SelectionChanged="NavView_SelectionChanged"
+        Loaded="NavView_Loaded">
+
+        <NavigationView.PaneHeader>
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="16,14,16,14">
+                <Border Width="32" Height="32" CornerRadius="6" Background="{StaticResource CosmicPurpleLightBrush}" BorderBrush="{StaticResource AccentVioletBrush}" BorderThickness="1">
+                    <TextBlock Text="NØ" FontWeight="Bold" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Uid="NavPaneHeaderTitle" Text="NØVA OS" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SilverBrightBrush}" CharacterSpacing="50" />
+                    <TextBlock x:Uid="NavPaneHeaderSubtitle" Text="SYSTEM BUILDER" FontSize="10" Foreground="{StaticResource AccentVioletGlowBrush}" FontWeight="Medium" CharacterSpacing="100"/>
+                </StackPanel>
+            </StackPanel>
+        </NavigationView.PaneHeader>
+
+        <NavigationView.MenuItems>
+            <NavigationViewItem x:Uid="NavDashboard" Content="Dashboard" Tag="dashboard">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE80F;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItem x:Uid="NavWizard" Content="Start Configuration" Tag="wizard">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE70F;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+        </NavigationView.MenuItems>
+
+        <NavigationView.Content>
+            <Frame x:Name="ContentFrame" />
+        </NavigationView.Content>
+    </NavigationView>
+</Page>
+

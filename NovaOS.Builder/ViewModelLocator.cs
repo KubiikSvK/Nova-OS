@@ -16,6 +16,10 @@ public static class ViewModelLocator
         services.AddSingleton<IProjectDataService, ProjectDataService>();
         services.AddSingleton<INavigationService, NavigationService>();
         services.AddSingleton<IConfigurationService, ConfigurationService>();
+        services.AddSingleton<IProjectService, ProjectService>();
+services.AddSingleton<ISystemInfoService, SystemInfoService>();
+services.AddSingleton<IWindowsImageInspector, WindowsImageInspector>();
+services.AddSingleton<ILocalizationService, LocalizationService>();
 
         // ViewModels
         services.AddTransient<DashboardViewModel>();
@@ -30,3 +34,4 @@ public static class ViewModelLocator
 
     public static T GetService<T>() where T : notnull => _serviceProvider.GetRequiredService<T>();
 }
+

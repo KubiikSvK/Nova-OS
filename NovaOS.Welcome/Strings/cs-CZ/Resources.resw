@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5e4bfe9be13f</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5e4bfe9be13f</value>
+  </resheader>
+
+  <!-- MainPage / Navigation -->
+  <data name="NavPaneHeaderTitle.Text" xml:space="preserve">
+    <value>NOVA OS</value>
+  </data>
+  <data name="NavPaneHeaderSubtitle.Text" xml:space="preserve">
+    <value>SYSTÉMOVİ BUILDER</value>
+  </data>
+  <data name="NavDashboard.Content" xml:space="preserve">
+    <value>Pøehled</value>
+  </data>
+  <data name="NavSource.Content" xml:space="preserve">
+    <value>Zdroj Windows</value>
+  </data>
+  <data name="NavConfig.Content" xml:space="preserve">
+    <value>Konfigurace sestavení</value>
+  </data>
+  <data name="NavBuild.Content" xml:space="preserve">
+    <value>Sestavit ISO</value>
+  </data>
+
+  <!-- MainWindow -->
+  <data name="AppTitle" xml:space="preserve">
+    <value>NÃ˜VA Welcome</value>
+  </data>
+
+  <!-- Dashboard -->
+  <data name="DashboardTitle.Text" xml:space="preserve">
+    <value>NOVA OS</value>
+  </data>
+  <data name="DashboardBadge.Text" xml:space="preserve">
+    <value>BUILDER CORE</value>
+  </data>
+  <data name="DashboardTagline.Text" xml:space="preserve">
+    <value>Your setup. Your experience.</value>
+  </data>
+  <data name="DashboardIntro.Text" xml:space="preserve">
+    <value>Èistı základ Windows pøizpùsobenı pro maximální odezvu, nulovı nepoøádek a nekompromisní spolehlivost.</value>
+  </data>
+  <data name="DashboardArch.Text" xml:space="preserve">
+    <value>Architektura: x64 / ARM64</value>
+  </data>
+  <data name="CardProjectStatus.Text" xml:space="preserve">
+    <value>Stav projektu</value>
+  </data>
+  <data name="LabelProjectName.Text" xml:space="preserve">
+    <value>Název projektu</value>
+  </data>
+  <data name="LabelTargetBase.Text" xml:space="preserve">
+    <value>Cílová základna</value>
+  </data>
+  <data name="LabelBuilderVersion.Text" xml:space="preserve">
+    <value>Verze builderu</value>
+  </data>
+  <data name="CardSourceMedia.Text" xml:space="preserve">
+    <value>Zdrojová média</value>
+  </data>
+  <data name="LabelImageStatus.Text" xml:space="preserve">
+    <value>Stav obrazu</value>
+  </data>
+  <data name="StatusAwaitingMedia.Text" xml:space="preserve">
+    <value>Èeká na originální média</value>
+  </data>
+  <data name="LabelSourceLocation.Text" xml:space="preserve">
+    <value>Umístìní zdroje</value>
+  </data>
+  <data name="LabelIntegrityCheck.Text" xml:space="preserve">
+    <value>Kontrola integrity</value>
+  </data>
+  <data name="CardConfigPreset.Text" xml:space="preserve">
+    <value>Pøedvolba konfigurace</value>
+  </data>
+  <data name="LabelActiveProfile.Text" xml:space="preserve">
+    <value>Aktivní profil</value>
+  </data>
+  <data name="LabelComponentTweaks.Text" xml:space="preserve">
+    <value>Úpravy komponent</value>
+  </data>
+  <data name="ValueComponentTweaks.Text" xml:space="preserve">
+    <value>Nenakonfigurováno</value>
+  </data>
+  <data name="LabelTelemetryNoise.Text" xml:space="preserve">
+    <value>Telemetry &amp; Noise</value>
+  </data>
+  <data name="ValueTelemetryStripped.Text" xml:space="preserve">
+    <value>Nenakonfigurováno</value>
+  </data>
+  <data name="CardRecentActivity.Text" xml:space="preserve">
+    <value>Nedávná aktivita</value>
+  </data>
+  <data name="CardNextSteps.Text" xml:space="preserve">
+    <value>Další kroky</value>
+  </data>
+  <data name="NextStepsIntro.Text" xml:space="preserve">
+    <value>Pro pøípravu vlastního obrazu NOVA OS:</value>
+  </data>
+  <data name="NextStep1.Text" xml:space="preserve">
+    <value>1. Pøipojte nebo vyberte neupravená média Windows.</value>
+  </data>
+  <data name="NextStep2.Text" xml:space="preserve">
+    <value>2. Vyberte cílovou edici a pøedvolbu pøizpùsobení.</value>
+  </data>
+  <data name="NextStep3.Text" xml:space="preserve">
+    <value>3. Vygenerujte vlastní instalaèní médium nebo ISO.</value>
+  </data>
+  <data name="NoticeGenuineMedia.Text" xml:space="preserve">
+    <value>Poznámka: Všechny operace respektují integritu originálního zdroje Windows bez úpravy základních bezpeènostních binárních souborù.</value>
+  </data>
+
+  <!-- Windows Source -->
+  <data name="SourcePageTitle.Text" xml:space="preserve">
+    <value>Zdroj Windows</value>
+  </data>
+  <data name="SourcePageIntro.Text" xml:space="preserve">
+    <value>Zadejte originální, neupravenı instalaèní obraz Microsoft Windows nebo pøipojená média.</value>
+  </data>
+  <data name="CardMediaSource.Text" xml:space="preserve">
+    <value>Zdroj instalaèních médií</value>
+  </data>
+  <data name="BrowseMedia.Content" xml:space="preserve">
+    <value>Procházet média...</value>
+  </data>
+  <data name="InfoGenuine.Title" xml:space="preserve">
+    <value>Poadavek na originální Windows</value>
+  </data>
+  <data name="InfoGenuine.Message" xml:space="preserve">
+    <value>NOVA OS vyaduje neupravené instalaèní médium Windows 11 staené z oficiálního zdroje Microsoftu. Upravené instalaèní obrazy nejsou podporovány, aby byla zachována stabilita a bezpeènost vısledného systému.</value>
+  </data>
+  <data name="CardImageInspection.Text" xml:space="preserve">
+    <value>Image Inspection &amp; Editions</value>
+  </data>
+  <data name="LabelDetectedArch.Text" xml:space="preserve">
+    <value>Zjištìná architektura</value>
+  </data>
+  <data name="ValuePendingMedia.Text" xml:space="preserve">
+    <value>Èeká na vıbìr média</value>
+  </data>
+  <data name="LabelBuildVersion.Text" xml:space="preserve">
+    <value>Verze sestavení</value>
+  </data>
+  <data name="LabelChecksum.Text" xml:space="preserve">
+    <value>Kontrolní souèet (SHA-256)</value>
+  </data>
+  <data name="ValueNotVerified.Text" xml:space="preserve">
+    <value>Neovìøeno</value>
+  </data>
+  <data name="LabelCompression.Text" xml:space="preserve">
+    <value>Komprese WIM/ESD</value>
+  </data>
+  <data name="ValueUnknown.Text" xml:space="preserve">
+    <value>Neznámé</value>
+  </data>
+  <data name="NoticeSourceInspection.Text" xml:space="preserve">
+    <value>Kontrola zdrojového obrazu bude aktivována v další fázi vıvoje po ovìøení analytickıch pipeline.</value>
+  </data>
+
+  <!-- Build Configuration -->
+  <data name="ConfigPageTitle.Text" xml:space="preserve">
+    <value>Konfigurace sestavení</value>
+  </data>
+  <data name="ConfigPageIntro.Text" xml:space="preserve">
+    <value>Pøizpùsobte systémové komponenty, sluby na pozadí a telemetrii pro nekompromisní vıkon.</value>
+  </data>
+  <data name="CardOptimizationPreset.Text" xml:space="preserve">
+    <value>Jak chcete poèítaè pouívat?</value>
+  </data>
+  <data name="PresetGaming.Text" xml:space="preserve">
+    <value>Gaming</value>
+  </data>
+  <data name="PresetGamingDesc.Text" xml:space="preserve">
+    <value>Profil zamìøenı na hraní her, nízkou zátì na pozadí a odstranìní nepotøebnıch aplikací.</value>
+  </data>
+  <data name="PresetGamingStreaming.Text" xml:space="preserve">
+    <value>Gaming &amp; Streaming</value>
+  </data>
+  <data name="PresetGamingStreamingDesc.Text" xml:space="preserve">
+    <value>Pro hraní a souèasné streamování. Zachovává potøebné komponenty pro OBS, zvuk, záznam a vysílání.</value>
+  </data>
+  <data name="PresetEveryday.Text" xml:space="preserve">
+    <value>Bìné pouívání</value>
+  </data>
+  <data name="PresetEverydayDesc.Text" xml:space="preserve">
+    <value>Pro kadodenní práci, internet, multimédia a bìné aplikace. Bez zbyteèného pøedinstalovaného softwaru a s dùrazem na soukromí.</value>
+  </data>
+  <data name="CardTelemetryNoise.Text" xml:space="preserve">
+    <value>Soukromí a nastavení systému</value>
+  </data>
+  <data name="ToggleDiagnostics.Header" xml:space="preserve">
+    <value>Zakázat diagnostické a telemetrické sluby</value>
+  </data>
+  <data name="ToggleConsumerExp.Header" xml:space="preserve">
+    <value>Remove Consumer Experience &amp; Suggested Apps</value>
+  </data>
+  <data name="ToggleAdvertising.Header" xml:space="preserve">
+    <value>Zakázat reklamní ID a sledovací háèky</value>
+  </data>
+  <data name="ToggleSearchIndex.Header" xml:space="preserve">
+    <value>Optimalizovat indexování Windows Search pro úloištì NVMe</value>
+  </data>
+  <data name="NoticeConfigSerialization.Text" xml:space="preserve">
+    <value>Granulární vıbìr komponent a správa vlastních pravidel budou editovatelné po pøipojení serializaèní sluby konfigurace.</value>
+  </data>
+
+  <!-- Build ISO -->
+  <data name="BuildIsoPageTitle.Text" xml:space="preserve">
+    <value>Sestavit ISO</value>
+  </data>
+  <data name="BuildIsoPageIntro.Text" xml:space="preserve">
+    <value>Zabalte nakonfigurovanı obraz NOVA OS do zavádìcího instalaèního média.</value>
+  </data>
+  <data name="CardOutputSettings.Text" xml:space="preserve">
+    <value>Deployment Target &amp; Output</value>
+  </data>
+  <data name="LabelVolumeLabel.Text" xml:space="preserve">
+    <value>Štítek svazku</value>
+  </data>
+  <data name="LabelOutputFormat.Text" xml:space="preserve">
+    <value>Formát vıstupu</value>
+  </data>
+  <data name="ValueOutputFormat.Text" xml:space="preserve">
+    <value>Standardní zavádìcí ISO UEFI (.iso)</value>
+  </data>
+  <data name="LabelDestinationPath.Text" xml:space="preserve">
+    <value>Cílová cesta</value>
+  </data>
+  <data name="ChangeButton.Content" xml:space="preserve">
+    <value>Zmìnit...</value>
+  </data>
+  <data name="CardBuildExecution.Text" xml:space="preserve">
+    <value>Spuštìní sestavení</value>
+  </data>
+  <data name="StatusIdle.Text" xml:space="preserve">
+    <value>Stav: Neèinnı (èeká na ovìøení zdroje)</value>
+  </data>
+  <data name="GenerateButton.Content" xml:space="preserve">
+    <value>Vygenerovat obraz</value>
+  </data>
+  <data name="NoticeIsoPipeline.Text" xml:space="preserve">
+    <value>Pøímé generování ISO a montání pipeline DISM jsou v milníku 1 neaktivní podle bezpeènostních pravidel projektu.</value>
+  </data>
+
+  <!-- Settings -->
+  <data name="SettingsPageTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsPageIntro.Text" xml:space="preserve">
+    <value>Spravujte pøedvolby builderu, adresáøe mezipamìti a chování aplikace.</value>
+  </data>
+  <data name="CardAppPreferences.Text" xml:space="preserve">
+    <value>Pøedvolby aplikace</value>
+  </data>
+  <data name="ToggleDarkTheme.Header" xml:space="preserve">
+    <value>Tmavé téma (Cosmic Graphite)</value>
+  </data>
+  <data name="ToggleAutoVerify.Header" xml:space="preserve">
+    <value>Automaticky ovìøovat kontrolní souèty originálních Microsoft ISO</value>
+  </data>
+  <data name="ToggleDiagnosticLogging.Header" xml:space="preserve">
+    <value>Podrobné diagnostické protokolování bìhem fází sestavení</value>
+  </data>
+  <data name="CardWorkspaceStorage.Text" xml:space="preserve">
+    <value>Workspace &amp; Temporary Storage</value>
+  </data>
+  <data name="LabelTempMountDir.Text" xml:space="preserve">
+    <value>Adresáø pro doèasné pøipojení</value>
+  </data>
+  <data name="LabelComponentCacheDir.Text" xml:space="preserve">
+    <value>Adresáø mezipamìti komponent</value>
+  </data>
+  <data name="CardAbout.Text" xml:space="preserve">
+    <value>O NOVA OS</value>
+  </data>
+  <data name="AboutProductName.Text" xml:space="preserve">
+    <value>NÃ˜VA Welcome</value>
+  </data>
+  <data name="AboutVersion.Text" xml:space="preserve">
+    <value>v0.1.0-alpha (Milník 1)</value>
+  </data>
+  <data name="AboutTagline.Text" xml:space="preserve">
+    <value>"Your setup. Your experience."</value>
+  </data>
+  <data name="AboutDescription.Text" xml:space="preserve">
+    <value>Vytvoøeno na originálních, neupravenıch instalaèních médiích Microsoft Windows. Navreno pro zjednodušenı, responzivní a nerušenı záitek z operaèního systému.</value>
+  </data>
+  <data name="AboutCopyright.Text" xml:space="preserve">
+    <value>© 2026 NOVA OS Project. Všechna práva vyhrazena.</value>
+  </data>
+  <data name="CardLanguage.Text" xml:space="preserve">
+    <value>Jazyk aplikace</value>
+  </data>
+  <data name="LanguageRestartHint.Text" xml:space="preserve">
+    <value>Restartujte aplikaci pro pouití nového jazyka.</value>
+  </data>
+  <data name="HostSystem.Text" xml:space="preserve"><value>Hostitelskı systém</value></data>
+  <data name="BeforeYouInstall.Text" xml:space="preserve"><value>Pøed instalací</value></data>
+  <data name="ProjectOverview.Text" xml:space="preserve"><value>Pøehled projektu</value></data>
+  <data name="SystemReadiness.Text" xml:space="preserve"><value>Pøipravenost systému</value></data>
+  <data name="QuickActions.Text" xml:space="preserve"><value>Rychlé akce</value></data>
+  <data name="ActionNewProject" xml:space="preserve"><value>Novı projekt</value></data>
+  <data name="ActionResumeProject" xml:space="preserve"><value>Pokraèovat v projektu</value></data>
+  <data name="ActionDownloadWindows" xml:space="preserve"><value>Stáhnout Windows</value></data>
+  <data name="ActionCreateUsb" xml:space="preserve"><value>Vytvoøit USB</value></data>
+  <data name="ActionBuildHistory" xml:space="preserve"><value>Historie sestavení</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="ActionRefreshSystem" xml:space="preserve"><value>Obnovit systém</value></data>
+  <data name="ActionStartConfiguration" xml:space="preserve"><value>Spustit konfiguraci</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Pøipraveno</value></data>
+  <data name="StatusNotChecked" xml:space="preserve"><value>Nekontrolováno</value></data>
+  <data name="StatusVerified" xml:space="preserve"><value>Ovìøeno</value></data>
+  <data name="StatusNotVerified" xml:space="preserve"><value>Neovìøeno</value></data>
+  <data name="StatusUnavailable" xml:space="preserve"><value>Nedostupné</value></data>
+  <data name="StatusWarning" xml:space="preserve"><value>Varování</value></data>
+  <data name="StatusNotConfigured" xml:space="preserve"><value>Nenakonfigurováno</value></data>
+  <data name="DefaultProjectName" xml:space="preserve"><value>NOVA OS</value></data>
+  <data name="ProfileGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="ProfileGamingStreaming" xml:space="preserve"><value>Gaming &amp; Streaming</value></data>
+  <data name="ProfileEveryday" xml:space="preserve"><value>Bìné pouívání</value></data>
+  <data name="DashboardTaglineValue" xml:space="preserve"><value>Váš systém. Vaše zkušenost.</value></data>
+  <data name="ChecklistBackupData.Title" xml:space="preserve"><value>Zálohovat osobní data</value></data>
+  <data name="ChecklistBackupData.Description" xml:space="preserve"><value>Ujistìte se, e dùleité soubory jsou zálohovány pøed instalací.</value></data>
+  <data name="ChecklistNetworkDrivers.Title" xml:space="preserve"><value>Pøipravit síové ovladaèe</value></data>
+  <data name="ChecklistNetworkDrivers.Description" xml:space="preserve"><value>Stáhnìte ovladaèe síového adaptéru pro cílovı hardware.</value></data>
+  <data name="ChecklistHardwareCompat.Title" xml:space="preserve"><value>Zkontrolovat kompatibilitu hardware</value></data>
+  <data name="ChecklistHardwareCompat.Description" xml:space="preserve"><value>Ovìøte, e CPU, RAM a úloištì splòují poadavky.</value></data>
+  <data name="ChecklistInstallUsb.Title" xml:space="preserve"><value>Pøipravit instalaèní USB</value></data>
+  <data name="ChecklistInstallUsb.Description" xml:space="preserve"><value>Mìjte pøipravenı USB disk pro zavádìcí médium.</value></data>
+  <data name="ChecklistWindowsLicense.Title" xml:space="preserve"><value>Ovìøit licenci Windows</value></data>
+  <data name="ChecklistWindowsLicense.Description" xml:space="preserve"><value>Potvrïte, e je k dispozici platná licence Windows.</value></data>
+  <data name="ChecklistPowerConnected.Title" xml:space="preserve"><value>Pøipojit napájení</value></data>
+  <data name="ChecklistPowerConnected.Description" xml:space="preserve"><value>Udrujte poèítaè pøipojenı k spolehlivému zdroji napájení.</value></data>
+  <data name="ChecklistAccountAccess.Title" xml:space="preserve"><value>Zajistit pøístup k úètùm</value></data>
+  <data name="ChecklistAccountAccess.Description" xml:space="preserve"><value>Ujistìte se, e máte pøístup k dùleitım úètùm.</value></data>
+
+  <!-- Wizard Steps -->
+  <data name="WizardStepWindowsSource.Text" xml:space="preserve"><value>Zdroj Windows</value></data>
+  <data name="WizardStepSystemConfig.Text" xml:space="preserve"><value>Konfigurace systému</value></data>
+  <data name="WizardStepBuildIso.Text" xml:space="preserve"><value>Sestavit ISO</value></data>
+  <data name="WizardStepCompletion.Text" xml:space="preserve"><value>Dokonèení</value></data>
+  <data name="WizardStepTitleFormat.Text" xml:space="preserve"><value>Krok {0} z 4</value></data>
+  <data name="WizardNavBack.Content" xml:space="preserve"><value>Zpìt</value></data>
+  <data name="WizardNavNext.Content" xml:space="preserve"><value>Další</value></data>
+  <data name="WizardNavFinish.Content" xml:space="preserve"><value>Dokonèit</value></data>
+  <data name="WizardNavCancel.Content" xml:space="preserve"><value>Zrušit</value></data>
+
+  <!-- Wizard Validation -->
+  <data name="ValidationNoSource.Title" xml:space="preserve"><value>Zdroj je povinnı</value></data>
+  <data name="ValidationNoSource.Message" xml:space="preserve"><value>Pøed pokraèováním vyberte originální instalaèní zdroj Windows.</value></data>
+  <data name="ValidationNoConfig.Title" xml:space="preserve"><value>Konfigurace je povinná</value></data>
+  <data name="ValidationNoConfig.Message" xml:space="preserve"><value>Pøed pokraèováním vyberte pøedvolbu konfigurace.</value></data>
+  <data name="ValidationNoOutput.Title" xml:space="preserve"><value>Nastavení vıstupu je povinné</value></data>
+  <data name="ValidationNoOutput.Message" xml:space="preserve"><value>Pøed pokraèováním nakonfigurujte nastavení vıstupu.</value></data>
+</root>

@@ -34,21 +34,9 @@
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
 
-            <NavigationViewItem x:Uid="NavSource" Content="Windows Source" Tag="source">
+            <NavigationViewItem x:Uid="NavWizard" Content="Start Configuration" Tag="wizard">
                 <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xEC50;" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
-
-            <NavigationViewItem x:Uid="NavConfig" Content="Build Configuration" Tag="config">
-                <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xE713;" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
-
-            <NavigationViewItem x:Uid="NavBuild" Content="Build ISO" Tag="build">
-                <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xF16A;" />
+                    <FontIcon Glyph="&#xE70F;" />
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
         </NavigationView.MenuItems>

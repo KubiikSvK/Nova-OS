@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -305,4 +305,62 @@
   <data name="LanguageRestartHint.Text" xml:space="preserve">
     <value>Reštartujte aplikáciu pre použitie nového jazyka.</value>
   </data>
+  <data name="HostSystem.Text" xml:space="preserve"><value>Hostiteľský systém</value></data>
+  <data name="BeforeYouInstall.Text" xml:space="preserve"><value>Pred inštaláciou</value></data>
+  <data name="ProjectOverview.Text" xml:space="preserve"><value>Prehľad projektu</value></data>
+  <data name="SystemReadiness.Text" xml:space="preserve"><value>Pripravenosť systému</value></data>
+  <data name="QuickActions.Text" xml:space="preserve"><value>Rýchle akcie</value></data>
+  <data name="ActionNewProject" xml:space="preserve"><value>Nový projekt</value></data>
+  <data name="ActionResumeProject" xml:space="preserve"><value>Pokračovať v projekte</value></data>
+  <data name="ActionDownloadWindows" xml:space="preserve"><value>Stiahnuť Windows</value></data>
+  <data name="ActionCreateUsb" xml:space="preserve"><value>Vytvoriť USB</value></data>
+  <data name="ActionBuildHistory" xml:space="preserve"><value>História zostavení</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Nastavenia</value></data>
+  <data name="ActionRefreshSystem" xml:space="preserve"><value>Obnoviť systém</value></data>
+  <data name="ActionStartConfiguration" xml:space="preserve"><value>Spustiť konfiguráciu</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Pripravené</value></data>
+  <data name="StatusNotChecked" xml:space="preserve"><value>Nekontrolované</value></data>
+  <data name="StatusVerified" xml:space="preserve"><value>Overené</value></data>
+  <data name="StatusNotVerified" xml:space="preserve"><value>Neoverené</value></data>
+  <data name="StatusUnavailable" xml:space="preserve"><value>Nedostupné</value></data>
+  <data name="StatusWarning" xml:space="preserve"><value>Varovanie</value></data>
+  <data name="StatusNotConfigured" xml:space="preserve"><value>Nenakonfigurované</value></data>
+  <data name="DefaultProjectName" xml:space="preserve"><value>NØVA OS</value></data>
+  <data name="ProfileGaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="ProfileGamingStreaming" xml:space="preserve"><value>Gaming &amp; Streaming</value></data>
+  <data name="ProfileEveryday" xml:space="preserve"><value>Bežné používanie</value></data>
+  <data name="DashboardTaglineValue" xml:space="preserve"><value>Váš systém. Vaša skúsenosť.</value></data>
+  <data name="ChecklistBackupData.Title" xml:space="preserve"><value>Zálohovať osobné dáta</value></data>
+  <data name="ChecklistBackupData.Description" xml:space="preserve"><value>Uistite sa, že dôležité súbory sú zálohované pred inštaláciou.</value></data>
+  <data name="ChecklistNetworkDrivers.Title" xml:space="preserve"><value>Pripraviť sieťové ovládače</value></data>
+  <data name="ChecklistNetworkDrivers.Description" xml:space="preserve"><value>Stiahnite ovládače sieťového adaptéra pre cieľový hardvér.</value></data>
+  <data name="ChecklistHardwareCompat.Title" xml:space="preserve"><value>Skontrolovať kompatibilitu hardvéru</value></data>
+  <data name="ChecklistHardwareCompat.Description" xml:space="preserve"><value>Overte, že CPU, RAM a úložisko spĺňajú požiadavky.</value></data>
+  <data name="ChecklistInstallUsb.Title" xml:space="preserve"><value>Pripraviť inštalačné USB</value></data>
+  <data name="ChecklistInstallUsb.Description" xml:space="preserve"><value>Majte pripravený USB disk pre zavádzacie médium.</value></data>
+  <data name="ChecklistWindowsLicense.Title" xml:space="preserve"><value>Overiť licenciu Windows</value></data>
+  <data name="ChecklistWindowsLicense.Description" xml:space="preserve"><value>Potvrďte, že je k dispozícii platná licencia Windows.</value></data>
+  <data name="ChecklistPowerConnected.Title" xml:space="preserve"><value>Pripojiť napájanie</value></data>
+  <data name="ChecklistPowerConnected.Description" xml:space="preserve"><value>Udržujte počítač pripojený k spoľahlivému zdroju napájania.</value></data>
+  <data name="ChecklistAccountAccess.Title" xml:space="preserve"><value>Zabezpečiť prístup k účtom</value></data>
+  <data name="ChecklistAccountAccess.Description" xml:space="preserve"><value>Uistite sa, že máte prístup k dôležitým účtom.</value></data>
+
+  <!-- Wizard Steps -->
+  <data name="WizardStepWindowsSource.Text" xml:space="preserve"><value>Zdroj Windows</value></data>
+  <data name="WizardStepSystemConfig.Text" xml:space="preserve"><value>Konfigurácia systému</value></data>
+  <data name="WizardStepBuildIso.Text" xml:space="preserve"><value>Zostaviť ISO</value></data>
+  <data name="WizardStepCompletion.Text" xml:space="preserve"><value>Dokončenie</value></data>
+  <data name="WizardStepTitleFormat.Text" xml:space="preserve"><value>Krok {0} z 4</value></data>
+  <data name="WizardNavBack.Content" xml:space="preserve"><value>Späť</value></data>
+  <data name="WizardNavNext.Content" xml:space="preserve"><value>Ďalší</value></data>
+  <data name="WizardNavFinish.Content" xml:space="preserve"><value>Dokončiť</value></data>
+  <data name="WizardNavCancel.Content" xml:space="preserve"><value>Zrušiť</value></data>
+
+  <!-- Wizard Validation -->
+  <data name="ValidationNoSource.Title" xml:space="preserve"><value>Zdroj je povinný</value></data>
+  <data name="ValidationNoSource.Message" xml:space="preserve"><value>Pred pokračovaním vyberte originálny inštalačný zdroj Windows.</value></data>
+  <data name="ValidationNoConfig.Title" xml:space="preserve"><value>Konfigurácia je povinná</value></data>
+  <data name="ValidationNoConfig.Message" xml:space="preserve"><value>Pred pokračovaním vyberte predvoľbu konfigurácie.</value></data>
+  <data name="ValidationNoOutput.Title" xml:space="preserve"><value>Nastavenia výstupu sú povinné</value></data>
+  <data name="ValidationNoOutput.Message" xml:space="preserve"><value>Pred pokračovaním nakonfigurujte nastavenia výstupu.</value></data>
 </root>
