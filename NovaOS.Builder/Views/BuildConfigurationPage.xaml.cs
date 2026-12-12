@@ -12,21 +12,22 @@ public sealed partial class BuildConfigurationPage : Page
     public BuildConfigurationPage()
     {
         ViewModel = ViewModelLocator.GetService<BuildConfigurationViewModel>();
+        DataContext = ViewModel;
         this.InitializeComponent();
     }
 
     private void GamingCard_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        ViewModel.SelectProfile(Models.NovaProfile.Gaming);
+        ViewModel.SelectProfileCommand.Execute(NovaOS.Builder.Models.NovaProfile.Gaming);
     }
 
     private void GamingStreamingCard_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        ViewModel.SelectProfile(Models.NovaProfile.GamingAndStreaming);
+        ViewModel.SelectProfileCommand.Execute(NovaOS.Builder.Models.NovaProfile.GamingAndStreaming);
     }
 
     private void EverydayCard_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        ViewModel.SelectProfile(Models.NovaProfile.Everyday);
+        ViewModel.SelectProfileCommand.Execute(NovaOS.Builder.Models.NovaProfile.Everyday);
     }
 }

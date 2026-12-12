@@ -3,6 +3,8 @@ using System.Text.Json.Serialization;
 namespace NovaOS.Builder.Models;
 
 [JsonSerializable(typeof(NovaConfiguration))]
+[JsonSerializable(typeof(Dictionary<string, bool>))]
+[JsonSerializable(typeof(ConfigurationSetting))]
 [JsonSourceGenerationOptions(WriteIndented = true)]
 internal partial class NovaConfigurationJsonContext : JsonSerializerContext
 {

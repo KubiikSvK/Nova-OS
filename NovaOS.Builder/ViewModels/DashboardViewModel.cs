@@ -34,6 +34,11 @@ public partial class DashboardViewModel : ObservableObject
         RecentActivity = _dataService.GetRecentActivity();
 
         // Reflect the persisted profile selection in the dashboard.
+        RefreshProfile();
+    }
+
+    private void RefreshProfile()
+    {
         var cfg = _configService.Current;
         BuildConfig.PresetName = cfg.SelectedProfile switch
         {
