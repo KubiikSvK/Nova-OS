@@ -19,10 +19,5 @@ public class ProjectDataService : IProjectDataService
 
     public BuildConfigInfo GetBuildConfig() => new();
 
-    public ObservableCollection<ActivityItem> GetRecentActivity() => new()
-    {
-        new ActivityItem { Description = "Project initialized: NovaOS Enterprise Edition", TimeAgo = "Just now", Icon = "" },
-        new ActivityItem { Description = "Set target to Windows 11 24H2", TimeAgo = "2 minutes ago", Icon = "" },
-        new ActivityItem { Description = "Performance preset 'Pure Performance' selected", TimeAgo = "1 hour ago", Icon = "" }
-    };
+    public ObservableCollection<ActivityItem> GetRecentActivity() => new();
 }

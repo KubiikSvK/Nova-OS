@@ -91,13 +91,13 @@
     <value>Component Tweaks</value>
   </data>
   <data name="ValueComponentTweaks.Text" xml:space="preserve">
-    <value>14 Components / 28 Optimizations</value>
+    <value>Not configured</value>
   </data>
   <data name="LabelTelemetryNoise.Text" xml:space="preserve">
     <value>Telemetry &amp; Noise</value>
   </data>
   <data name="ValueTelemetryStripped.Text" xml:space="preserve">
-    <value>Stripped &amp; Neutralized</value>
+    <value>Not configured</value>
   </data>
   <data name="CardRecentActivity.Text" xml:space="preserve">
     <value>Recent Activity</value>

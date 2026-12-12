@@ -74,6 +74,17 @@ public partial class App : Application
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = "en-US";
         }
 
+        // Load persisted configuration early so ViewModels observe the restored state.
+        try
+        {
+            var cfgService = NovaOS.Builder.ViewModelLocator.GetService<NovaOS.Builder.Services.IConfigurationService>();
+            cfgService.Load();
+        }
+        catch
+        {
+            // Swallow: configuration failure must never prevent app launch.
+        }
+
         Window = new MainWindow();
         DispatcherQueue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
         Window.Activate();

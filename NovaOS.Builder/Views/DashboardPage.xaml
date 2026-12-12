@@ -120,12 +120,12 @@
 
                         <StackPanel Spacing="4">
                             <TextBlock x:Uid="LabelComponentTweaks" Text="Component Tweaks" FontSize="11" Foreground="#888888" />
-                            <TextBlock x:Uid="ValueComponentTweaks" Text="14 Components / 28 Optimizations" FontSize="13" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="ValueComponentTweaks" Text="Not configured" FontSize="13" Foreground="{StaticResource SilverMainBrush}" />
                         </StackPanel>
 
                         <StackPanel Spacing="4">
                             <TextBlock x:Uid="LabelTelemetryNoise" Text="Telemetry &amp; Noise" FontSize="11" Foreground="#888888" />
-                            <TextBlock x:Uid="ValueTelemetryStripped" Text="Stripped &amp; Neutralized" FontSize="13" Foreground="{StaticResource AccentVioletGlowBrush}" />
+                            <TextBlock x:Uid="ValueTelemetryStripped" Text="Not configured" FontSize="13" Foreground="{StaticResource SilverMainBrush}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

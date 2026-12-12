@@ -8,6 +8,7 @@ namespace NovaOS.Builder.ViewModels;
 public partial class DashboardViewModel : ObservableObject
 {
     private readonly IProjectDataService _dataService;
+    private readonly IConfigurationService _configService;
 
     [ObservableProperty]
     public partial ProjectStatus Status { get; set; }
@@ -23,12 +24,23 @@ public partial class DashboardViewModel : ObservableObject
 
     public string Tagline => "Your setup. Your experience.";
 
-    public DashboardViewModel(IProjectDataService dataService)
+    public DashboardViewModel(IProjectDataService dataService, IConfigurationService configService)
     {
         _dataService = dataService;
+        _configService = configService;
         Status = _dataService.GetStatus();
         SourceInfo = _dataService.GetSourceInfo();
         BuildConfig = _dataService.GetBuildConfig();
         RecentActivity = _dataService.GetRecentActivity();
+
+        // Reflect the persisted profile selection in the dashboard.
+        var cfg = _configService.Current;
+        BuildConfig.PresetName = cfg.SelectedProfile switch
+        {
+            NovaProfile.Gaming => "Gaming",
+            NovaProfile.GamingAndStreaming => "Gaming & Streaming",
+            NovaProfile.Everyday => "Everyday",
+            _ => "Not configured"
+        };
     }
 }

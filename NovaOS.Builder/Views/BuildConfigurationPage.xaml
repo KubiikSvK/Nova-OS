@@ -22,21 +22,21 @@
                     <TextBlock x:Uid="CardOptimizationPreset" Text="Jak chcete počítač používat?" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
 
                     <Grid ColumnDefinitions="*, *, *" ColumnSpacing="12">
-                        <Border Grid.Column="0" CornerRadius="8" Padding="20" Background="{StaticResource CosmicPurpleDarkBrush}" BorderBrush="{StaticResource AccentVioletBrush}" BorderThickness="2">
+                        <Border Grid.Column="0" CornerRadius="8" Padding="20" Background="{StaticResource CosmicPurpleDarkBrush}" BorderBrush="{StaticResource AccentVioletBrush}" BorderThickness="2" Tapped="GamingCard_Tapped" IsTapEnabled="True" >
                             <StackPanel Spacing="8">
                                 <TextBlock x:Uid="PresetGaming" Text="Gaming" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SilverBrightBrush}" />
                                 <TextBlock x:Uid="PresetGamingDesc" Text="Profil zaměřený na hraní her, nízkou zátěž na pozadí a odstranění nepotřebných aplikací." FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Column="1" CornerRadius="8" Padding="20" Background="{StaticResource GraphiteBlackBrush}" BorderBrush="{StaticResource GraphiteBorderBrush}" BorderThickness="1">
+                        <Border Grid.Column="1" CornerRadius="8" Padding="20" Background="{StaticResource GraphiteBlackBrush}" BorderBrush="{StaticResource GraphiteBorderBrush}" BorderThickness="1" Tapped="GamingStreamingCard_Tapped" IsTapEnabled="True" >
                             <StackPanel Spacing="8">
                                 <TextBlock x:Uid="PresetGamingStreaming" Text="Gaming &amp; Streaming" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SilverBrightBrush}" />
                                 <TextBlock x:Uid="PresetGamingStreamingDesc" Text="Pro hraní a současné streamování. Zachovává potřebné komponenty pro OBS, zvuk, záznam a vysílání." FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Column="2" CornerRadius="8" Padding="20" Background="{StaticResource GraphiteBlackBrush}" BorderBrush="{StaticResource GraphiteBorderBrush}" BorderThickness="1">
+                        <Border Grid.Column="2" CornerRadius="8" Padding="20" Background="{StaticResource GraphiteBlackBrush}" BorderBrush="{StaticResource GraphiteBorderBrush}" BorderThickness="1" Tapped="EverydayCard_Tapped" IsTapEnabled="True" >
                             <StackPanel Spacing="8">
                                 <TextBlock x:Uid="PresetEveryday" Text="Běžné používání" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SilverBrightBrush}" />
                                 <TextBlock x:Uid="PresetEverydayDesc" Text="Pro každodenní práci, internet, multimédia a běžné aplikace. Bez zbytečného předinstalovaného softwaru a s důrazem na soukromí." FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
