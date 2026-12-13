@@ -11,11 +11,11 @@ Milestone 1 — Phase 1 (localization foundation) + visual identity groundwork. 
 C# / .NET 10 / WinUI 3 / Windows App SDK 2.7.2 / CommunityToolkit.Mvvm 8.4.2 / Microsoft.Extensions.DependencyInjection 11.0.1
 
 ## Docs
-- Documentation/PROJECT_STATUS.md
-- Documentation/PROJECT_ARCHITECTURE.md
-- Documentation/ROADMAP.md
-- Documentation/KNOWN_ISSUES.md
-- Documentation/DEVELOPMENT_GUIDE.md
+- PROJECT_STATUS.md
+- PROJECT_ARCHITECTURE.md
+- ROADMAP.md
+- KNOWN_ISSUES.md
+- DEVELOPMENT_GUIDE.md
 
 ## Prerequisites
 Windows 10/11, .NET 10 SDK, Windows App SDK 2.7.2, Visual Studio 2022+.
