@@ -9,18 +9,21 @@ public interface ILocalizationService
 
 public class LocalizationService : ILocalizationService
 {
-    private readonly ResourceLoader _loader;
+    // GetForCurrentView resolves qualified resource keys (e.g. "WizardNavNext.Content")
+    // against the active language. GetForViewIndependentUse returns empty strings for
+    // these qualified keys, which caused literal keys to be displayed.
+    // Lazy-initialized because the service is constructed before the window exists.
+    private ResourceLoader? _loader;
 
-    public LocalizationService()
+    private ResourceLoader Loader
     {
-        // Use the default resource map; fall back to "Resources" map name.
-        try
+        get
         {
-            _loader = ResourceLoader.GetForViewIndependentUse();
-        }
-        catch
-        {
-            _loader = new ResourceLoader("Resources");
+            if (_loader == null)
+            {
+                _loader = ResourceLoader.GetForCurrentView("Resources");
+            }
+            return _loader;
         }
     }
 
@@ -28,7 +31,7 @@ public class LocalizationService : ILocalizationService
     {
         try
         {
-            var value = _loader.GetString(key);
+            var value = Loader.GetString(key);
             return string.IsNullOrEmpty(value) ? key : value;
         }
         catch

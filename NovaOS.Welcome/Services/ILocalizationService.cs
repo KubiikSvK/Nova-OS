@@ -9,13 +9,14 @@ public interface ILocalizationService
 
 public class LocalizationService : ILocalizationService
 {
-    private readonly ResourceLoader _loader = ResourceLoader.GetForViewIndependentUse();
+    private ResourceLoader? _loader;
+    private ResourceLoader Loader => _loader ??= ResourceLoader.GetForCurrentView("Resources");
 
     public string GetString(string key)
     {
         try
         {
-            var value = _loader.GetString(key);
+            var value = Loader.GetString(key);
             return string.IsNullOrEmpty(value) ? key : value;
         }
         catch
