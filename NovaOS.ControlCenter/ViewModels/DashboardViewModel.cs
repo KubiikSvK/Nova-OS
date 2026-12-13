@@ -174,7 +174,7 @@ public partial class DashboardViewModel : ObservableObject
         SourceInfo = new WindowsSourceInfo
         {
             SourcePath = project?.Source?.IsoPath ?? string.Empty,
-            ChecksumStatus = project?.Source?.IntegrityVerified == true ? _loc.GetString("StatusVerified") : _loc.GetString("StatusNotVerified")
+            ChecksumStatus = project?.Source?.ChecksumCalculated == true ? _loc.GetString("StatusCalculated") : _loc.GetString("StatusNotCalculated")
         };
         BuildConfig = new BuildConfigInfo
         {

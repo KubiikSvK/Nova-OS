@@ -29,7 +29,8 @@ public class WindowsSourceSelection
     public string Architecture { get; set; } = string.Empty;
     public string Sha256 { get; set; } = string.Empty;
     public string ImageInspectionStatus { get; set; } = "Not inspected";
-    public bool IntegrityVerified { get; set; } = false;
+    public bool ChecksumCalculated { get; set; } = false;
+    public string SourceType { get; set; } = "Local";
 }
 
 public class OutputOptions

@@ -510,4 +510,9 @@
   <data name="PlaceholderDestinationIso.PlaceholderText" xml:space="preserve">
     <value>Destination ISO path</value>
   </data>
-</root>
+  <data name="DisclaimerOfficialIso.Title" xml:space="preserve">
+    <value>Official ISO recommended</value>
+  </data>
+  <data name="DisclaimerOfficialIso.Message" xml:space="preserve">
+    <value>Nova OS STRONGLY recommends using a clean, original Windows ISO obtained from official Microsoft sources. Modified, repacked or unofficial ISO images are not recommended. Nova OS cannot guarantee functionality, compatibility, stability or successful build results when using modified or unofficial installation media. The user accepts responsibility for choosing the source of their ISO.</value>
+  </data></root>

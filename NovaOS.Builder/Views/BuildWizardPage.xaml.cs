@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using NovaOS.Builder.Models;
 using NovaOS.Builder.Services;
+using NovaOS.Builder.ViewModels;
 
 namespace NovaOS.Builder.Views;
 
@@ -17,7 +18,32 @@ public sealed partial class BuildWizardPage : Page
         _projectService = ViewModelLocator.GetService<IProjectService>();
         _localizationService = ViewModelLocator.GetService<ILocalizationService>();
         this.InitializeComponent();
-        _projectService.CurrentChanged += (_, _) => BindProject();
+        _projectService.CurrentChanged += ProjectService_CurrentChanged;
+        this.Unloaded += BuildWizardPage_Unloaded;
+    }
+
+    private void ProjectService_CurrentChanged(object? sender, EventArgs e)
+    {
+        // Navigation parameter takes precedence over project state
+        if (_navigationParameters is { } parameters && parameters.Has(NavigationParameters.WizardStepKey))
+        {
+            var requestedStep = parameters.Get<WizardStep>(NavigationParameters.WizardStepKey);
+            if (requestedStep != default)
+            {
+                _currentStep = requestedStep;
+                return;
+            }
+        }
+        var project = _projectService.Current;
+        if (project is not null)
+        {
+            _currentStep = project.CurrentStep;
+        }
+    }
+
+    private void BuildWizardPage_Unloaded(object sender, RoutedEventArgs e)
+    {
+        _projectService.CurrentChanged -= ProjectService_CurrentChanged;
     }
 
     protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
@@ -28,7 +54,7 @@ public sealed partial class BuildWizardPage : Page
         _navigationParameters = NavigationParameters.FromObject(e.Parameter);
         this.SetNavigationParameters(_navigationParameters);
 
-        // Check for deep link to specific step
+        // Deep link to specific step takes precedence
         if (_navigationParameters is { } parameters && parameters.Has(NavigationParameters.WizardStepKey))
         {
             var requestedStep = parameters.Get<WizardStep>(NavigationParameters.WizardStepKey);
@@ -37,15 +63,22 @@ public sealed partial class BuildWizardPage : Page
                 _currentStep = requestedStep;
             }
         }
+        else
+        {
+            var project = _projectService.Current;
+            if (project is not null)
+            {
+                _currentStep = project.CurrentStep;
+            }
+        }
 
-        BindProject();
         ShowStep(_currentStep);
     }
 
     private void BindProject()
     {
         var project = _projectService.Current;
-        if (project is not null)
+        if (project is not null && (_navigationParameters is null || !_navigationParameters.Has(NavigationParameters.WizardStepKey)))
         {
             _currentStep = project.CurrentStep;
         }
@@ -116,7 +149,7 @@ public sealed partial class BuildWizardPage : Page
     private async void NextButton_Click(object sender, RoutedEventArgs e)
     {
         // Validate current step before allowing navigation forward
-        if (!ValidateCurrentStep())
+        if (!await ValidateCurrentStepAsync())
         {
             return;
         }
@@ -138,7 +171,7 @@ public sealed partial class BuildWizardPage : Page
         await _projectService.SaveCurrentAsync();
     }
 
-    private bool ValidateCurrentStep()
+    private async Task<bool> ValidateCurrentStepAsync()
     {
         var project = _projectService.Current;
         if (project == null) return false;
@@ -146,10 +179,16 @@ public sealed partial class BuildWizardPage : Page
         switch (_currentStep)
         {
             case WizardStep.WindowsSource:
-                // Must have Windows source selected
+                // Must have Windows source selected and verified
                 if (string.IsNullOrWhiteSpace(project.Source.IsoPath))
                 {
-                    ShowValidationError("ValidationNoSource.Title", "ValidationNoSource.Message");
+                    await ShowValidationErrorAsync("ValidationNoSource.Title", "ValidationNoSource.Message");
+                    return false;
+                }
+                // Block forward navigation if inspection failed (no editions found)
+                if (string.IsNullOrWhiteSpace(project.Source.Sha256))
+                {
+                    await ShowValidationErrorAsync("ValidationNoSource.Title", "ValidationNoSource.Message");
                     return false;
                 }
                 break;
@@ -158,7 +197,7 @@ public sealed partial class BuildWizardPage : Page
                 // Must have a configuration profile selected
                 if (project.Configuration?.SelectedProfile == NovaProfile.NotSelected)
                 {
-                    ShowValidationError("ValidationNoConfig.Title", "ValidationNoConfig.Message");
+                    await ShowValidationErrorAsync("ValidationNoConfig.Title", "ValidationNoConfig.Message");
                     return false;
                 }
                 break;
@@ -167,7 +206,7 @@ public sealed partial class BuildWizardPage : Page
                 // Must have output settings configured
                 if (string.IsNullOrWhiteSpace(project.Output.OutputDirectory))
                 {
-                    ShowValidationError("ValidationNoOutput.Title", "ValidationNoOutput.Message");
+                    await ShowValidationErrorAsync("ValidationNoOutput.Title", "ValidationNoOutput.Message");
                     return false;
                 }
                 break;
@@ -180,7 +219,7 @@ public sealed partial class BuildWizardPage : Page
         return true;
     }
 
-    private void ShowValidationError(string titleKey, string messageKey)
+    private async Task ShowValidationErrorAsync(string titleKey, string messageKey)
     {
         var title = _localizationService.GetString(titleKey);
         var message = _localizationService.GetString(messageKey);
@@ -193,7 +232,7 @@ public sealed partial class BuildWizardPage : Page
             CloseButtonText = _localizationService.GetString("WizardNavCancel.Content"),
             XamlRoot = this.XamlRoot
         };
-        _ = dialog.ShowAsync();
+        await dialog.ShowAsync();
     }
 
     private void CancelButton_Click(object sender, RoutedEventArgs e)

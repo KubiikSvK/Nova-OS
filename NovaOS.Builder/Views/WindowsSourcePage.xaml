@@ -37,6 +37,8 @@
 
                     <InfoBar IsOpen="True" IsClosable="False" Severity="Informational"
                              x:Uid="InfoGenuine" />
+                    <InfoBar IsOpen="True" IsClosable="False" Severity="Warning"
+                             x:Uid="DisclaimerOfficialIso" />
                 </StackPanel>
             </Border>
 
@@ -64,6 +66,7 @@
                         <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
                             <TextBlock x:Uid="LabelChecksumStatus" FontSize="12" Foreground="#888888" />
                             <TextBlock Text="{x:Bind ViewModel.ChecksumStatus, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ValidationStatus, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
                         </StackPanel>
                     </Grid>
 

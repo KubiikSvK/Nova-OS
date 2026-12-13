@@ -8,7 +8,7 @@ namespace NovaOS.Builder.ViewModels;
 
 public partial class BuildConfigurationViewModel : ObservableObject
 {
-    private readonly IConfigurationService _configService;
+    private readonly IProjectService _projectService;
 
     [ObservableProperty]
     public partial NovaProfile SelectedProfile { get; set; }
@@ -17,28 +17,35 @@ public partial class BuildConfigurationViewModel : ObservableObject
     public bool IsGamingStreamingSelected => SelectedProfile == NovaProfile.GamingAndStreaming;
     public bool IsEverydaySelected => SelectedProfile == NovaProfile.Everyday;
 
-    public BuildConfigurationViewModel(IConfigurationService configService)
+    public BuildConfigurationViewModel(IProjectService projectService)
     {
-        _configService = configService;
-        // Initialize from persisted state; default Gaming on first launch.
-        var cfg = _configService.Current;
+        _projectService = projectService;
+        // Initialize from the active project's configuration; default Gaming on first use.
+        var cfg = _projectService.Current.Configuration;
         if (cfg.SelectedProfile == NovaProfile.NotSelected)
         {
             cfg.SelectedProfile = NovaProfile.Gaming;
-            _configService.Save();
         }
         SelectedProfile = cfg.SelectedProfile;
+
+        _projectService.CurrentChanged += (_, _) =>
+        {
+            var c = _projectService.Current.Configuration;
+            if (c.SelectedProfile == NovaProfile.NotSelected)
+                c.SelectedProfile = NovaProfile.Gaming;
+            SelectedProfile = c.SelectedProfile;
+        };
     }
 
     partial void OnSelectedProfileChanged(NovaProfile value)
     {
-        var cfg = _configService.Current;
+        var cfg = _projectService.Current.Configuration;
         if (cfg.SelectedProfile != value)
         {
             cfg.SelectedProfile = value;
             cfg.IsApplied = false;
             cfg.LastModified = DateTime.UtcNow;
-            _configService.Save();
+            _ = _projectService.SaveCurrentAsync();
         }
         OnPropertyChanged(nameof(IsGamingSelected));
         OnPropertyChanged(nameof(IsGamingStreamingSelected));
@@ -56,8 +63,9 @@ public partial class BuildConfigurationViewModel : ObservableObject
     [RelayCommand]
     public void ResetConfiguration()
     {
-        _configService.Reset();
+        _projectService.Current.Configuration = new NovaConfiguration { SelectedProfile = NovaProfile.Gaming };
         SelectedProfile = NovaProfile.Gaming;
+        _ = _projectService.SaveCurrentAsync();
     }
 }
 

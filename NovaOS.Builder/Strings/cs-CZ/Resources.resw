@@ -498,4 +498,9 @@
   <data name="PlaceholderDestinationIso.PlaceholderText" xml:space="preserve">
     <value>Cesta k cílovému ISO</value>
   </data>
-</root>
+  <data name="DisclaimerOfficialIso.Title" xml:space="preserve">
+    <value>Doporučena originální ISO</value>
+  </data>
+  <data name="DisclaimerOfficialIso.Message" xml:space="preserve">
+    <value>Nova OS DŮRAZNĚ doporučuje používat čisté, originální instalační ISO Windows získané z oficiálních zdrojů Microsoftu. Upravené, přebalené nebo neoficiální ISO obrazy nejsou doporučeny. Nova OS nemůže zaručit funkčnost, kompatibilitu, stabilitu ani úspěšný výsledek sestavení při použití upraveného nebo neoficiálního instalačního média. Uživatel nese odpovědnost za volbu zdroje svého ISO.</value>
+  </data></root>

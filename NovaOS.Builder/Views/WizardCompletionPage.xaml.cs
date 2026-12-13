@@ -27,7 +27,7 @@ public sealed partial class WizardCompletionPage : Page
         SourceText.Text = string.IsNullOrEmpty(project.Source.IsoPath) ? "Not specified" : project.Source.IsoPath;
         EditionArchText.Text = $"{project.Source.Edition} / {project.Source.Architecture}".Trim(' ', '/');
         ProfileText.Text = project.Configuration.SelectedProfile.ToString();
-        IntegrityText.Text = project.Source.IntegrityVerified ? "Verified" : "Not verified";
+        IntegrityText.Text = project.Source.ChecksumCalculated ? "Checksum calculated" : "Checksum not calculated";
         OutputText.Text = string.IsNullOrEmpty(project.Output.OutputDirectory) ? "Not specified" : project.Output.OutputDirectory;
         ReadinessText.Text = project.Status == BuildProjectStatus.Configured ? "Ready for build (ISO engine not yet implemented)" : project.Status.ToString();
     }
