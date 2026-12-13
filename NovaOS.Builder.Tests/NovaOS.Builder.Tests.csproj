@@ -17,6 +17,8 @@
     <Compile Include="..\NovaOS.Builder\Services\FidoResult.cs" Link="FidoResult.cs" />
     <Compile Include="..\NovaOS.Builder\Services\IFidoProvider.cs" Link="IFidoProvider.cs" />
     <Compile Include="..\NovaOS.Builder\Services\IFidoProcessRunner.cs" Link="IFidoProcessRunner.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\IFidoIntegrityVerifier.cs" Link="IFidoIntegrityVerifier.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\DefaultFidoIntegrityVerifier.cs" Link="DefaultFidoIntegrityVerifier.cs" />
     <Compile Include="..\NovaOS.Builder\Services\FidoProvider.cs" Link="FidoProvider.cs" />
     <Compile Include="..\NovaOS.Builder\Services\DefaultFidoProcessRunner.cs" Link="DefaultFidoProcessRunner.cs" />
     <Compile Include="..\NovaOS.Builder\Services\WindowsIsoDownloadOptions.cs" Link="WindowsIsoDownloadOptions.cs" />

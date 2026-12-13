@@ -33,7 +33,7 @@ public partial class WindowsDownloadViewModel : ObservableObject
     [ObservableProperty] public partial System.Collections.ObjectModel.ObservableCollection<WindowsLanguageOption> AvailableLanguages { get; set; } = new(WindowsLanguageOption.Supported);
     [ObservableProperty] public partial WindowsLanguageOption? SelectedLanguage { get; set; }
     [ObservableProperty] public partial string DestinationDirectory { get; set; } = string.Empty;
-    [ObservableProperty] public partial string DestinationFileName { get; set; } = "windows.iso";
+    [ObservableProperty] public partial string DestinationFileName { get; set; } = "NovaOS.iso";
     [ObservableProperty] public partial DownloadWorkflowState State { get; set; } = DownloadWorkflowState.Idle;
     [ObservableProperty] public partial double ProgressPercent { get; set; }
     [ObservableProperty] public partial long BytesReceived { get; set; }
@@ -141,7 +141,7 @@ partial void OnSelectedLanguageChanged(WindowsLanguageOption? value)
             {
                 State = DownloadWorkflowState.Failed;
                 Error = fidoResult.Error ?? _localization.GetString("WindowsDownloadResolveFailed");
-                StatusMessage = Error;
+                StatusMessage = string.Empty;
                 return;
             }
 
@@ -170,7 +170,7 @@ partial void OnSelectedLanguageChanged(WindowsLanguageOption? value)
             {
                 State = DownloadWorkflowState.Failed;
                 Error = result.Error ?? _localization.GetString("WindowsDownloadFailed");
-                StatusMessage = Error;
+                StatusMessage = string.Empty;
                 return;
             }
 
@@ -183,7 +183,7 @@ partial void OnSelectedLanguageChanged(WindowsLanguageOption? value)
             {
                 State = DownloadWorkflowState.Failed;
                 Error = inspection.Error ?? _localization.GetString("WindowsDownloadInspectionFailed");
-                StatusMessage = Error;
+                StatusMessage = string.Empty;
                 return;
             }
 
@@ -215,7 +215,7 @@ partial void OnSelectedLanguageChanged(WindowsLanguageOption? value)
         {
             State = DownloadWorkflowState.Failed;
             Error = ex.Message;
-            StatusMessage = ex.Message;
+            StatusMessage = string.Empty;
         }
         finally
         {

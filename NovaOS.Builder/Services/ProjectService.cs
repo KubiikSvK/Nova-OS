@@ -54,7 +54,7 @@ public class ProjectService : IProjectService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[ProjectService] Load failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"[ProjectService] Load failed: {ex}");
             return null;
         }
     }
@@ -64,6 +64,7 @@ public class ProjectService : IProjectService
         try
         {
             _current.ModifiedAt = DateTime.UtcNow;
+            Directory.CreateDirectory(_projectsDir);
             var path = Path.Combine(_projectsDir, $"{_current.Id}.json");
             var tmp = path + ".tmp";
             var json = JsonSerializer.Serialize(_current, BuildProjectJsonContext.Default.BuildProject);
@@ -75,7 +76,7 @@ public class ProjectService : IProjectService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[ProjectService] Save failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"[ProjectService] Save failed: {ex}");
         }
     }
 
@@ -93,7 +94,7 @@ public class ProjectService : IProjectService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[ProjectService] Delete failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"[ProjectService] Delete failed: {ex}");
         }
     }
 
@@ -117,7 +118,7 @@ public class ProjectService : IProjectService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[ProjectService] List failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"[ProjectService] List failed: {ex}");
         }
         return _projects;
     }
@@ -132,7 +133,7 @@ public class ProjectService : IProjectService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[ProjectService] Index save failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"[ProjectService] Index save failed: {ex}");
         }
     }
 }

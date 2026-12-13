@@ -20,15 +20,20 @@ public static class ViewModelLocator
 services.AddSingleton<ISystemInfoService, SystemInfoService>();
 services.AddSingleton<IWindowsImageInspector, WindowsImageInspector>();
 services.AddSingleton<ILocalizationService, LocalizationService>();
+services.AddSingleton<IFidoProcessRunner, DefaultFidoProcessRunner>();
+services.AddSingleton<IFidoIntegrityVerifier, DefaultFidoIntegrityVerifier>();
 services.AddSingleton<IFidoProvider>(sp =>
 {
     var opts = new FidoOptions
     {
         ScriptPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Tools", "Fido.ps1"),
     };
-    return new FidoProvider(opts);
+    return new FidoProvider(opts, sp.GetRequiredService<IFidoProcessRunner>(), sp.GetRequiredService<IFidoIntegrityVerifier>());
 });
-services.AddHttpClient();
+services.AddHttpClient("WindowsIsoDownload", client =>
+{
+    client.Timeout = Timeout.InfiniteTimeSpan;
+});
 services.AddSingleton<WindowsIsoDownloadOptions>();
 services.AddSingleton<IWindowsIsoDownloadService, WindowsIsoDownloadService>();
 

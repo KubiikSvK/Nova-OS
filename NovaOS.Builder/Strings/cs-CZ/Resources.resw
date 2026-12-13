@@ -566,4 +566,6 @@
   <data name="StatusCalculated" xml:space="preserve"><value>Vypočítáno</value></data>
   <data name="WindowsDownloadLoadingReleases" xml:space="preserve"><value>Načítám vydání...</value></data>
   <data name="LabelWindowsLanguage" xml:space="preserve"><value>Jazyk instalace Windows</value></data>
+  <data name="LabelIsoPathHint" xml:space="preserve"><value>Vyberte nebo přetáhněte soubor Windows ISO z vašeho počítače.</value></data>
+  <data name="DownloadManagerTitle" xml:space="preserve"><value>Průběh stahování</value></data>
 </root>

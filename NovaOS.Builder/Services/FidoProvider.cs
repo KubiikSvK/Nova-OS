@@ -6,19 +6,24 @@ namespace NovaOS.Builder.Services;
 /// <summary>
 /// Runs the pinned Fido.ps1 script in a separate PowerShell process to resolve a single
 /// official Windows ISO download URL. Fido's internal BITS downloader is never invoked.
+/// The bundled script is integrity-checked (SHA-256) before every invocation.
 /// </summary>
 public sealed class FidoProvider : IFidoProvider
 {
     private readonly FidoOptions _options;
     private readonly IFidoProcessRunner _runner;
+    private readonly IFidoIntegrityVerifier _integrityVerifier;
     private static readonly Regex UrlRegex = new(@"^https?://\S+$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-    public FidoProvider(FidoOptions options) : this(options, new DefaultFidoProcessRunner()) { }
+    public FidoProvider(FidoOptions options) : this(options, new DefaultFidoProcessRunner(), new DefaultFidoIntegrityVerifier()) { }
 
-    public FidoProvider(FidoOptions options, IFidoProcessRunner runner)
+    public FidoProvider(FidoOptions options, IFidoProcessRunner runner) : this(options, runner, new DefaultFidoIntegrityVerifier()) { }
+
+    public FidoProvider(FidoOptions options, IFidoProcessRunner runner, IFidoIntegrityVerifier integrityVerifier)
     {
         _options = options ?? throw new ArgumentNullException(nameof(options));
         _runner = runner ?? throw new ArgumentNullException(nameof(runner));
+        _integrityVerifier = integrityVerifier ?? throw new ArgumentNullException(nameof(integrityVerifier));
     }
 
     public async Task<FidoResult> ResolveUrlAsync(
@@ -34,15 +39,30 @@ public sealed class FidoProvider : IFidoProvider
         if (!File.Exists(_options.ScriptPath))
             return Fail($"Fido script not found: {_options.ScriptPath}", -1, string.Empty, string.Empty);
 
+        bool integrityOk;
+        try
+        {
+            integrityOk = await _integrityVerifier.VerifyAsync(_options.ScriptPath, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            return Fail("Fido integrity verification was cancelled.", -1, string.Empty, string.Empty);
+        }
+        if (!integrityOk)
+            return Fail($"Fido script integrity check failed. Expected SHA-256: {_integrityVerifier.TrustedHash}. The bundled Fido.ps1 may be tampered or outdated.", -1, string.Empty, string.Empty);
+
         var psi = new ProcessStartInfo
         {
             FileName = _options.PowerShellPath,
-            Arguments = BuildArguments(windowsVersion, edition, language, architecture),
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             UseShellExecute = false,
             CreateNoWindow = true,
         };
+        foreach (var arg in BuildArguments(windowsVersion, edition, language, architecture))
+        {
+            psi.ArgumentList.Add(arg);
+        }
 
         FidoProcessResult result;
         try
@@ -120,24 +140,23 @@ public sealed class FidoProvider : IFidoProvider
         };
     }
 
-    private string BuildArguments(string windowsVersion, string edition, string language, string architecture)
+    private IEnumerable<string> BuildArguments(string windowsVersion, string edition, string language, string architecture)
     {
-        var args = new List<string>
-        {
-            "-NoProfile",
-            "-ExecutionPolicy", "Bypass",
-            "-File", Quote(_options.ScriptPath),
-            "-GetUrl",
-            "-Win", windowsVersion,
-            "-Ed", edition,
-            "-Lang", language,
-            "-Arch", architecture,
-            "-Verbosity", "0",
-        };
-        return string.Join(" ", args);
+        yield return "-NoProfile";
+        yield return "-ExecutionPolicy";
+        yield return "Bypass";
+        yield return "-File";
+        yield return _options.ScriptPath;
+        yield return "-GetUrl";
+        yield return "-Win";
+        yield return windowsVersion;
+        yield return "-Ed";
+        yield return edition;
+        yield return "-Lang";
+        yield return language;
+        yield return "-Arch";
+        yield return architecture;
     }
-
-    private static string Quote(string value) => $"\"{value.Replace("\"", "`\"")}\"";
 
     private static FidoResult Fail(string error, int exitCode, string stdout, string stderr) =>
         new FidoResult { Success = false, Error = error, ExitCode = exitCode, StandardOutput = stdout, StandardError = stderr };

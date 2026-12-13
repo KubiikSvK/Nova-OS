@@ -29,11 +29,9 @@ public sealed class WindowsIsoDownloadService : IWindowsIsoDownloadService
         if (string.IsNullOrWhiteSpace(destinationDirectory) || !Directory.Exists(destinationDirectory))
             return Fail(WindowsIsoDownloadStatus.InvalidInput, 0, null, "Destination directory does not exist.");
 
-        var safeName = SanitizeFileName(desiredFileName);
-        if (string.IsNullOrWhiteSpace(safeName))
-            return Fail(WindowsIsoDownloadStatus.InvalidInput, 0, null, "Invalid destination filename.");
+        if (!TryValidateDestination(destinationDirectory, desiredFileName, out var finalPath, out var safeName, out var errorCode))
+            return Fail(WindowsIsoDownloadStatus.InvalidInput, 0, null, errorCode);
 
-        var finalPath = Path.Combine(destinationDirectory, safeName);
         if (File.Exists(finalPath))
             return new WindowsIsoDownloadResult { Status = WindowsIsoDownloadStatus.DestinationConflict, FilePath = finalPath, Error = "Destination file already exists." };
 
@@ -85,7 +83,10 @@ public sealed class WindowsIsoDownloadService : IWindowsIsoDownloadService
             fileStream.Close();
 
             if (totalBytes.HasValue && bytesReceived != totalBytes.Value)
+            {
+                TryDelete(tempPath);
                 return Fail(WindowsIsoDownloadStatus.NetworkError, bytesReceived, totalBytes, "Downloaded byte count does not match Content-Length.");
+            }
 
             // final conflict check (TOCTOU)
             if (File.Exists(finalPath))
@@ -121,15 +122,59 @@ public sealed class WindowsIsoDownloadService : IWindowsIsoDownloadService
         }
     }
 
-    private static string SanitizeFileName(string name)
+    private static bool TryValidateDestination(string destinationDirectory, string desiredFileName, out string finalPath, out string safeName, out string errorCode)
     {
-        if (string.IsNullOrWhiteSpace(name)) return string.Empty;
-        var invalid = Path.GetInvalidFileNameChars();
-        var cleaned = new string(name.Select(c => invalid.Contains(c) ? '_' : c).ToArray());
-        cleaned = cleaned.Trim().TrimEnd('.');
-        if (cleaned == "." || cleaned == ".." || cleaned.Contains(Path.DirectorySeparatorChar) || cleaned.Contains(Path.AltDirectorySeparatorChar))
-            return string.Empty;
-        return cleaned;
+        finalPath = string.Empty;
+        safeName = string.Empty;
+        errorCode = "Invalid destination filename.";
+
+        if (string.IsNullOrWhiteSpace(desiredFileName))
+            return false;
+
+        // Reject any path separators or rooted paths in the filename
+        if (desiredFileName.Contains('/') || desiredFileName.Contains('\\') ||
+            Path.IsPathRooted(desiredFileName))
+            return false;
+
+        // Reject traversal attempts
+        if (desiredFileName.Contains(".."))
+            return false;
+
+        // Reject invalid filename characters
+        var invalidChars = Path.GetInvalidFileNameChars();
+        if (desiredFileName.Any(c => invalidChars.Contains(c)))
+            return false;
+
+        safeName = desiredFileName.Trim();
+        if (string.IsNullOrWhiteSpace(safeName))
+            return false;
+
+        // Require .iso extension
+        if (!safeName.EndsWith(".iso", StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        // Normalize and ensure final path stays inside destination directory
+        string normalizedDir;
+        string final;
+        try
+        {
+            normalizedDir = Path.GetFullPath(destinationDirectory);
+            final = Path.GetFullPath(Path.Combine(normalizedDir, safeName));
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+
+        // Case-insensitive comparison on Windows; ensure trailing separator so that
+        // "C:\dir" does not falsely match "C:\directory".
+        var dirWithSep = normalizedDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        if (!final.StartsWith(dirWithSep, StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        finalPath = final;
+        errorCode = string.Empty;
+        return true;
     }
 
     private static void TryDelete(string path)

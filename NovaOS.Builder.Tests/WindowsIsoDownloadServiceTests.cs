@@ -135,4 +135,120 @@ public class WindowsIsoDownloadServiceTests
         }
         finally { Directory.Delete(dir, true); }
     }
+
+    [TestMethod]
+    public async Task InvalidFilename_Empty_ReturnsInvalidInput()
+    {
+        var dir = TempDir();
+        try
+        {
+            var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "   ");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [TestMethod]
+    public async Task InvalidFilename_SeparatorSlash_ReturnsInvalidInput()
+    {
+        var dir = TempDir();
+        try
+        {
+            var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "a/b.iso");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [TestMethod]
+    public async Task InvalidFilename_SeparatorBackslash_ReturnsInvalidInput()
+    {
+        var dir = TempDir();
+        try
+        {
+            var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "a\\b.iso");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [TestMethod]
+    public async Task InvalidFilename_Traversal_ReturnsInvalidInput()
+    {
+        var dir = TempDir();
+        try
+        {
+            var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "..\\x.iso");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [TestMethod]
+    public async Task InvalidFilename_Rooted_ReturnsInvalidInput()
+    {
+        var dir = TempDir();
+        try
+        {
+            var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "C:\\x.iso");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [TestMethod]
+    public async Task InvalidFilename_BadChars_ReturnsInvalidInput()
+    {
+        var dir = TempDir();
+        try
+        {
+            var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "a<b.iso");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [TestMethod]
+    public async Task InvalidFilename_MissingExtension_ReturnsInvalidInput()
+    {
+        var dir = TempDir();
+        try
+        {
+            var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "out.txt");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [TestMethod]
+    public async Task InvalidDestinationDir_ReturnsInvalidInput()
+    {
+        var svc = MakeService(HandlerReturning(Array.Empty<byte>()));
+        var res = await svc.DownloadAsync("http://localhost/file.iso", "C:\\nonexistent-dir-xyz", "out.iso");
+        Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+    }
+
+    [TestMethod]
+    public async Task InvalidFilename_NoNetworkCall()
+    {
+        var dir = TempDir();
+        try
+        {
+            var mock = new Mock<HttpMessageHandler>();
+            mock.Protected().Setup<Task<HttpResponseMessage>>("SendAsync", ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>())
+                .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.OK));
+            var svc = MakeService(mock.Object);
+            var res = await svc.DownloadAsync("http://localhost/file.iso", dir, "bad/name.iso");
+            Assert.AreEqual(WindowsIsoDownloadStatus.InvalidInput, res.Status);
+            mock.Protected().Verify("SendAsync", Times.Never(), ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>());
+        }
+        finally { Directory.Delete(dir, true); }
+    }
 }

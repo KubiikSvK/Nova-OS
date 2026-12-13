@@ -578,4 +578,6 @@
   <data name="StatusCalculated" xml:space="preserve"><value>Calculated</value></data>
   <data name="WindowsDownloadLoadingReleases" xml:space="preserve"><value>Loading releases...</value></data>
   <data name="LabelWindowsLanguage" xml:space="preserve"><value>Windows installation language</value></data>
+  <data name="LabelIsoPathHint" xml:space="preserve"><value>Select or drag a Windows ISO file from your machine.</value></data>
+  <data name="DownloadManagerTitle" xml:space="preserve"><value>Download progress</value></data>
 </root>

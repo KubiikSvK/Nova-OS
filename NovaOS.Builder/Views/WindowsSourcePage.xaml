@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <Page
     x:Class="NovaOS.Builder.Views.WindowsSourcePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -6,137 +7,400 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <ScrollViewer Padding="36,24,36,36">
-        <StackPanel Spacing="24" MaxWidth="1200" HorizontalAlignment="Stretch">
+    <Page.Resources>
+        <!-- Premium card: graphite glass with violet glow border -->
+        <Style x:Key="NovaPremiumCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource GraphiteCardBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentVioletBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="22" />
+        </Style>
 
-            <!-- Page Header -->
-            <StackPanel Spacing="6">
-                <TextBlock x:Uid="SourcePageTitle" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" />
-                <TextBlock x:Uid="SourcePageIntro" FontSize="14" Foreground="{StaticResource SilverMainBrush}" />
-            </StackPanel>
+        <!-- Inner info card -->
+        <Style x:Key="InfoCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource GraphiteBlackBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="12,10" />
+        </Style>
 
-            <!-- Two side-by-side cards -->
-            <Grid ColumnSpacing="24" RowSpacing="24">
+        <!-- Section label -->
+        <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource SilverMainBrush}" />
+            <Setter Property="CharacterSpacing" Value="80" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+
+        <!-- Value text -->
+        <Style x:Key="ValueTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <!-- Primary action button -->
+        <Style x:Key="PrimaryActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource CosmicPurpleBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentVioletBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="20,10" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <!-- Secondary action button -->
+        <Style x:Key="SecondaryActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentVioletBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="20,10" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <!-- Input field -->
+        <Style x:Key="PremiumInputStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource GraphiteBlackBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <!-- ComboBox -->
+        <Style x:Key="PremiumComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource GraphiteBlackBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+
+        <!-- ISO drop zone -->
+        <Style x:Key="DropZoneStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CosmicPurpleDarkBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentVioletBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer Padding="28,20,28,20">
+        <StackPanel Spacing="20" MaxWidth="1440" HorizontalAlignment="Stretch">
+
+            <!-- ========== PAGE HEADER ========== -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="5" CornerRadius="3"
+                        Background="{StaticResource AccentVioletBrush}" />
+                <StackPanel Grid.Column="1" Spacing="4">
+                    <TextBlock x:Uid="SourcePageTitle"
+                               FontSize="30" FontWeight="SemiBold"
+                               FontFamily="{StaticResource Exo2SemiBold}"
+                               Foreground="{StaticResource SilverBrightBrush}" />
+                    <TextBlock x:Uid="SourcePageIntro"
+                               FontSize="14" FontFamily="{StaticResource Exo2Regular}"
+                               Foreground="{StaticResource SilverMainBrush}"
+                               TextWrapping="Wrap" MaxWidth="960" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ========== TWO CARDS GRID ========== -->
+            <Grid ColumnSpacing="28" RowSpacing="24">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- LEFT CARD: LOCAL ISO -->
-                <Border Grid.Column="0" Style="{StaticResource NovaCardStyle}" Padding="24">
+                <!-- ===== LEFT CARD: LOCAL ISO ===== -->
+                <Border Grid.Column="0" Style="{StaticResource NovaPremiumCardStyle}">
                     <StackPanel Spacing="16">
-                        <TextBlock x:Uid="CardLocalIsoTitle" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
-                        <TextBlock x:Uid="CardLocalIsoDescription" FontSize="13" Foreground="{StaticResource SilverMainBrush}" TextWrapping="Wrap" />
 
-                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
-                            <TextBox Text="{x:Bind ViewModel.SourcePath, Mode=TwoWay}"
-                                     Background="{StaticResource GraphiteBlackBrush}"
-                                     Foreground="{StaticResource SilverBrightBrush}"
-                                     BorderBrush="{StaticResource GraphiteBorderBrush}"
-                                     IsReadOnly="True" />
-                            <Button Grid.Column="1" x:Uid="BrowseMedia"
-                                    Background="{StaticResource CosmicPurpleBrush}"
-                                    Foreground="{StaticResource SilverBrightBrush}"
-                                    BorderBrush="{StaticResource AccentVioletBrush}"
-                                    Command="{x:Bind ViewModel.BrowseCommand}" />
+                        <!-- Card header with icon -->
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="48" Height="48" CornerRadius="12"
+                                    Background="{StaticResource CosmicPurpleBrush}">
+                                <SymbolIcon Symbol="OpenFile" Foreground="{StaticResource AccentVioletGlowBrush}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock x:Uid="CardLocalIsoTitle"
+                                           FontSize="20" FontWeight="SemiBold"
+                                           FontFamily="{StaticResource Exo2SemiBold}"
+                                           Foreground="{StaticResource AccentVioletGlowBrush}" />
+                                <TextBlock x:Uid="CardLocalIsoDescription"
+                                           FontSize="13" FontFamily="{StaticResource Exo2Regular}"
+                                           Foreground="{StaticResource SilverMainBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
                         </Grid>
 
-                        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SilverMainBrush}" TextWrapping="Wrap" />
-                        <ProgressBar IsIndeterminate="{x:Bind ViewModel.IsInspecting, Mode=OneWay}" />
+                        <!-- Accent divider -->
+                        <Border Height="1" Background="{StaticResource GraphiteBorderBrush}" />
 
-                        <StackPanel Spacing="4">
-                            <TextBlock x:Uid="LabelValidationStatus" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
-                            <TextBlock Text="{x:Bind ViewModel.ValidationStatus, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                        </StackPanel>
+                        <!-- ISO drop zone / file selector -->
+                        <Border Style="{StaticResource DropZoneStyle}">
+                            <StackPanel Spacing="12" HorizontalAlignment="Center">
+                                <SymbolIcon Symbol="Document" Scale="2,2,1"
+                                            Foreground="{StaticResource AccentVioletGlowBrush}" />
+                                <TextBlock x:Uid="LabelIsoPathHint" FontSize="13"
+                                           Foreground="{StaticResource SilverMainBrush}"
+                                           TextWrapping="Wrap" HorizontalAlignment="Center"
+                                           TextAlignment="Center" MaxWidth="320" />
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12" MaxWidth="480">
+                                    <TextBox Text="{x:Bind ViewModel.SourcePath, Mode=TwoWay}"
+                                             Style="{StaticResource PremiumInputStyle}"
+                                             IsReadOnly="True" />
+                                    <Button Grid.Column="1" x:Uid="BrowseMedia"
+                                            Style="{StaticResource PrimaryActionButtonStyle}"
+                                            Command="{x:Bind ViewModel.BrowseCommand}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
 
-                        <StackPanel Spacing="4">
-                            <TextBlock x:Uid="LabelWindowsVersion" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
-                            <TextBlock Text="{x:Bind ViewModel.Build, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                        </StackPanel>
-
-                        <StackPanel Spacing="4">
-                            <TextBlock x:Uid="LabelArchitecture" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
-                            <TextBlock Text="{x:Bind ViewModel.Architecture, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                        </StackPanel>
-
-                        <StackPanel Spacing="4">
-                            <TextBlock x:Uid="LabelSha256Status" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
-                            <TextBlock Text="{x:Bind ViewModel.ChecksumStatus, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SilverBrightBrush}" />
-                        </StackPanel>
-
-                        <StackPanel Spacing="4">
-                            <TextBlock x:Uid="LabelSha256Value" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
-                            <TextBlock Text="{x:Bind ViewModel.Sha256, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SilverBrightBrush}" TextWrapping="Wrap" />
-                        </StackPanel>
-
+                        <!-- Status message + indeterminate progress -->
                         <StackPanel Spacing="8">
-                            <TextBlock x:Uid="LabelAvailableEditions" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                                       FontSize="12" Foreground="{StaticResource SilverMainBrush}"
+                                       TextWrapping="Wrap" />
+                            <ProgressBar IsIndeterminate="{x:Bind ViewModel.IsInspecting, Mode=OneWay}"
+                                         Height="4" CornerRadius="2"
+                                         Foreground="{StaticResource AccentVioletBrush}" />
+                        </StackPanel>
+
+                        <!-- Info cards: 2x2 grid -->
+                        <Grid ColumnSpacing="12" RowSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Validation status -->
+                            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource InfoCardStyle}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock x:Uid="LabelValidationStatus" Style="{StaticResource SectionLabelStyle}" />
+                                    <TextBlock Text="{x:Bind ViewModel.ValidationStatus, Mode=OneWay}" Style="{StaticResource ValueTextStyle}" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Windows version -->
+                            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource InfoCardStyle}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock x:Uid="LabelWindowsVersion" Style="{StaticResource SectionLabelStyle}" />
+                                    <TextBlock Text="{x:Bind ViewModel.Build, Mode=OneWay}" Style="{StaticResource ValueTextStyle}" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Architecture -->
+                            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource InfoCardStyle}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock x:Uid="LabelArchitecture" Style="{StaticResource SectionLabelStyle}" />
+                                    <TextBlock Text="{x:Bind ViewModel.Architecture, Mode=OneWay}" Style="{StaticResource ValueTextStyle}" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- SHA256 status -->
+                            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource InfoCardStyle}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock x:Uid="LabelSha256Status" Style="{StaticResource SectionLabelStyle}" />
+                                    <TextBlock Text="{x:Bind ViewModel.ChecksumStatus, Mode=OneWay}" Style="{StaticResource ValueTextStyle}" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- SHA256 value (full width info card) -->
+                        <Border Style="{StaticResource InfoCardStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Uid="LabelSha256Value" Style="{StaticResource SectionLabelStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.Sha256, Mode=OneWay}"
+                                           FontSize="11" FontFamily="Consolas"
+                                           Foreground="{StaticResource SilverBrightBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Editions selector -->
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Uid="LabelAvailableEditions" Style="{StaticResource SectionLabelStyle}" />
                             <ComboBox ItemsSource="{x:Bind ViewModel.Editions, Mode=OneWay}"
                                       SelectedItem="{x:Bind ViewModel.SelectedEdition, Mode=TwoWay}"
+                                      Style="{StaticResource PremiumComboBoxStyle}"
                                       HorizontalAlignment="Stretch" />
                         </StackPanel>
+
                     </StackPanel>
                 </Border>
 
-                <!-- RIGHT CARD: OFFICIAL DOWNLOAD -->
-                <Border Grid.Column="1" Style="{StaticResource NovaCardStyle}" Padding="24">
+                <!-- ===== RIGHT CARD: OFFICIAL DOWNLOAD ===== -->
+                <Border Grid.Column="1" Style="{StaticResource NovaPremiumCardStyle}">
                     <StackPanel Spacing="16">
-                        <TextBlock x:Uid="CardOfficialDownloadTitle" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SilverBrightBrush}" />
-                        <TextBlock x:Uid="CardOfficialDownloadDescription" FontSize="13" Foreground="{StaticResource SilverMainBrush}" TextWrapping="Wrap" />
+
+                        <!-- Card header with icon -->
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="48" Height="48" CornerRadius="12"
+                                    Background="{StaticResource CosmicPurpleBrush}">
+                                <SymbolIcon Symbol="Download" Foreground="{StaticResource AccentVioletGlowBrush}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock x:Uid="CardOfficialDownloadTitle"
+                                           FontSize="20" FontWeight="SemiBold"
+                                           FontFamily="{StaticResource Exo2SemiBold}"
+                                           Foreground="{StaticResource AccentVioletGlowBrush}" />
+                                <TextBlock x:Uid="CardOfficialDownloadDescription"
+                                           FontSize="13" FontFamily="{StaticResource Exo2Regular}"
+                                           Foreground="{StaticResource SilverMainBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Accent divider -->
+                        <Border Height="1" Background="{StaticResource GraphiteBorderBrush}" />
 
                         <!-- Release selection -->
                         <StackPanel Spacing="8">
-                            <TextBlock x:Uid="LabelWindowsRelease" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="LabelWindowsRelease" Style="{StaticResource SectionLabelStyle}" />
                             <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
                                 <ComboBox ItemsSource="{x:Bind DownloadViewModel.Releases, Mode=OneWay}"
                                           DisplayMemberPath="DisplayName"
-                                          SelectedItem="{x:Bind DownloadViewModel.SelectedRelease, Mode=TwoWay}" />
-                                <Button Grid.Column="1" x:Uid="ButtonLoadReleases" Command="{x:Bind DownloadViewModel.LoadReleasesCommand}" />
+                                          SelectedItem="{x:Bind DownloadViewModel.SelectedRelease, Mode=TwoWay}"
+                                          Style="{StaticResource PremiumComboBoxStyle}" />
+                                <Button Grid.Column="1" x:Uid="ButtonLoadReleases"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{x:Bind DownloadViewModel.LoadReleasesCommand}" />
                             </Grid>
                         </StackPanel>
 
                         <!-- Language selection -->
                         <StackPanel Spacing="8">
-                            <TextBlock x:Uid="LabelWindowsLanguage" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="LabelWindowsLanguage" Style="{StaticResource SectionLabelStyle}" />
                             <ComboBox ItemsSource="{x:Bind DownloadViewModel.AvailableLanguages, Mode=OneWay}"
                                       DisplayMemberPath="DisplayName"
-                                      SelectedItem="{x:Bind DownloadViewModel.SelectedLanguage, Mode=TwoWay}" />
+                                      SelectedItem="{x:Bind DownloadViewModel.SelectedLanguage, Mode=TwoWay}"
+                                      Style="{StaticResource PremiumComboBoxStyle}" />
                         </StackPanel>
 
-                        <!-- Destination -->
+                        <!-- Destination folder -->
                         <StackPanel Spacing="8">
-                            <TextBlock x:Uid="LabelDestinationFolder" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
+                            <TextBlock x:Uid="LabelDestinationFolder" Style="{StaticResource SectionLabelStyle}" />
                             <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
-                                <TextBox Text="{x:Bind DownloadViewModel.DestinationDirectory, Mode=TwoWay}" />
-                                <Button Grid.Column="1" x:Uid="ButtonBrowseDestination" Command="{x:Bind DownloadViewModel.BrowseDestinationCommand}" />
+                                <TextBox Text="{x:Bind DownloadViewModel.DestinationDirectory, Mode=TwoWay}"
+                                         Style="{StaticResource PremiumInputStyle}" />
+                                <Button Grid.Column="1" x:Uid="ButtonBrowseDestination"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{x:Bind DownloadViewModel.BrowseDestinationCommand}" />
                             </Grid>
                         </StackPanel>
 
-                        <StackPanel Spacing="4">
-                            <TextBlock x:Uid="LabelDestinationFileName" FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
-                            <TextBox Text="{x:Bind DownloadViewModel.DestinationFileName, Mode=TwoWay}" />
+                        <!-- Destination file name -->
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Uid="LabelDestinationFileName" Style="{StaticResource SectionLabelStyle}" />
+                            <TextBox Text="{x:Bind DownloadViewModel.DestinationFileName, Mode=TwoWay}"
+                                     Style="{StaticResource PremiumInputStyle}" />
                         </StackPanel>
 
-                        <!-- Progress -->
-                        <ProgressBar Value="{x:Bind DownloadViewModel.ProgressPercent, Mode=OneWay}" Maximum="100" />
-                        <TextBlock Text="{x:Bind DownloadViewModel.ProgressPercent, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind DownloadViewModel.SpeedText, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind DownloadViewModel.EtaText, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind DownloadViewModel.StatusMessage, Mode=OneWay}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind DownloadViewModel.Error, Mode=OneWay}" Foreground="Red" TextWrapping="Wrap" />
+                        <!-- Accent divider -->
+                        <Border Height="1" Background="{StaticResource GraphiteBorderBrush}" />
 
-                        <!-- Actions -->
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button x:Uid="ButtonDownload" Command="{x:Bind DownloadViewModel.DownloadCommand}" IsEnabled="{x:Bind DownloadViewModel.CanDownload, Mode=OneWay}" />
-                            <Button x:Uid="ButtonCancelDownload" Command="{x:Bind DownloadViewModel.CancelCommand}" />
-                        </StackPanel>
+                        <!-- ===== DOWNLOAD MANAGER CARD ===== -->
+                        <Border Style="{StaticResource InfoCardStyle}" Padding="14">
+                            <StackPanel Spacing="12">
+
+                                <!-- Download manager header -->
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <SymbolIcon Grid.Column="0" Symbol="Download" Scale="1.3,1.3,1"
+                                                Foreground="{StaticResource AccentVioletBrush}" />
+                                    <TextBlock Grid.Column="1" x:Uid="DownloadManagerTitle"
+                                               FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{StaticResource SilverBrightBrush}" />
+                                </Grid>
+
+                                <!-- Determinate progress bar -->
+                                <ProgressBar Value="{x:Bind DownloadViewModel.ProgressPercent, Mode=OneWay}"
+                                             Maximum="100" Height="8" CornerRadius="4"
+                                             Foreground="{StaticResource AccentVioletBrush}" />
+
+                                <!-- Progress metrics: percent | speed | ETA -->
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{x:Bind DownloadViewModel.ProgressPercent, Mode=OneWay}"
+                                               FontSize="22" FontWeight="Bold"
+                                               Foreground="{StaticResource AccentVioletGlowBrush}" />
+                                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind DownloadViewModel.SpeedText, Mode=OneWay}"
+                                                   FontSize="12" Foreground="{StaticResource SilverMainBrush}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{x:Bind DownloadViewModel.EtaText, Mode=OneWay}"
+                                               FontSize="12" Foreground="{StaticResource SilverMainBrush}"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+
+                                <!-- Status message -->
+                                <TextBlock Text="{x:Bind DownloadViewModel.StatusMessage, Mode=OneWay}"
+                                           FontSize="12" Foreground="{StaticResource SilverMainBrush}"
+                                           TextWrapping="Wrap" MaxHeight="48" />
+
+                                <!-- Error message -->
+                                <TextBlock Text="{x:Bind DownloadViewModel.Error, Mode=OneWay}"
+                                           FontSize="12" Foreground="#FF6B6B"
+                                           TextWrapping="Wrap" MaxHeight="48" />
+
+                                <!-- Action buttons -->
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Button x:Uid="ButtonDownload"
+                                            Style="{StaticResource PrimaryActionButtonStyle}"
+                                            Command="{x:Bind DownloadViewModel.DownloadCommand}"
+                                            IsEnabled="{x:Bind DownloadViewModel.CanDownload, Mode=OneWay}" />
+                                    <Button x:Uid="ButtonCancelDownload"
+                                            Style="{StaticResource SecondaryActionButtonStyle}"
+                                            Command="{x:Bind DownloadViewModel.CancelCommand}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
                     </StackPanel>
                 </Border>
 
             </Grid>
 
-            <!-- Shared disclaimer panel spanning full width -->
-            <Border Style="{StaticResource NovaCardStyle}" Padding="24">
+            <!-- ========== FOOTER: SHARED DISCLAIMERS ========== -->
+            <Border Style="{StaticResource NovaPremiumCardStyle}" Padding="20">
                 <StackPanel Spacing="12">
                     <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" x:Uid="InfoGenuine" />
                     <InfoBar IsOpen="True" IsClosable="False" Severity="Warning" x:Uid="DisclaimerOfficialIso" />
