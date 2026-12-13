@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.6.1" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.6.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\NovaOS.Builder\Services\FidoOptions.cs" Link="FidoOptions.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\FidoResult.cs" Link="FidoResult.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\IFidoProvider.cs" Link="IFidoProvider.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\IFidoProcessRunner.cs" Link="IFidoProcessRunner.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\FidoProvider.cs" Link="FidoProvider.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\DefaultFidoProcessRunner.cs" Link="DefaultFidoProcessRunner.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\WindowsIsoDownloadOptions.cs" Link="WindowsIsoDownloadOptions.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\WindowsIsoDownloadProgress.cs" Link="WindowsIsoDownloadProgress.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\WindowsIsoDownloadResult.cs" Link="WindowsIsoDownloadResult.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\IWindowsIsoDownloadService.cs" Link="IWindowsIsoDownloadService.cs" />
+    <Compile Include="..\NovaOS.Builder\Services\WindowsIsoDownloadService.cs" Link="WindowsIsoDownloadService.cs" />
+  </ItemGroup>
+</Project>

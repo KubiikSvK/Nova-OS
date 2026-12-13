@@ -185,8 +185,8 @@ implementací kompletního procesu přípravy instalačních médií.
   Engine pro přípravu ISO               Plánováno
   Automatické provisionování            Plánováno
   NØVA Installer                        Plánováno
-  NØVA Welcome                          Plánováno
-  NØVA Control Center                   Plánováno
+  NØVA Welcome                          Ve vývoji (základ)
+  NØVA Control Center                   Ve vývoji (základ)
 
 Uvedený stav popisuje průběh vývoje. Plánované funkce nejsou
 prezentovány jako již funkční.
@@ -219,23 +219,24 @@ informace.
 
 ``` text
 NOVA-OS/
-├── NovaOS.Builder/
-│   ├── Assets/
-│   ├── Models/
-│   ├── Services/
-│   ├── ViewModels/
-│   ├── Views/
-│   ├── Styles/
-│   ├── Strings/
-│   └── Documentation/
-├── graphify-out/
-├── Assets/
-├── Configuration/
-├── Documentation/
-├── Build/
-├── .gitignore
-└── README.md
+├── NovaOS.Builder/            (WinUI app + Documentation/Vision/)
+├── NovaOS.ControlCenter/      (WinUI app + Documentation/Vision/)
+├── NovaOS.Welcome/            (WinUI app + Documentation/Vision/)
+├── NovaOS.Shared.Contracts/   (shared .NET contracts)
+├── Documentation/             (centralized docs index)
+│   ├── Builder/
+│   ├── ControlCenter/
+│   ├── Welcome/
+│   ├── SharedContracts/
+│   └── History/
+├── graphify-out/              (generated artifacts)
+├── NovaOS.slnx
+├── README.md
+├── README.cs-CZ.md
+└── .gitignore
 ```
+
+Viz centrální index dokumentace: [Documentation/README.md](Documentation/README.md).
 
 ## Plán vývoje
 

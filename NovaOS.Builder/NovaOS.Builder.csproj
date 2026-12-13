@@ -34,6 +34,7 @@
     <Content Include="Assets\AppIcon.ico" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Assets\Fonts\Exo2Variable.ttf" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Assets\Fonts\OFL.txt" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Tools\Fido.ps1" CopyToPublishDirectory="PreserveNewest" />
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
 
@@ -57,6 +58,7 @@
   <ItemGroup>
     <ProjectReference Include="..\NovaOS.Shared.Contracts\NovaOS.Shared.Contracts.csproj" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />

@@ -20,6 +20,17 @@ public static class ViewModelLocator
 services.AddSingleton<ISystemInfoService, SystemInfoService>();
 services.AddSingleton<IWindowsImageInspector, WindowsImageInspector>();
 services.AddSingleton<ILocalizationService, LocalizationService>();
+services.AddSingleton<IFidoProvider>(sp =>
+{
+    var opts = new FidoOptions
+    {
+        ScriptPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Tools", "Fido.ps1"),
+    };
+    return new FidoProvider(opts);
+});
+services.AddHttpClient();
+services.AddSingleton<WindowsIsoDownloadOptions>();
+services.AddSingleton<IWindowsIsoDownloadService, WindowsIsoDownloadService>();
 
         // ViewModels
         services.AddTransient<DashboardViewModel>();
@@ -28,6 +39,7 @@ services.AddSingleton<ILocalizationService, LocalizationService>();
         services.AddTransient<BuildIsoViewModel>();
         services.AddTransient<SettingsViewModel>();
         services.AddTransient<MainViewModel>();
+services.AddTransient<WindowsDownloadViewModel>();
 
         _serviceProvider = services.BuildServiceProvider();
     }

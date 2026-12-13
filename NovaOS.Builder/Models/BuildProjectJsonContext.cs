@@ -9,6 +9,7 @@ namespace NovaOS.Builder.Models;
 [JsonSerializable(typeof(List<Guid>))]
 [JsonSerializable(typeof(WindowsSourceSelection))]
 [JsonSerializable(typeof(WindowsImageIndexInfo))]
+[JsonSerializable(typeof(List<WindowsImageIndexInfo>))]
 [JsonSerializable(typeof(OutputOptions))]
 [JsonSerializable(typeof(BuildManifest))]
 [JsonSerializable(typeof(NovaConfiguration))]

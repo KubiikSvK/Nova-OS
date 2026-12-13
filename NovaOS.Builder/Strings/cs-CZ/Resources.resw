@@ -170,6 +170,36 @@
   <data name="ValueUnknown.Text" xml:space="preserve">
     <value>Neznámé</value>
   </data>
+  <data name="ValueNotInspected.Text" xml:space="preserve">
+    <value>Nezkontrolováno</value>
+  </data>
+  <data name="ValueCalculated.Text" xml:space="preserve">
+    <value>Vypočteno</value>
+  </data>
+  <data name="ValueNotCalculated.Text" xml:space="preserve">
+    <value>Nevypočteno</value>
+  </data>
+  <data name="ValueValid.Text" xml:space="preserve">
+    <value>Platné</value>
+  </data>
+  <data name="ValueInvalid.Text" xml:space="preserve">
+    <value>Neplatné</value>
+  </data>
+  <data name="ValueInspecting.Text" xml:space="preserve">
+    <value>Kontroluji</value>
+  </data>
+  <data name="StatusFoundImages.Text" xml:space="preserve">
+    <value>Nalezeno {0} obrazů.</value>
+  </data>
+  <data name="StatusInspectionFailed.Text" xml:space="preserve">
+    <value>Kontrola selhala.</value>
+  </data>
+  <data name="SourceTypeLocal.Text" xml:space="preserve">
+    <value>Místní ISO</value>
+  </data>
+  <data name="SourceTypeDownload.Text" xml:space="preserve">
+    <value>Oficiální stažení</value>
+  </data>
   <data name="NoticeSourceInspection.Text" xml:space="preserve">
     <value>Kontrola zdrojového obrazu bude aktivována v další fázi vývoje po ověření analytických pipeline.</value>
   </data>
@@ -502,5 +532,38 @@
     <value>Doporučena originální ISO</value>
   </data>
   <data name="DisclaimerOfficialIso.Message" xml:space="preserve">
-    <value>Nova OS DŮRAZNĚ doporučuje používat čisté, originální instalační ISO Windows získané z oficiálních zdrojů Microsoftu. Upravené, přebalené nebo neoficiální ISO obrazy nejsou doporučeny. Nova OS nemůže zaručit funkčnost, kompatibilitu, stabilitu ani úspěšný výsledek sestavení při použití upraveného nebo neoficiálního instalačního média. Uživatel nese odpovědnost za volbu zdroje svého ISO.</value>
-  </data></root>
+    <value>NØVA OS™ DŮRAZNĚ doporučuje používat čisté, originální instalační ISO Windows získané z oficiálních zdrojů Microsoftu. Upravené, přebalené nebo neoficiální ISO obrazy nejsou doporučeny. NØVA OS™ nemůže zaručit funkčnost, kompatibilitu, stabilitu ani úspěšný výsledek sestavení při použití upraveného nebo neoficiálního instalačního média. Uživatel nese odpovědnost za volbu zdroje svého ISO.</value>
+  </data>  <data name="LabelDestinationFolder" xml:space="preserve"><value>Destination folder</value></data>
+  <data name="CardOfficialDownloadDescription" xml:space="preserve"><value>Download a clean, original Windows ISO directly from Microsoft.</value></data>
+  <data name="WindowsDownloadIntro" xml:space="preserve"><value>Download an official Windows ISO from Microsoft.</value></data>
+  <data name="CardLocalIsoTitle" xml:space="preserve"><value>Local ISO source</value></data>
+  <data name="CardReleaseSelection" xml:space="preserve"><value>Release selection</value></data>
+  <data name="LabelDestinationFileName" xml:space="preserve"><value>File name</value></data>
+  <data name="LabelValidationStatus" xml:space="preserve"><value>Validation status</value></data>
+  <data name="LabelLanguage" xml:space="preserve"><value>Language</value></data>
+  <data name="CardOfficialDownloadHint" xml:space="preserve"><value>Requires an internet connection. Uses Fido to resolve the official download link.</value></data>
+  <data name="LabelArchitecture" xml:space="preserve"><value>Architecture</value></data>
+  <data name="CardDestination" xml:space="preserve"><value>Destination</value></data>
+  <data name="LabelVersion" xml:space="preserve"><value>Version</value></data>
+  <data name="CardLocalIsoDescription" xml:space="preserve"><value>Select a local Windows installation ISO file from your machine.</value></data>
+  <data name="ButtonBrowseDestination" xml:space="preserve"><value>Browse</value></data>
+  <data name="LabelProduct" xml:space="preserve"><value>Product</value></data>
+  <data name="CardOfficialDownloadTitle" xml:space="preserve"><value>Official Microsoft download</value></data>
+  <data name="CardProgress" xml:space="preserve"><value>Download progress</value></data>
+  <data name="StatusNotCalculated" xml:space="preserve"><value>Nevypočítáno</value></data>
+  <data name="WindowsDownloadDownloading" xml:space="preserve"><value>Stahuji...</value></data>
+  <data name="WindowsDownloadChooseDestination" xml:space="preserve"><value>Vyberte cílovou složku.</value></data>
+  <data name="WindowsDownloadInspecting" xml:space="preserve"><value>Kontroluji stažený obraz...</value></data>
+  <data name="WindowsDownloadReleasesLoaded" xml:space="preserve"><value>Načteno {0} vydání.</value></data>
+  <data name="WindowsDownloadCompleted" xml:space="preserve"><value>Stahování dokončeno.</value></data>
+  <data name="WindowsDownloadCancelled" xml:space="preserve"><value>Stahování zrušeno.</value></data>
+  <data name="StatusRestoredFromProject.Text" xml:space="preserve"><value>Obnoveno z projektu.</value></data>
+  <data name="WindowsDownloadFailed" xml:space="preserve"><value>Stahování selhalo.</value></data>
+  <data name="WindowsDownloadResolving" xml:space="preserve"><value>Získávám URL stahování...</value></data>
+  <data name="WindowsDownloadSelectRelease" xml:space="preserve"><value>Vyberte vydání.</value></data>
+  <data name="WindowsDownloadInspectionFailed" xml:space="preserve"><value>Kontrola obrazu selhala.</value></data>
+  <data name="WindowsDownloadResolveFailed" xml:space="preserve"><value>Nepodařilo se získat URL stahování.</value></data>
+  <data name="StatusCalculated" xml:space="preserve"><value>Vypočítáno</value></data>
+  <data name="WindowsDownloadLoadingReleases" xml:space="preserve"><value>Načítám vydání...</value></data>
+  <data name="LabelWindowsLanguage" xml:space="preserve"><value>Jazyk instalace Windows</value></data>
+</root>

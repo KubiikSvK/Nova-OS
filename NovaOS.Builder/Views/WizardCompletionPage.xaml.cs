@@ -28,8 +28,13 @@ public sealed partial class WizardCompletionPage : Page
         EditionArchText.Text = $"{project.Source.Edition} / {project.Source.Architecture}".Trim(' ', '/');
         ProfileText.Text = project.Configuration.SelectedProfile.ToString();
         IntegrityText.Text = project.Source.ChecksumCalculated ? "Checksum calculated" : "Checksum not calculated";
-        OutputText.Text = string.IsNullOrEmpty(project.Output.OutputDirectory) ? "Not specified" : project.Output.OutputDirectory;
-        ReadinessText.Text = project.Status == BuildProjectStatus.Configured ? "Ready for build (ISO engine not yet implemented)" : project.Status.ToString();
+        var lastBuild = project.History.LastOrDefault();
+        OutputText.Text = lastBuild != null && !string.IsNullOrEmpty(lastBuild.OutputPath)
+            ? $"{lastBuild.OutputPath} ({lastBuild.FileSizeBytes} bytes, SHA-256: {lastBuild.Sha256})"
+            : (string.IsNullOrEmpty(project.Output.OutputDirectory) ? "Not specified" : project.Output.OutputDirectory);
+        ReadinessText.Text = project.Status == BuildProjectStatus.BuildCompleted
+            ? "Build completed successfully"
+            : project.Status == BuildProjectStatus.Configured ? "Ready for build" : project.Status.ToString();
     }
 
     private void EditConfig_Click(object sender, RoutedEventArgs e)

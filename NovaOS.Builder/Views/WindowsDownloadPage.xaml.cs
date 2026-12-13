@@ -1,3 +1,4 @@
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using NovaOS.Builder.ViewModels;
 
@@ -7,9 +8,14 @@ public sealed partial class WindowsDownloadPage : Page
 {
     public WindowsDownloadViewModel ViewModel { get; }
 
-    public WindowsDownloadPage(WindowsDownloadViewModel viewModel)
+    public WindowsDownloadPage()
     {
-        ViewModel = viewModel;
+        ViewModel = ViewModelLocator.GetService<WindowsDownloadViewModel>();
         InitializeComponent();
+    }
+
+    private void BackToSourceSelection_Click(object sender, RoutedEventArgs e)
+    {
+        Frame?.Navigate(typeof(WindowsSourcePage));
     }
 }

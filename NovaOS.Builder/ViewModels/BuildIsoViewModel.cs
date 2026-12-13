@@ -15,6 +15,7 @@ public partial class BuildIsoViewModel : ObservableObject
     private readonly IProjectService _projectService;
     private readonly IWindowsImageInspector _inspector;
     private readonly INavigationService _navigation;
+    private bool mountedByUs;
 
     [ObservableProperty] public partial string OutputDirectory { get; set; } = string.Empty;
     [ObservableProperty] public partial string OutputFileName { get; set; } = "NovaOS.iso";
@@ -67,6 +68,7 @@ public partial class BuildIsoViewModel : ObservableObject
         StatusMessage = "Preparing workspace...";
         string? mountPoint = null;
         string? workDir = null;
+        mountedByUs = false;
         try
         {
             workDir = Path.Combine(Path.GetTempPath(), "NovaOS_Build_" + Guid.NewGuid().ToString("N"));
@@ -81,18 +83,19 @@ public partial class BuildIsoViewModel : ObservableObject
                 drive = drive.Trim();
                 if (string.IsNullOrEmpty(drive)) throw new InvalidOperationException("Failed to mount source ISO.");
                 mountPoint = drive + ":\\";
+                mountedByUs = true;
             }
             else
             {
                 mountPoint = Path.GetDirectoryName(project.Source.IsoPath)!;
             }
 
-            // 2. Copy ISO contents to work dir
+            // 2. Copy ISO contents to work dir (robocopy exit codes 0-7 are success)
             StatusMessage = "Copying source files...";
             Progress = 15;
-            await RunPowerShellAsync($"robocopy '{mountPoint}' '{workDir}' /E /NFL /NDL /NJH /NJS /NC /NS /NP");
-            // robocopy exit codes 0-7 are success
-            if (mounted_check(mountPoint)) { await DismountAsync(project.Source.IsoPath); mountPoint = null; }
+            var robocopyExit = await RunProcessExitCodeAsync("robocopy", $"'{mountPoint}' '{workDir}' /E /NFL /NDL /NJH /NJS /NC /NS /NP");
+            if (robocopyExit >= 8) throw new InvalidOperationException($"robocopy failed with exit code {robocopyExit}.");
+            if (project.Source.IsoPath.EndsWith(".iso", StringComparison.OrdinalIgnoreCase)) { await DismountAsync(project.Source.IsoPath); mountPoint = null; mountedByUs = false; }
 
             // 3. Mount install.wim offline (index 1 default; use first index found)
             var wimPath = Path.Combine(workDir, "sources", File.Exists(Path.Combine(workDir, "sources", "install.wim")) ? "install.wim" : "install.esd");
@@ -166,7 +169,7 @@ public partial class BuildIsoViewModel : ObservableObject
             Error = ex.Message;
             StatusMessage = "Build failed.";
             // attempt cleanup mounts
-            try { if (mountPoint != null && project.Source.IsoPath.EndsWith(".iso", StringComparison.OrdinalIgnoreCase)) await DismountAsync(project.Source.IsoPath); } catch { }
+            try { if (mountedByUs) await DismountAsync(project.Source.IsoPath); } catch { }
         }
         finally
         {
@@ -175,7 +178,6 @@ public partial class BuildIsoViewModel : ObservableObject
         }
     }
 
-    private static bool mounted_check(string mountPoint) => true;
 
     private async Task ApplyProfileOfflineAsync(string mountDir, NovaProfile profile)
     {
@@ -206,6 +208,24 @@ public partial class BuildIsoViewModel : ObservableObject
     private static async Task RunDismAsync(string args)
     {
         await RunProcessAsync("dism.exe", args, _ => { });
+    }
+
+    private static async Task<int> RunProcessExitCodeAsync(string file, string args)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = file,
+            Arguments = args,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true
+        };
+        using var p = Process.Start(psi)!;
+        await p.StandardOutput.ReadToEndAsync();
+        await p.StandardError.ReadToEndAsync();
+        await p.WaitForExitAsync();
+        return p.ExitCode;
     }
 
     private static async Task RunProcessAsync(string file, string args, Action<string> onLine)

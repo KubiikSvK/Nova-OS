@@ -16,7 +16,7 @@ public class WindowsSourceSelection
     public string IsoPath { get; set; } = string.Empty;
     public string Sha256 { get; set; } = string.Empty;
     public bool ChecksumCalculated { get; set; } = false;
-    public string ImageInspectionStatus { get; set; } = "Not inspected";
+    public string ImageInspectionStatus { get; set; } = "NotInspected";
     public string SourceType { get; set; } = "Local";
     public string WindowsVersion { get; set; } = string.Empty;
     public string Architecture { get; set; } = string.Empty;

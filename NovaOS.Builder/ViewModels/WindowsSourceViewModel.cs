@@ -13,14 +13,20 @@ public partial class WindowsSourceViewModel : ObservableObject
 {
     private readonly IWindowsImageInspector _inspector;
     private readonly IProjectService _projectService;
+    private readonly ILocalizationService _loc;
 
     [ObservableProperty] public partial string SourcePath { get; set; } = string.Empty;
     [ObservableProperty] public partial string SourceType { get; set; } = "Local";
-    [ObservableProperty] public partial string ValidationStatus { get; set; } = "Not inspected";
+    public string SourceTypeDisplay => SourceType switch
+    {
+        "OfficialDownload" => _loc.GetString("SourceTypeDownload.Text"),
+        "Local" or _ => _loc.GetString("SourceTypeLocal.Text"),
+    };
+    [ObservableProperty] public partial string ValidationStatus { get; set; } = string.Empty;
     [ObservableProperty] public partial string Sha256 { get; set; } = string.Empty;
-    [ObservableProperty] public partial string Architecture { get; set; } = "Unknown";
-    [ObservableProperty] public partial string Build { get; set; } = "Unknown";
-    [ObservableProperty] public partial string ChecksumStatus { get; set; } = "Calculated";
+    [ObservableProperty] public partial string Architecture { get; set; } = string.Empty;
+    [ObservableProperty] public partial string Build { get; set; } = string.Empty;
+    [ObservableProperty] public partial string ChecksumStatus { get; set; } = string.Empty;
     [ObservableProperty] public partial bool IsInspecting { get; set; }
     [ObservableProperty] public partial string StatusMessage { get; set; } = string.Empty;
     [ObservableProperty] public partial WindowsSourceInspectionResult? LastResult { get; set; }
@@ -38,10 +44,15 @@ public partial class WindowsSourceViewModel : ObservableObject
         }
     }
 
-    public WindowsSourceViewModel(IWindowsImageInspector inspector, IProjectService projectService)
+    public WindowsSourceViewModel(IWindowsImageInspector inspector, IProjectService projectService, ILocalizationService loc)
     {
         _inspector = inspector;
         _projectService = projectService;
+        _loc = loc;
+        ValidationStatus = _loc.GetString("ValueNotInspected.Text");
+        Architecture = _loc.GetString("ValueUnknown.Text");
+        Build = _loc.GetString("ValueUnknown.Text");
+        ChecksumStatus = _loc.GetString("ValueNotCalculated.Text");
         RestoreFromProject();
     }
 
@@ -55,11 +66,16 @@ public partial class WindowsSourceViewModel : ObservableObject
         SourcePath = src.IsoPath;
         SourceType = string.IsNullOrWhiteSpace(src.SourceType) ? "Local" : src.SourceType;
         Sha256 = src.Sha256;
-        Architecture = string.IsNullOrWhiteSpace(src.Architecture) ? "Unknown" : src.Architecture;
-        Build = string.IsNullOrWhiteSpace(src.WindowsVersion) ? "Unknown" : src.WindowsVersion;
-        ValidationStatus = string.IsNullOrWhiteSpace(src.ImageInspectionStatus) ? "Not inspected" : src.ImageInspectionStatus;
-        ChecksumStatus = src.ChecksumCalculated ? "Calculated" : "Calculated";
-        StatusMessage = "Restored from project.";
+        Architecture = string.IsNullOrWhiteSpace(src.Architecture) ? _loc.GetString("ValueUnknown.Text") : src.Architecture;
+        Build = string.IsNullOrWhiteSpace(src.WindowsVersion) ? _loc.GetString("ValueUnknown.Text") : src.WindowsVersion;
+        ValidationStatus = src.ImageInspectionStatus switch
+        {
+            "Valid" => _loc.GetString("ValueValid.Text"),
+            "Invalid" => _loc.GetString("ValueInvalid.Text"),
+            _ => _loc.GetString("ValueNotInspected.Text"),
+        };
+        ChecksumStatus = src.ChecksumCalculated ? _loc.GetString("ValueCalculated.Text") : _loc.GetString("ValueNotCalculated.Text");
+        StatusMessage = _loc.GetString("StatusRestoredFromProject.Text");
         Editions.Clear();
         var indexes = src.ImageIndexes ?? new List<WindowsImageIndexInfo>();
         foreach (var idx in indexes) Editions.Add(idx);
@@ -103,20 +119,20 @@ public partial class WindowsSourceViewModel : ObservableObject
             var res = await _inspector.InspectAsync(p);
             LastResult = res;
             Sha256 = res.Sha256;
-            Architecture = res.Architecture;
-            Build = res.Build;
-            ChecksumStatus = "Calculated";
-            StatusMessage = res.Success ? $"Found {res.Indexes.Count} image(s)." : (res.Error ?? "Inspection failed.");
+            Architecture = string.IsNullOrWhiteSpace(res.Architecture) ? _loc.GetString("ValueUnknown.Text") : res.Architecture;
+            Build = string.IsNullOrWhiteSpace(res.Build) ? _loc.GetString("ValueUnknown.Text") : res.Build;
+            ChecksumStatus = _loc.GetString("ValueCalculated.Text");
+            StatusMessage = res.Success ? string.Format(_loc.GetString("StatusFoundImages.Text"), res.Indexes.Count) : (res.Error ?? _loc.GetString("StatusInspectionFailed.Text"));
             Editions.Clear();
             if (!res.Success)
             {
                 SelectedEdition = null;
-                ValidationStatus = "Invalid";
+                ValidationStatus = _loc.GetString("ValueInvalid.Text");
             }
             else
             {
                 foreach (var idx in res.Indexes) Editions.Add(idx);
-                ValidationStatus = "Valid";
+                ValidationStatus = _loc.GetString("ValueValid.Text");
             }
             var proj = _projectService.Current;
             if (proj != null)

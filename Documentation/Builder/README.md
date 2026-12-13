@@ -16,6 +16,9 @@ C# / .NET 10 / WinUI 3 / Windows App SDK 2.7.2 / CommunityToolkit.Mvvm 8.4.2 / M
 - ROADMAP.md
 - KNOWN_ISSUES.md
 - DEVELOPMENT_GUIDE.md
+- CHANGELOG.md
+- AGENTS.md
+- THIRD_PARTY_NOTICES.md
 
 ## Prerequisites
 Windows 10/11, .NET 10 SDK, Windows App SDK 2.7.2, Visual Studio 2022+.

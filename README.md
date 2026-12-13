@@ -184,8 +184,8 @@ before implementing the complete installation-media pipeline.
   ISO preparation engine                 Planned
   Automated provisioning                 Planned
   NØVA Installer                         Planned
-  NØVA Welcome                           Planned
-  NØVA Control Center                    Planned
+  NØVA Welcome                           In development (foundation)
+  NØVA Control Center                    In development (foundation)
 
 Status labels describe the development state and do not imply that
 planned features are already functional.
@@ -218,23 +218,24 @@ generated architecture information.
 
 ``` text
 NOVA-OS/
-├── NovaOS.Builder/
-│   ├── Assets/
-│   ├── Models/
-│   ├── Services/
-│   ├── ViewModels/
-│   ├── Views/
-│   ├── Styles/
-│   ├── Strings/
-│   └── Documentation/
-├── graphify-out/
-├── Assets/
-├── Configuration/
-├── Documentation/
-├── Build/
-├── .gitignore
-└── README.md
+├── NovaOS.Builder/            (WinUI app + Documentation/Vision/)
+├── NovaOS.ControlCenter/      (WinUI app + Documentation/Vision/)
+├── NovaOS.Welcome/            (WinUI app + Documentation/Vision/)
+├── NovaOS.Shared.Contracts/   (shared .NET contracts)
+├── Documentation/             (centralized docs index)
+│   ├── Builder/
+│   ├── ControlCenter/
+│   ├── Welcome/
+│   ├── SharedContracts/
+│   └── History/
+├── graphify-out/              (generated artifacts)
+├── NovaOS.slnx
+├── README.md
+├── README.cs-CZ.md
+└── .gitignore
 ```
+
+See the central documentation index at [Documentation/README.md](Documentation/README.md).
 
 ## Roadmap
 

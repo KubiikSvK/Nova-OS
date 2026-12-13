@@ -1,7 +1,7 @@
 # NØVA OS Builder — Project Status
 
 ## Current Milestone
-Milestone 1 — Phase 1 (Localization Foundation) + Visual Identity 2.0 + Design System 2.0 groundwork + Configuration Persistence Integration. DISM/ISO pipelines intentionally inactive per safety rules.
+Milestone 1 — Phase 1 (Localization Foundation) + Visual Identity 2.0 + Design System 2.0 groundwork + Configuration Persistence Integration. Windows image inspection and ISO build pipelines implemented; runtime verification pending.
 
 ## Implemented
 - WinUI 3 application (.NET 10, Windows App SDK 2.7.2) with MVVM (CommunityToolkit.Mvvm 8.4.2)
@@ -18,16 +18,20 @@ Milestone 1 — Phase 1 (Localization Foundation) + Visual Identity 2.0 + Design
 - Windows Source InfoBar localized (Czech per spec)
 - Tagline "Your setup. Your experience."
 - Fabricated Dashboard values removed (no optimization counts, no fake activity entries)
+- Windows image inspection (IWindowsImageInspector/WindowsImageInspector): SHA-256, ISO mount via Mount-DiskImage, DISM /Get-ImageInfo, edition/index discovery, architecture/build/languages parsing, elevated PowerShell, cleanup
+- Build ISO generation (BuildIsoViewModel): source ISO mount, robocopy, DISM /Mount-Image, profile marker, MSIX provisioning, /Unmount-Image /Commit, oscdimg ISO creation, output SHA-256, manifest/history
+- Project persistence (IProjectService/ProjectService): JSON per project, index.json, CRUD
+- WindowsSourceViewModel: browse/inspect, edition list, selection persists to project, ChecksumCalculated set true
+- WindowsSourceSelection and WindowsImageIndexInfo shared contract models
+- ChecksumCalculated field set true on successful inspect
 
 ## Partial / Placeholder
-- Build ISO generation (disabled per safety rules)
-- Source image inspection (placeholder)
+- WindowsDownloadViewModel: LoadReleases works; Download calls provider.ResolveDownloadAsync which throws NotSupportedException (intentionally blocked, NOT_SUPPORTED)
+- BuildIso runtime: mounted_check always true, oscdimg hardcoded path, no elevation handling for DISM mount (unverified)
 - Granular component selection (placeholder notice)
 - Recent Activity (empty state, no real activity data)
 - Project status data is static (ProjectStatus, BuildConfigInfo) with honest "Not configured" defaults
-
-## Non-functional by design
-- DISM, ISO creation, Windows image servicing — excluded by project safety constraints.
+- SettingsViewModel (empty placeholder)
 
 ## Build status
 Last build: Debug success (0 errors, 0 warnings); Release success with PublishTrimmed=false (0 errors, 0 warnings). Trimmed Release blocked by pre-existing MSIX tooling (NETSDK1102).
