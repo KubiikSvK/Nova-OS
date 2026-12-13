@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
 using NovaOS.Builder.Models;
+using NovaOS.Shared.Contracts;
 
 namespace NovaOS.Builder.Services;
 

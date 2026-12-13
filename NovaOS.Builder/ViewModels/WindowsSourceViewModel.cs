@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml;
 using NovaOS.Builder.Services;
 using NovaOS.Builder.Models;
+using NovaOS.Shared.Contracts;
 using System.IO;
 using Windows.Storage.Pickers;
 

@@ -1,4 +1,5 @@
 using NovaOS.Builder.Models;
+using NovaOS.Shared.Contracts;
 
 namespace NovaOS.Builder.Services;
 
@@ -23,13 +24,4 @@ public sealed class WindowsSourceInspectionResult
     public List<string> Warnings { get; set; } = new();
 }
 
-public sealed class WindowsImageIndexInfo
-{
-    public int Index { get; set; }
-    public string Name { get; set; } = string.Empty;       // e.g. "Windows 11 Pro"
-    public string Description { get; set; } = string.Empty;
-    public long SizeBytes { get; set; }
-    public string Edition { get; set; } = string.Empty;
-    public string Architecture { get; set; } = string.Empty;
-    public string Version { get; set; } = string.Empty;
-}
+// WindowsImageIndexInfo is now defined in NovaOS.Shared.Contracts

@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using NovaOS.Builder.Models;
 using NovaOS.Builder.Services;
+using NovaOS.Shared.Contracts;
 
 namespace NovaOS.Builder.Models;
 

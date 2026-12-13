@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using NovaOS.Welcome.Models;
+using NovaOS.Shared.Contracts;
 
 namespace NovaOS.Welcome.Models;
 
