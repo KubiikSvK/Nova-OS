@@ -1,8 +1,8 @@
-# NØVA OS Builder
+# NØVA OS Welcome
 
 "Your setup. Your experience."
 
-NØVA OS Builder is a Windows application for preparing a streamlined, responsive operating system image from a genuine, unmodified Microsoft Windows installation source.
+NØVA OS Welcome is a Windows desktop application built with WinUI 3 / .NET 10, sharing the NØVA OS shared contracts and service layer.
 
 ## Status
 Milestone 1 — Phase 1 (localization foundation) + visual identity groundwork. Build: success (0 errors, 0 warnings).

@@ -5,7 +5,7 @@
 
 ## Build
 ```
-dotnet build NovaOS.Builder/NovaOS.Builder.csproj
+dotnet build NovaOS.Welcome/NovaOS.Welcome.csproj
 ```
 
 ## Structure
