@@ -1,4 +1,4 @@
-using Windows.ApplicationModel.Resources;
+using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace NovaOS.ControlCenter.Services;
 
@@ -9,19 +9,37 @@ public interface ILocalizationService
 
 public class LocalizationService : ILocalizationService
 {
-    private ResourceLoader? _loader;
-    private ResourceLoader Loader => _loader ??= ResourceLoader.GetForCurrentView("Resources");
+    private static readonly ResourceManager _resourceManager = new();
 
     public string GetString(string key)
     {
+        if (string.IsNullOrWhiteSpace(key))
+            return string.Empty;
+
+        var normalizedKey = key.Contains('.') && !key.Contains('/')
+            ? key.Replace('.', '/')
+            : key;
+
         try
         {
-            var value = Loader.GetString(key);
-            return string.IsNullOrEmpty(value) ? key : value;
+            var context = _resourceManager.CreateResourceContext();
+            var candidate = _resourceManager.MainResourceMap.GetValue($"Files/{normalizedKey}", context);
+            if (candidate != null && !string.IsNullOrEmpty(candidate.ValueAsString))
+            {
+                return candidate.ValueAsString;
+            }
+
+            candidate = _resourceManager.MainResourceMap.GetValue(normalizedKey, context);
+            if (candidate != null && !string.IsNullOrEmpty(candidate.ValueAsString))
+            {
+                return candidate.ValueAsString;
+            }
         }
-        catch
+        catch (Exception ex)
         {
-            return key;
+            System.Diagnostics.Debug.WriteLine($"[LocalizationService] Error resolving key '{key}': {ex.Message}");
         }
+
+        return key;
     }
 }

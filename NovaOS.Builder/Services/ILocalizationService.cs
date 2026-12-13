@@ -1,4 +1,5 @@
-using Windows.ApplicationModel.Resources;
+using Microsoft.Windows.ApplicationModel.Resources;
+using System;
 
 namespace NovaOS.Builder.Services;
 
@@ -9,34 +10,38 @@ public interface ILocalizationService
 
 public class LocalizationService : ILocalizationService
 {
-    // GetForCurrentView resolves qualified resource keys (e.g. "WizardNavNext.Content")
-    // against the active language. GetForViewIndependentUse returns empty strings for
-    // these qualified keys, which caused literal keys to be displayed.
-    // Lazy-initialized because the service is constructed before the window exists.
-    private ResourceLoader? _loader;
+    // ResourceManager is the modern WinAppSDK API for view-independent resource access.
+    private static readonly ResourceManager _resourceManager = new();
 
-    private ResourceLoader Loader
-    {
-        get
-        {
-            if (_loader == null)
-            {
-                _loader = ResourceLoader.GetForCurrentView("Resources");
-            }
-            return _loader;
-        }
-    }
+    // Subtree cache to avoid re-opening the subtree on every lookup.
+    private static readonly ResourceMap _resourceMap = _resourceManager.MainResourceMap.GetSubtree("Resources");
 
     public string GetString(string key)
     {
+        if (string.IsNullOrWhiteSpace(key))
+            return string.Empty;
+
+        // Normalize dot-separated resource keys to slash-separated paths (e.g. "WizardNavNext.Content" -> "WizardNavNext/Content")
+        var normalizedKey = key.Contains('.') && !key.Contains('/')
+            ? key.Replace('.', '/')
+            : key;
+
         try
         {
-            var value = Loader.GetString(key);
-            return string.IsNullOrEmpty(value) ? key : value;
+            var context = _resourceManager.CreateResourceContext();
+            var candidate = _resourceMap.GetValue(normalizedKey, context);
+
+            if (candidate != null && !string.IsNullOrEmpty(candidate.ValueAsString))
+            {
+                return candidate.ValueAsString;
+            }
         }
-        catch
+        catch (Exception ex)
         {
-            return key;
+            System.Diagnostics.Debug.WriteLine($"[LocalizationService] Error resolving key '{key}' (normalized: '{normalizedKey}'): {ex.Message}");
         }
+
+        // Return key if no translation found (existing fallback behavior)
+        return key;
     }
 }
