@@ -71,6 +71,16 @@ public partial class WelcomeViewModel : ObservableObject
         {
             await _service.RunWindowsUpdateAsync(new Progress<string>(s => StatusMessage = s), CancellationToken.None);
             Progress = 100;
+            if (await _service.RequiresRebootAsync())
+            {
+                NeedsReboot = true;
+                RebootMessage = "A reboot is required to finish Windows Update. Click Finish to restart.";
+                StatusMessage = "Windows Update complete. Reboot required.";
+                await _service.ScheduleRebootAsync();
+                SaveState(WelcomePhase.WindowsUpdate);
+                return;
+            }
+            NeedsReboot = false;
             StatusMessage = "Windows Update complete.";
             SaveState(WelcomePhase.Drivers);
             CurrentPhase = WelcomePhase.Drivers;

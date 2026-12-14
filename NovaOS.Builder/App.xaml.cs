@@ -42,6 +42,18 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        UnhandledException += (s, e) =>
+        {
+            try
+            {
+                var dir = Windows.Storage.ApplicationData.Current.LocalFolder.Path;
+                System.IO.File.AppendAllText(
+                    System.IO.Path.Combine(dir, "nova-app-crash.log"),
+                    $"{DateTime.Now:O} {e.Exception}\n");
+            }
+            catch { }
+            e.Handled = true;
+        };
     }
 
     /// <summary>
