@@ -8,7 +8,7 @@ public interface IProjectService
     IReadOnlyList<BuildProject> Projects { get; }
     BuildProject CreateProject(string? name = null);
     Task<BuildProject?> LoadProjectAsync(Guid id);
-    Task SaveCurrentAsync();
+    Task<bool> SaveCurrentAsync();
     Task DeleteProjectAsync(Guid id);
     Task<IReadOnlyList<BuildProject>> ListProjectsAsync();
     void SetCurrent(BuildProject project);

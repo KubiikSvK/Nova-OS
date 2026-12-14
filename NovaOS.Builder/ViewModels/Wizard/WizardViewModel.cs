@@ -109,9 +109,11 @@ public partial class WizardViewModel : ObservableObject
     /// </summary>
     private void OnProjectChanged(object? sender, EventArgs e)
     {
+        // Do not overwrite the wizard's current step on every project change
+        // (e.g. when creating a new project) — only InitializeAsync applies the
+        // persisted step on explicit load. Keep navigation state in sync.
         if (_projectService.Current != null)
         {
-            CurrentStep = _projectService.Current.CurrentStep;
             UpdateNavigationState();
         }
     }
@@ -207,10 +209,21 @@ public partial class WizardViewModel : ObservableObject
             }
 
             // Update state
+            var previousStep = CurrentStep;
+            var previousIndex = CurrentStepIndex;
             CurrentStep = targetStep;
             CurrentStepIndex = Array.IndexOf(StepOrder.ToArray(), targetStep) + 1;
             project.CurrentStep = targetStep;
-            await _projectService.SaveCurrentAsync();
+            var saved = await _projectService.SaveCurrentAsync();
+            if (!saved)
+            {
+                // Revert in-memory state so the wizard does not report a step
+                // that was never persisted.
+                CurrentStep = previousStep;
+                CurrentStepIndex = previousIndex;
+                project.CurrentStep = previousStep;
+                return false;
+            }
 
             return true;
         }

@@ -59,7 +59,7 @@ public class ProjectService : IProjectService
         }
     }
 
-    public async Task SaveCurrentAsync()
+    public async Task<bool> SaveCurrentAsync()
     {
         try
         {
@@ -72,10 +72,12 @@ public class ProjectService : IProjectService
             else File.Move(tmp, path);
             if (!_projects.Contains(_current)) _projects.Add(_current);
             await SaveIndexAsync();
+            return true;
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[ProjectService] Save failed: {ex.Message}");
+            return false;
         }
     }
 
