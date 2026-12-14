@@ -363,4 +363,8 @@
   <data name="ValidationNoConfig.Message" xml:space="preserve"><value>Pred pokraèovaním vyberte predvo¾bu konfigurácie.</value></data>
   <data name="ValidationNoOutput.Title" xml:space="preserve"><value>Nastavenia výstupu sú povinné</value></data>
   <data name="ValidationNoOutput.Message" xml:space="preserve"><value>Pred pokraèovaním nakonfigurujte nastavenia výstupu.</value></data>
+  <data name="WizardStepTitle.Text" xml:space="preserve"><value>Krok 1 z 4</value></data>
+  <data name="NavWizard.Content" xml:space="preserve"><value>Spustit konfiguraciu</value></data>
+  <data name="StatusCalculated" xml:space="preserve"><value>Vypocitane</value></data>
+  <data name="StatusNotCalculated" xml:space="preserve"><value>Nevypocitane</value></data>
 </root>

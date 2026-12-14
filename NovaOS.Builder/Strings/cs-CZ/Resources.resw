@@ -365,7 +365,7 @@
   <data name="ProfileGaming" xml:space="preserve"><value>Gaming</value></data>
   <data name="ProfileGamingStreaming" xml:space="preserve"><value>Gaming &amp; Streaming</value></data>
   <data name="ProfileEveryday" xml:space="preserve"><value>Běžné používání</value></data>
-  <data name="DashboardTaglineValue" xml:space="preserve"><value>Váš systém. Vaše zkušenost.</value></data>
+  <data name="DashboardTaglineValue" xml:space="preserve"><value>Your setup. Your experience.</value></data>
   <data name="ChecklistBackupData.Title" xml:space="preserve"><value>Zálohovat osobní data</value></data>
   <data name="ChecklistBackupData.Description" xml:space="preserve"><value>Ujistěte se, že důležité soubory jsou zálohovány před instalací.</value></data>
   <data name="ChecklistNetworkDrivers.Title" xml:space="preserve"><value>Připravit síťové ovladače</value></data>
@@ -568,4 +568,39 @@
   <data name="LabelWindowsLanguage" xml:space="preserve"><value>Jazyk instalace Windows</value></data>
   <data name="LabelIsoPathHint" xml:space="preserve"><value>Vyberte nebo přetáhněte soubor Windows ISO z vašeho počítače.</value></data>
   <data name="DownloadManagerTitle" xml:space="preserve"><value>Průběh stahování</value></data>
+
+  <!-- Build ISO Step -->
+  <data name="StatusIdle.Text" xml:space="preserve"><value>Stav: Čeká na ověření zdroje</value></data>
+  <data name="StatusPreparingWorkspace.Text" xml:space="preserve"><value>Příprava pracovního prostoru...</value></data>
+  <data name="StatusMountingSource.Text" xml:space="preserve"><value>Připojuji zdrojové ISO...</value></data>
+  <data name="ErrorMountFailed.Text" xml:space="preserve"><value>Nepodařilo se připojit zdrojové ISO.</value></data>
+  <data name="StatusCopyingFiles.Text" xml:space="preserve"><value>Kopíruji soubory...</value></data>
+  <data name="ErrorWimNotFound.Text" xml:space="preserve"><value>install.wim nebo install.esd nenalezen ve zdroji.</value></data>
+  <data name="StatusMountingWim.Text" xml:space="preserve"><value>Připojuji WIM obraz...</value></data>
+  <data name="StatusApplyingProfile.Text" xml:space="preserve"><value>Aplikuji konfiguraci profilu...</value></data>
+  <data name="StatusProvisioningComponents.Text" xml:space="preserve"><value>Provizuji Nova komponenty...</value></data>
+  <data name="StatusCommittingImage.Text" xml:space="preserve"><value>Potvrzuji změny v obrazu...</value></data>
+  <data name="StatusCreatingIso.Text" xml:space="preserve"><value>Vytvářím bootovatelné ISO...</value></data>
+  <data name="ErrorOscdimgNotFound.Text" xml:space="preserve"><value>oscdimg.exe nenalezen. Nainstalujte Windows ADK.</value></data>
+  <data name="ErrorIsoCreationFailed.Text" xml:space="preserve"><value>Vytvoření ISO selhalo.</value></data>
+  <data name="StatusVerifyingOutput.Text" xml:space="preserve"><value>Ověřuji výstup...</value></data>
+  <data name="StatusBuildCompleted.Text" xml:space="preserve"><value>Build dokončen úspěšně.</value></data>
+  <data name="StatusBuildFailed.Text" xml:space="preserve"><value>Build selhal.</value></data>
+
+  <!-- Completion Step -->
+  <data name="CompletionBuildSummary.Text" xml:space="preserve"><value>Souhrn projektu a připravenost.</value></data>
+  <data name="CompletionStepInstall.Text" xml:space="preserve"><value>Nainstalujte NØVA OS na cílový hardware.</value></data>
+  <data name="CompletionStepUsb.Text" xml:space="preserve"><value>Vytvořte bootovatelné USB z vygenerovaného ISO.</value></data>
+  <data name="CompletionStepVerify.Text" xml:space="preserve"><value>Ověřte, že SHA-256 kontrolní součet odpovídá buildu.</value></data>
+  <data name="CompletionStepShare.Text" xml:space="preserve"><value>Sdílejte svou build konfiguraci s komunitou.</value></data>
+  <data name="LabelWindowsVersion" xml:space="preserve"><value>Verze Windows</value></data>
+  <data name="LabelWindowsRelease" xml:space="preserve"><value>Vydání Windows</value></data>
+  <data name="LabelSha256Status" xml:space="preserve"><value>Stav SHA-256</value></data>
+  <data name="LabelSha256Value" xml:space="preserve"><value>Hodnota SHA-256</value></data>
+  <data name="BackToSourceSelection.Content" xml:space="preserve"><value>Zpět na výběr zdroje</value></data>
+  <data name="LabelWindowsVersion" xml:space="preserve"><value>Verze Windows</value></data>
+  <data name="LabelWindowsRelease" xml:space="preserve"><value>Vydání Windows</value></data>
+  <data name="LabelSha256Status" xml:space="preserve"><value>Stav SHA-256</value></data>
+  <data name="LabelSha256Value" xml:space="preserve"><value>Hodnota SHA-256</value></data>
+  <data name="BackToSourceSelection.Content" xml:space="preserve"><value>Zpět na výběr zdroje</value></data>
 </root>

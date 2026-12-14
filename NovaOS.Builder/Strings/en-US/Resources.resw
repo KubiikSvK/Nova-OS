@@ -383,7 +383,7 @@
   <data name="ProfileGaming" xml:space="preserve"><value>Gaming</value></data>
   <data name="ProfileGamingStreaming" xml:space="preserve"><value>Gaming &amp; Streaming</value></data>
   <data name="ProfileEveryday" xml:space="preserve"><value>Everyday Use</value></data>
-  <data name="DashboardTaglineValue" xml:space="preserve"><value>Your system. Your experience.</value></data>
+  <data name="DashboardTaglineValue" xml:space="preserve"><value>Your setup. Your experience.</value></data>
   <data name="ChecklistBackupData.Title" xml:space="preserve"><value>Back up personal data</value></data>
   <data name="ChecklistBackupData.Description" xml:space="preserve"><value>Make sure important files are backed up before installation.</value></data>
   <data name="ChecklistNetworkDrivers.Title" xml:space="preserve"><value>Prepare network drivers</value></data>
@@ -580,4 +580,39 @@
   <data name="LabelWindowsLanguage" xml:space="preserve"><value>Windows installation language</value></data>
   <data name="LabelIsoPathHint" xml:space="preserve"><value>Select or drag a Windows ISO file from your machine.</value></data>
   <data name="DownloadManagerTitle" xml:space="preserve"><value>Download progress</value></data>
+
+  <!-- Build ISO Step -->
+  <data name="StatusIdle.Text" xml:space="preserve"><value>Status: Idle (Awaiting source validation)</value></data>
+  <data name="StatusPreparingWorkspace.Text" xml:space="preserve"><value>Preparing workspace...</value></data>
+  <data name="StatusMountingSource.Text" xml:space="preserve"><value>Mounting source ISO...</value></data>
+  <data name="ErrorMountFailed.Text" xml:space="preserve"><value>Failed to mount source ISO.</value></data>
+  <data name="StatusCopyingFiles.Text" xml:space="preserve"><value>Copying files...</value></data>
+  <data name="ErrorWimNotFound.Text" xml:space="preserve"><value>install.wim or install.esd not found in source.</value></data>
+  <data name="StatusMountingWim.Text" xml:space="preserve"><value>Mounting WIM image...</value></data>
+  <data name="StatusApplyingProfile.Text" xml:space="preserve"><value>Applying profile configuration...</value></data>
+  <data name="StatusProvisioningComponents.Text" xml:space="preserve"><value>Provisioning Nova components...</value></data>
+  <data name="StatusCommittingImage.Text" xml:space="preserve"><value>Committing image changes...</value></data>
+  <data name="StatusCreatingIso.Text" xml:space="preserve"><value>Creating bootable ISO...</value></data>
+  <data name="ErrorOscdimgNotFound.Text" xml:space="preserve"><value>oscdimg.exe not found. Install Windows ADK.</value></data>
+  <data name="ErrorIsoCreationFailed.Text" xml:space="preserve"><value>ISO creation failed.</value></data>
+  <data name="StatusVerifyingOutput.Text" xml:space="preserve"><value>Verifying output...</value></data>
+  <data name="StatusBuildCompleted.Text" xml:space="preserve"><value>Build completed successfully.</value></data>
+  <data name="StatusBuildFailed.Text" xml:space="preserve"><value>Build failed.</value></data>
+
+  <!-- Completion Step -->
+  <data name="CompletionBuildSummary.Text" xml:space="preserve"><value>Project summary and readiness.</value></data>
+  <data name="CompletionStepInstall.Text" xml:space="preserve"><value>Install NØVA OS on target hardware.</value></data>
+  <data name="CompletionStepUsb.Text" xml:space="preserve"><value>Create bootable USB from the generated ISO.</value></data>
+  <data name="CompletionStepVerify.Text" xml:space="preserve"><value>Verify SHA-256 checksum matches the build manifest.</value></data>
+  <data name="CompletionStepShare.Text" xml:space="preserve"><value>Share your build configuration with the community.</value></data>
+  <data name="LabelWindowsVersion" xml:space="preserve"><value>Windows version</value></data>
+  <data name="LabelWindowsRelease" xml:space="preserve"><value>Windows release</value></data>
+  <data name="LabelSha256Status" xml:space="preserve"><value>SHA-256 status</value></data>
+  <data name="LabelSha256Value" xml:space="preserve"><value>SHA-256 value</value></data>
+  <data name="BackToSourceSelection.Content" xml:space="preserve"><value>Back to source selection</value></data>
+  <data name="LabelWindowsVersion" xml:space="preserve"><value>Windows version</value></data>
+  <data name="LabelWindowsRelease" xml:space="preserve"><value>Windows release</value></data>
+  <data name="LabelSha256Status" xml:space="preserve"><value>SHA-256 status</value></data>
+  <data name="LabelSha256Value" xml:space="preserve"><value>SHA-256 value</value></data>
+  <data name="BackToSourceSelection.Content" xml:space="preserve"><value>Back to source selection</value></data>
 </root>
