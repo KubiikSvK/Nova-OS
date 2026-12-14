@@ -1,591 +1,660 @@
-# Graph Report - NOVA-OS  (2026-12-13)
+# Graph Report - enable-windows-targeting  (2026-12-15)
 
 ## Corpus Check
-- 312 files · ~114,574 words
-- Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 33 file(s) not represented in the graph (top: .resw 9, (none) 7, .ico 3)
+- cluster-only mode — file stats not available
 
 ## Summary
-- 1846 nodes · 3607 edges · 119 communities (104 shown, 15 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 399 edges (avg confidence: 0.79)
-- Token cost: 0 input · 0 output
+- 2386 nodes · 5046 edges · 130 communities (117 shown, 13 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 567 edges (avg confidence: 0.79)
+- Token cost: 25,163 input · 3,460 output
+
+## Graph Freshness
+- Built from commit: `fbc8dcb6`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Community 0
-- Community 1
-- Community 2
-- Community 3
-- Community 4
-- Community 5
-- Community 6
-- Community 7
-- Community 8
-- Community 9
-- Community 10
-- Community 11
-- Community 12
-- Community 13
-- Community 14
-- Community 15
-- Community 16
-- Community 17
-- Community 18
-- Community 19
-- Community 20
-- Community 21
-- Community 22
-- Community 24
-- Community 25
-- Community 26
-- Community 27
-- Community 28
-- Community 29
-- Community 30
-- Community 31
-- Community 32
-- Community 33
-- Community 34
-- Community 35
-- Community 36
-- Community 37
-- Community 38
-- Community 39
-- Community 40
-- Community 41
-- Community 42
-- Community 43
-- Community 44
-- Community 45
-- Community 46
-- Community 47
-- Community 48
-- Community 49
-- Community 50
-- Community 51
-- Community 52
-- Community 53
-- Community 54
-- Community 55
-- Community 56
-- Community 57
-- Community 58
-- Community 59
-- Community 60
-- Community 61
-- Community 62
-- Community 63
-- Community 64
-- Community 65
-- Community 66
-- Community 68
-- Community 69
-- Community 70
-- Community 71
-- Community 72
-- Community 73
-- Community 74
-- Community 75
-- Community 76
-- Community 77
-- Community 79
-- Community 81
-- Community 82
-- Community 83
-- Community 84
-- Community 85
-- Community 86
-- Community 87
-- Community 88
-- Community 89
-- Community 90
-- Community 91
-- Community 92
-- Community 93
-- Community 94
-- Community 95
-- Community 96
-- Community 97
-- Community 98
-- Community 99
-- Community 100
-- Community 101
-- Community 102
-- Community 103
-- Community 104
-- Community 105
-- Community 106
-- Community 107
-- Community 108
-- Community 109
-- Community 111
-- Community 112
-- Community 114
-- Community 115
+- FIDO Integrity Verification
+- Dashboard & Branding UI
+- App Startup & Windowing
+- Project Management
+- Activity & Welcome Phases
+- Build Project Model
+- UI Namespaces & XAML
+- System Info & Downloads
+- Build & Welcome Services
+- XAML Value Converters
+- Wizard Navigation & Steps
+- Dashboard View Model
+- Dashboard View Model
+- Control Center View Model
+- Profile Definitions
+- Dashboard View Model
+- Windows Source Wizard
+- Tweak Definitions
+- Wizard Steps & Localization
+- App Services & ViewModels
+- Build Frameworks & Packages
+- Navigation & Project Services
+- Navigation Service
+- Windows Download View Model
+- Build Progress Model
+- Build Manifest & ISO
+- Host System Info
+- Host System Info
+- Host System Info
+- Build & Product Models
+- Build Pipeline Base
+- Control Center Config
+- CI Workflow
+- Windows Source View Model
+- Theme Resources
+- Windows Source Models
+- Build Wizard Page
+- Tests & ViewModels
+- Welcome App Services
+- Build Pipeline Tests
+- Welcome Navigation
+- JSON Serialization Contexts
+- Navigation & Dashboard
+- Control Center Navigation
+- Build Config & Source Info
+- Configuration Service
+- Wizard Step State
+- FIDO PowerShell Script
+- Configuration Settings
+- Configuration Settings
+- Configuration Settings
+- Build Context & Steps
+- ISO Download Result
+- Builder Theme Resources
+- Builder Configuration
+- Welcome Activity & Status
+- Configuration Model
+- Control Center Main Page
+- Nova Profile Selection
+- Nova Profile Selection
+- Nova Profile Selection
+- Welcome Theme Resources
+- Control Center Navigation & Dashboard
+- Welcome Main Page
+- Settings & Checklist
+- Welcome Navigation & Dashboard
+- Build Step Factory
+- Build Context
+- Windows Download Page
+- System Info Service
+- Welcome System Info
+- Build Wizard Page
+- Windows Source Inspection
+- Wizard Step Base
+- Builder Main Page
+- Control Center Settings
+- Welcome Settings
+- Branding Options
+- Windows Download Options
+- Download Workflow State
+- ISO Download Tests
+- Pipeline Validation
+- Completion Wizard Step
+- Wizard Step Interface
+- Builder Project Status
+- Builder Settings
+- Control Center Project Status
+- Welcome Build Config
+- Welcome Windows Source
+- System Info P/Invoke
+- Visual State Groups
+- System Config Wizard Step
+- Build Manifest
+- Control Center Build ISO
+- Control Center Windows Source
+- Control Center Build Config
+- Build Manifest
+- Welcome Build ISO
+- Welcome Windows Source
+- Windows Download Metadata
+- Build Project Status
+- System Drive Info
+- Download Progress
+- Build Configuration Page
+- Build ISO Page
+- Build Project Status
+- System Drive Info
+- Build Project Status
+- Build Configuration Page
+- Build Wizard Steps
+- Windows Image Inspector
+- Branding Scale Transform
+- Delayed Build Step
+- Failing Build Step
+- Navigation Guard Result
+- Localization Service
+- Navigation Guard Result
+- Windows Language Option
+- Profile Definition
+- Checklist Item
+- Profile Definition
+- Localization Resources
+- Scrollable Content
+- Content Presenter
 
 ## God Nodes (most connected - your core abstractions)
-1. `DashboardViewModel` - 58 edges
-2. `DashboardViewModel` - 58 edges
+1. `WindowsSourceWizardStep` - 63 edges
+2. `DashboardViewModel` - 59 edges
 3. `DashboardViewModel` - 58 edges
-4. `WindowsDownloadViewModel` - 48 edges
-5. `NovaOS.Builder.Services` - 43 edges
-6. `HostSystemInfo` - 33 edges
-7. `WindowsSourceViewModel` - 33 edges
-8. `HostSystemInfo` - 33 edges
-9. `HostSystemInfo` - 33 edges
-10. `NovaOS.Builder.Models` - 32 edges
+4. `DashboardViewModel` - 58 edges
+5. `BuildProject` - 53 edges
+6. `NovaOS.Builder.Services` - 50 edges
+7. `WindowsDownloadViewModel` - 48 edges
+8. `NovaOS.Builder.Models` - 40 edges
+9. `ControlCenterViewModel` - 39 edges
+10. `HostSystemInfo` - 39 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `BuildProject` --references--> `WindowsSourceSelection`  [EXTRACTED]
-  NovaOS.Builder/Models/BuildProject.cs → NovaOS.Shared.Contracts/WindowsSourceModels.cs
-- `WindowsSourceInspectionResult` --references--> `WindowsImageIndexInfo`  [EXTRACTED]
-  NovaOS.Builder/Services/IWindowsImageInspector.cs → NovaOS.Shared.Contracts/WindowsSourceModels.cs
-- `WindowsSourceViewModel` --references--> `WindowsImageIndexInfo`  [EXTRACTED]
-  NovaOS.Builder/ViewModels/WindowsSourceViewModel.cs → NovaOS.Shared.Contracts/WindowsSourceModels.cs
-- `BuildProject` --references--> `WindowsSourceSelection`  [EXTRACTED]
-  NovaOS.ControlCenter/Models/BuildProject.cs → NovaOS.Shared.Contracts/WindowsSourceModels.cs
-- `BuildProject` --references--> `WindowsSourceSelection`  [EXTRACTED]
-  NovaOS.Welcome/Models/BuildProject.cs → NovaOS.Shared.Contracts/WindowsSourceModels.cs
+- `Determinate` --references--> `VisualState`  [EXTRACTED]
+  NovaOS.Welcome/Styles/ThemeResources.xaml → NovaOS.Builder/Views/DashboardPage.xaml
+- `Disabled` --references--> `VisualState`  [EXTRACTED]
+  NovaOS.Welcome/Styles/ThemeResources.xaml → NovaOS.Builder/Views/DashboardPage.xaml
+- `Focused` --references--> `VisualState`  [EXTRACTED]
+  NovaOS.Welcome/Styles/ThemeResources.xaml → NovaOS.Builder/Views/DashboardPage.xaml
+- `PointerOver` --references--> `VisualState`  [EXTRACTED]
+  NovaOS.Welcome/Styles/ThemeResources.xaml → NovaOS.Builder/Views/DashboardPage.xaml
+- `Pressed` --references--> `VisualState`  [EXTRACTED]
+  NovaOS.Welcome/Styles/ThemeResources.xaml → NovaOS.Builder/Views/DashboardPage.xaml
 
 ## Import Cycles
 - None detected.
 
-## Communities (119 total, 15 thin omitted)
+## Communities (130 total, 13 thin omitted)
 
-### Community 0 - "Community 0"
-Cohesion: 0.05
-Nodes (43): DefaultFidoIntegrityVerifier, TrustedHash, DefaultFidoProcessRunner, FidoOptions, PinnedVersion, PowerShellPath, ScriptPath, SourceCommit (+35 more)
-
-### Community 1 - "Community 1"
-Cohesion: 0.05
-Nodes (34): NovaConfiguration, HasCustomOverrides, IsApplied, LastModified, SchemaVersion, SelectedProfile, SettingOverrides, DownloadProgress (+26 more)
-
-### Community 2 - "Community 2"
+### Community 0 - "FIDO Integrity Verification"
 Cohesion: 0.06
-Nodes (28): ActivityItem, Description, Icon, TimeAgo, BuildConfigInfo, ComponentsSelected, ModernAppsOptimized, PresetName (+20 more)
+Nodes (42): DefaultFidoIntegrityVerifier, TrustedHash, DefaultFidoProcessRunner, FidoOptions, PinnedVersion, PowerShellPath, ScriptPath, SourceCommit (+34 more)
 
-### Community 3 - "Community 3"
+### Community 1 - "Dashboard & Branding UI"
 Cohesion: 0.05
-Nodes (35): WindowsLanguageOption, DownloadWorkflowState, Cancelled, Cancelling, Completed, Downloading, Failed, Idle (+27 more)
+Nodes (54): BrandingAnimationLeft, BrandingAnimationRight, BrandingButtons, BrandingIntro, BrandingTagline, BrandingTitle, Loaded, Page (+46 more)
 
-### Community 4 - "Community 4"
+### Community 2 - "App Startup & Windowing"
+Cohesion: 0.05
+Nodes (31): Application, App, DispatcherQueue, Window, WindowHandle, AppTitleBar, RootFrame, Window (+23 more)
+
+### Community 3 - "Project Management"
 Cohesion: 0.07
-Nodes (27): NovaProfile, Everyday, Gaming, GamingAndStreaming, NotSelected, ProfileDefinition, Name, Profile (+19 more)
+Nodes (17): BuildProject, Configuration, CreatedAt, CurrentStep, History, Id, ModifiedAt, Name (+9 more)
 
-### Community 5 - "Community 5"
+### Community 4 - "Activity & Welcome Phases"
+Cohesion: 0.05
+Nodes (34): ActivityItem, Description, Icon, TimeAgo, ActivityItem, Description, Icon, TimeAgo (+26 more)
+
+### Community 5 - "Build Project Model"
+Cohesion: 0.07
+Nodes (18): BuildProject, Branding, Configuration, CreatedAt, CurrentStep, History, Id, ModifiedAt (+10 more)
+
+### Community 6 - "UI Namespaces & XAML"
+Cohesion: 0.11
+Nodes (7): NovaOS.Builder.Views, NovaOS.Builder.ViewModels, NovaOS.Welcome.ViewModels.Welcome, NovaOS.Builder, NovaOS.ControlCenter.Converters, NovaOS.Welcome.Converters, NovaOS.Builder.Converters
+
+### Community 7 - "System Info & Downloads"
+Cohesion: 0.10
+Nodes (13): IWindowsDownloadProvider, WindowsDownloadProvider, BuildIsoWizardStep, Error, IsBuilding, OutputDirectory, OutputFileName, OutputPath (+5 more)
+
+### Community 8 - "Build & Welcome Services"
+Cohesion: 0.10
+Nodes (3): IWelcomeService, PopularApp, WelcomeService
+
+### Community 9 - "XAML Value Converters"
+Cohesion: 0.09
+Nodes (12): BoolToAccentVioletGlowConverter, BoolToVisibilityConverter, InverseBoolConverter, SelectedCardBackgroundConverter, SelectedCardBorderBrushConverter, BoolToVisibilityConverter, SelectedCardBackgroundConverter, SelectedCardBorderBrushConverter (+4 more)
+
+### Community 10 - "Wizard Navigation & Steps"
+Cohesion: 0.14
+Nodes (6): BloatwareItem, ISystemMonitorService, StartupItem, SystemHealthSnapshot, TweakDrift, SystemMonitorService
+
+### Community 11 - "Dashboard View Model"
 Cohesion: 0.06
 Nodes (33): DashboardViewModel, BeforeYouInstall, BiosDisplay, BuildConfig, BuildEngineReadiness, ConfigReadiness, CpuDisplay, CpuUsageDisplay (+25 more)
 
-### Community 6 - "Community 6"
+### Community 12 - "Dashboard View Model"
 Cohesion: 0.06
 Nodes (33): DashboardViewModel, BeforeYouInstall, BiosDisplay, BuildConfig, BuildEngineReadiness, ConfigReadiness, CpuDisplay, CpuUsageDisplay (+25 more)
 
-### Community 7 - "Community 7"
+### Community 13 - "Control Center View Model"
 Cohesion: 0.08
-Nodes (24): BuildProject, Configuration, CreatedAt, CurrentStep, History, Id, ModifiedAt, Name (+16 more)
+Nodes (25): DisableStartupItemCommand, RemoveBloatwareCommand, RepairTweakDriftCommand, ControlCenterViewModel, Bloatware, CheckTweakDriftCommand, DetectBloatwareCommand, DisableStartupItemCommand (+17 more)
 
-### Community 8 - "Community 8"
+### Community 14 - "Profile Definitions"
+Cohesion: 0.08
+Nodes (25): ProfileDefinition, Name, Profile, Purpose, SettingKeys, BuildProject, Configuration, CreatedAt (+17 more)
+
+### Community 15 - "Dashboard View Model"
 Cohesion: 0.06
-Nodes (33): DashboardViewModel, BeforeYouInstall, BiosDisplay, BuildConfig, BuildEngineReadiness, ConfigReadiness, CpuDisplay, CpuUsageDisplay (+25 more)
+Nodes (34): DashboardViewModel, BeforeYouInstall, BiosDisplay, BuildConfig, BuildEngineReadiness, ConfigReadiness, CpuDisplay, CpuUsageDisplay (+26 more)
 
-### Community 9 - "Community 9"
+### Community 16 - "Windows Source Wizard"
+Cohesion: 0.06
+Nodes (30): WindowsSourceWizardStep, Architecture, AvailableLanguages, Build, BytesReceived, CanDownload, ChecksumStatus, DestinationDirectory (+22 more)
+
+### Community 17 - "Tweak Definitions"
 Cohesion: 0.07
 Nodes (29): TweakApplicationTarget, OfflineImage, PostInstall, TweakCategory, Branding, Compatibility, Debloat, Gaming (+21 more)
 
-### Community 10 - "Community 10"
+### Community 18 - "Wizard Steps & Localization"
 Cohesion: 0.10
-Nodes (10): BoolToVisibilityConverter, InverseBoolConverter, SelectedCardBackgroundConverter, SelectedCardBorderBrushConverter, BoolToVisibilityConverter, SelectedCardBackgroundConverter, SelectedCardBorderBrushConverter, BoolToVisibilityConverter (+2 more)
+Nodes (13): WizardStep, BuildIso, Completion, SystemConfiguration, WindowsSource, ILocalizationService, LocalizationService, Tagline (+5 more)
 
-### Community 11 - "Community 11"
-Cohesion: 0.09
-Nodes (18): WindowsProductProfile, BuildProject, Configuration, CreatedAt, CurrentStep, History, Id, ModifiedAt (+10 more)
+### Community 19 - "App Services & ViewModels"
+Cohesion: 0.12
+Nodes (6): NovaOS.ControlCenter.ViewModels.ControlCenter, NovaOS.ControlCenter.Models, NovaOS.ControlCenter.Views, NovaOS.ControlCenter, NovaOS.ControlCenter.Services, NovaOS.ControlCenter.ViewModels
 
-### Community 12 - "Community 12"
-Cohesion: 0.07
-Nodes (28): net10.0-windows10.0.26100.0, NovaOS.Builder, CommunityToolkit.Mvvm (8.4.2), Microsoft.Extensions.DependencyInjection (11.0.1), Microsoft.Extensions.Http (11.0.1), Microsoft.Windows.SDK.BuildTools (10.0.28000.3231), Microsoft.Windows.SDK.BuildTools.WinApp (0.8.0), Microsoft.WindowsAppSDK (2.7.2) (+20 more)
+### Community 20 - "Build Frameworks & Packages"
+Cohesion: 0.08
+Nodes (29): net10.0, net11.0, net10.0-windows10.0.26100.0, NovaOS.Builder, CommunityToolkit.Mvvm (8.4.2), Microsoft.Extensions.DependencyInjection (11.0.1), Microsoft.Extensions.Http (11.0.1), Microsoft.Windows.SDK.BuildTools (10.0.28000.3231) (+21 more)
 
-### Community 14 - "Community 14"
-Cohesion: 0.07
-Nodes (28): HostSystemInfo, ActivationStatus, Architecture, AvailableRamBytes, BiosManufacturer, BiosVersion, CpuModel, CpuUsagePercent (+20 more)
-
-### Community 15 - "Community 15"
-Cohesion: 0.07
-Nodes (28): HostSystemInfo, ActivationStatus, Architecture, AvailableRamBytes, BiosManufacturer, BiosVersion, CpuModel, CpuUsagePercent (+20 more)
-
-### Community 16 - "Community 16"
-Cohesion: 0.07
-Nodes (28): HostSystemInfo, ActivationStatus, Architecture, AvailableRamBytes, BiosManufacturer, BiosVersion, CpuModel, CpuUsagePercent (+20 more)
-
-### Community 17 - "Community 17"
+### Community 22 - "Navigation Service"
 Cohesion: 0.10
-Nodes (17): BuildProject, Configuration, CreatedAt, CurrentStep, History, Id, ModifiedAt, Name (+9 more)
+Nodes (11): NavigationService, NavigationExtensions, NavigationGuard, NavigationGuardResult, BlockingReason, CanNavigate, NavigationParameters, NavigationRoute (+3 more)
 
-### Community 18 - "Community 18"
-Cohesion: 0.18
-Nodes (4): NovaOS.Builder.Views, NovaOS.Builder.ViewModels, NovaOS.ControlCenter.Views, NovaOS.Builder
+### Community 23 - "Windows Download View Model"
+Cohesion: 0.07
+Nodes (24): IFidoProvider, IWindowsIsoDownloadService, WindowsDownloadViewModel, AvailableLanguages, BrowseDestinationCommand, BytesReceived, CancelCommand, CanDownload (+16 more)
 
-### Community 19 - "Community 19"
+### Community 24 - "Build Progress Model"
+Cohesion: 0.11
+Nodes (15): BuildProgress, CurrentStep, IsCompleted, IsRunning, IsSuccess, Message, PercentComplete, StepsCompleted (+7 more)
+
+### Community 25 - "Build Manifest & ISO"
+Cohesion: 0.10
+Nodes (18): BuildManifest, BuildDate, BuildId, ConfigurationSummary, FileSizeBytes, OutputPath, Sha256, Success (+10 more)
+
+### Community 26 - "Host System Info"
+Cohesion: 0.07
+Nodes (28): HostSystemInfo, ActivationStatus, Architecture, AvailableRamBytes, BiosManufacturer, BiosVersion, CpuModel, CpuUsagePercent (+20 more)
+
+### Community 27 - "Host System Info"
+Cohesion: 0.07
+Nodes (28): HostSystemInfo, ActivationStatus, Architecture, AvailableRamBytes, BiosManufacturer, BiosVersion, CpuModel, CpuUsagePercent (+20 more)
+
+### Community 28 - "Host System Info"
+Cohesion: 0.07
+Nodes (28): HostSystemInfo, ActivationStatus, Architecture, AvailableRamBytes, BiosManufacturer, BiosVersion, CpuModel, CpuUsagePercent (+20 more)
+
+### Community 29 - "Build & Product Models"
 Cohesion: 0.13
-Nodes (10): WizardStep, BuildIso, Completion, SystemConfiguration, WindowsSource, ILocalizationService, LocalizationService, Tagline (+2 more)
+Nodes (7): NovaOS.Builder.Services, NovaOS.Shared.Contracts, NovaOS.Builder.Models, OutputOptions, OutputDirectory, OutputFileName, WindowsProductProfile
 
-### Community 20 - "Community 20"
+### Community 30 - "Build Pipeline Base"
+Cohesion: 0.09
+Nodes (12): NovaOS.Builder.Core, BuildPipelineBase, Description, DisplayName, Name, Steps, IBuildPipeline, Description (+4 more)
+
+### Community 31 - "Control Center Config"
+Cohesion: 0.09
+Nodes (17): ViewModelLocator, BuildConfigInfo, ComponentsSelected, ModernAppsOptimized, PresetName, TelemetryStripped, TweaksEnabled, WindowsSourceInfo (+9 more)
+
+### Community 32 - "CI Workflow"
 Cohesion: 0.08
 Nodes (24): name, runs-on, steps, timeout-minutes, jobs, build-and-test, name, on (+16 more)
 
-### Community 21 - "Community 21"
-Cohesion: 0.17
-Nodes (8): INavigationService, NavigationService, NavigationGuard, NavigationParameters, NavigationRoute, BuildWizard, Dashboard, Settings
+### Community 33 - "Windows Source View Model"
+Cohesion: 0.09
+Nodes (21): WindowsSourceViewModel, Architecture, BrowseCommand, Build, ChecksumStatus, Editions, Get, InspectCommand (+13 more)
 
-### Community 22 - "Community 22"
-Cohesion: 0.14
-Nodes (8): NovaOS.Welcome.ViewModels, NovaOS.Welcome.Services, NovaOS.Welcome.Views, NovaOS.Welcome, NovaOS.Welcome.Models, ViewModelLocator, ViewModelLocator, BuildIsoPage
+### Community 34 - "Theme Resources"
+Cohesion: 0.13
+Nodes (22): Disabled, VisualState, BorderElement, Determinate, Disabled, FocusBorder, Focused, FocusGlow (+14 more)
 
-### Community 24 - "Community 24"
-Cohesion: 0.10
-Nodes (20): WindowsSourceViewModel, Architecture, BrowseCommand, Build, ChecksumStatus, Editions, Get, InspectCommand (+12 more)
-
-### Community 25 - "Community 25"
-Cohesion: 0.16
-Nodes (9): WizardStep, BuildIso, Completion, SystemConfiguration, WindowsSource, ILocalizationService, LocalizationService, Tagline (+1 more)
-
-### Community 26 - "Community 26"
-Cohesion: 0.19
-Nodes (7): NavigationService, NavigationGuard, NavigationParameters, NavigationRoute, BuildWizard, Dashboard, Settings
-
-### Community 27 - "Community 27"
-Cohesion: 0.10
+### Community 35 - "Windows Source Models"
+Cohesion: 0.09
 Nodes (20): WindowsImageIndexInfo, Architecture, Description, Edition, Index, Name, SizeBytes, Version (+12 more)
 
-### Community 28 - "Community 28"
+### Community 36 - "Build Wizard Page"
 Cohesion: 0.15
-Nodes (7): NovaOS.Shared.Contracts, BuildProjectJsonContext, NovaConfigurationJsonContext, BuildProjectJsonContext, NovaConfigurationJsonContext, BuildProjectJsonContext, NovaConfigurationJsonContext
+Nodes (11): WizardStep, BuildIso, Completion, SystemConfiguration, WindowsSource, Tagline, BackButton, CancelButton (+3 more)
 
-### Community 29 - "Community 29"
+### Community 38 - "Welcome App Services"
+Cohesion: 0.16
+Nodes (5): NovaOS.Welcome.ViewModels, NovaOS.Welcome.Services, NovaOS.Welcome.Views, NovaOS.Welcome, NovaOS.Welcome.Models
+
+### Community 39 - "Build Pipeline Tests"
+Cohesion: 0.23
+Nodes (7): BuildPipelineTests, TestBuildStep, Description, DisplayName, Name, Order, TestPipeline
+
+### Community 40 - "Welcome Navigation"
 Cohesion: 0.18
-Nodes (5): NovaOS.ControlCenter.Models, NovaOS.ControlCenter, NovaOS.ControlCenter.Services, NovaOS.ControlCenter.ViewModels, ViewModelLocator
+Nodes (7): NavigationService, NavigationGuard, NavigationParameters, NavigationRoute, BuildWizard, Dashboard, Settings
 
-### Community 30 - "Community 30"
+### Community 41 - "JSON Serialization Contexts"
+Cohesion: 0.11
+Nodes (9): BuildProjectJsonContext, NovaConfigurationJsonContext, BuildProjectJsonContext, NovaConfigurationJsonContext, OutputOptions, OutputDirectory, OutputFileName, BuildProjectJsonContext (+1 more)
+
+### Community 42 - "Navigation & Dashboard"
 Cohesion: 0.17
-Nodes (6): WizardStep, BuildIso, Completion, SystemConfiguration, WindowsSource, BuildWizardPage
+Nodes (5): INavigationService, DashboardPage, ViewModel, WizardCompletionPage, WizardCompletionPage
 
-### Community 31 - "Community 31"
+### Community 43 - "Control Center Navigation"
+Cohesion: 0.20
+Nodes (7): NavigationService, NavigationGuard, NavigationParameters, NavigationRoute, BuildWizard, Dashboard, Settings
+
+### Community 44 - "Build Config & Source Info"
+Cohesion: 0.12
+Nodes (14): BuildConfigInfo, ComponentsSelected, ModernAppsOptimized, PresetName, TelemetryStripped, TweaksEnabled, WindowsSourceInfo, Architecture (+6 more)
+
+### Community 45 - "Configuration Service"
+Cohesion: 0.15
+Nodes (11): NovaConfiguration, HasCustomOverrides, IsApplied, LastModified, SchemaVersion, SelectedProfile, SettingOverrides, ConfigurationService (+3 more)
+
+### Community 46 - "Wizard Step State"
+Cohesion: 0.15
+Nodes (8): WizardViewModel, CurrentStepInstance, IsBuildIsoActive, IsCompletionActive, IsSystemConfigurationActive, IsWindowsSourceActive, StepOrder, StepTitles
+
+### Community 47 - "FIDO PowerShell Script"
 Cohesion: 0.17
 Nodes (12): Add-Entry(), Error(), Get-Arch-From-Type(), Get-Code-715-123130-Message(), Get-Translation(), Get-Windows-Download-Links(), Get-Windows-Languages(), Process-Download-Link() (+4 more)
 
-### Community 32 - "Community 32"
+### Community 48 - "Configuration Settings"
 Cohesion: 0.11
 Nodes (19): ConfigurationSetting, Category, CurrentValue, DefaultValue, Description, DetailedExplanation, IsReversible, Key (+11 more)
 
-### Community 33 - "Community 33"
+### Community 49 - "Configuration Settings"
+Cohesion: 0.11
+Nodes (19): ConfigurationSetting, Category, CurrentValue, DefaultValue, Description, DetailedExplanation, IsReversible, Key (+11 more)
+
+### Community 50 - "Configuration Settings"
+Cohesion: 0.11
+Nodes (19): ConfigurationSetting, Category, CurrentValue, DefaultValue, Description, DetailedExplanation, IsReversible, Key (+11 more)
+
+### Community 51 - "Build Context & Steps"
+Cohesion: 0.14
+Nodes (12): IBuildContext, BuildId, CancellationToken, IsCancellationRequested, SharedData, StartedAt, StepResults, SkippableBuildStep (+4 more)
+
+### Community 52 - "ISO Download Result"
 Cohesion: 0.12
 Nodes (17): WindowsIsoDownloadResult, BytesDownloaded, Error, FilePath, Status, Success, TotalBytes, WindowsIsoDownloadStatus (+9 more)
 
-### Community 34 - "Community 34"
-Cohesion: 0.19
-Nodes (3): NovaOS.ControlCenter.Converters, NovaOS.Welcome.Converters, NovaOS.Builder.Converters
+### Community 53 - "Builder Theme Resources"
+Cohesion: 0.14
+Nodes (17): BorderElement, Determinate, FocusBorder, Focused, FocusGlow, Indeterminate, IndeterminateRoot, Normal (+9 more)
 
-### Community 35 - "Community 35"
-Cohesion: 0.20
+### Community 54 - "Builder Configuration"
+Cohesion: 0.15
+Nodes (11): NovaConfiguration, HasCustomOverrides, IsApplied, LastModified, SchemaVersion, SelectedProfile, SettingOverrides, ConfigurationService (+3 more)
+
+### Community 55 - "Welcome Activity & Status"
+Cohesion: 0.14
+Nodes (12): ActivityItem, Description, Icon, TimeAgo, ProjectStatus, LastModified, ProjectName, StatusText (+4 more)
+
+### Community 56 - "Configuration Model"
+Cohesion: 0.15
+Nodes (11): NovaConfiguration, HasCustomOverrides, IsApplied, LastModified, SchemaVersion, SelectedProfile, SettingOverrides, ConfigurationService (+3 more)
+
+### Community 57 - "Control Center Main Page"
+Cohesion: 0.17
+Nodes (7): ContentFrame, NavView, Page, MainPage, ViewModel, Frame, MainViewModel
+
+### Community 59 - "Nova Profile Selection"
+Cohesion: 0.13
+Nodes (13): NovaProfile, Everyday, Gaming, GamingAndStreaming, NotSelected, BuildConfigurationViewModel, Get, IsEverydaySelected (+5 more)
+
+### Community 60 - "Nova Profile Selection"
+Cohesion: 0.14
+Nodes (13): NovaProfile, Everyday, Gaming, GamingAndStreaming, NotSelected, BuildConfigurationViewModel, Get, IsEverydaySelected (+5 more)
+
+### Community 61 - "Nova Profile Selection"
+Cohesion: 0.14
+Nodes (13): NovaProfile, Everyday, Gaming, GamingAndStreaming, NotSelected, BuildConfigurationViewModel, Get, IsEverydaySelected (+5 more)
+
+### Community 62 - "Welcome Theme Resources"
+Cohesion: 0.15
+Nodes (16): BorderElement, Determinate, Disabled, FocusBorder, Focused, FocusGlow, IndeterminateRoot, PART_Indicator (+8 more)
+
+### Community 63 - "Control Center Navigation & Dashboard"
+Cohesion: 0.16
 Nodes (5): INavigationService, Page, DashboardPage, ViewModel, WizardCompletionPage
 
-### Community 36 - "Community 36"
-Cohesion: 0.15
-Nodes (15): BackButton, CancelButton, NextButton, Page, Step01Label, Step02Label, Step03Label, Step04Label (+7 more)
-
-### Community 37 - "Community 37"
-Cohesion: 0.16
-Nodes (15): BackButton, CancelButton, NextButton, Page, Step01Label, Step02Label, Step03Label, Step04Label (+7 more)
-
-### Community 38 - "Community 38"
-Cohesion: 0.15
-Nodes (14): BackButton, CancelButton, Page, Step01Label, Step02Label, Step03Label, Step04Label, StepProgress (+6 more)
-
-### Community 39 - "Community 39"
-Cohesion: 0.21
-Nodes (6): NavigationService, NavigationGuard, NavigationRoute, BuildWizard, Dashboard, Settings
-
-### Community 40 - "Community 40"
+### Community 64 - "Welcome Main Page"
 Cohesion: 0.17
-Nodes (5): INavigationService, IProjectService, Current, Projects, WizardCompletionPage
+Nodes (8): NavigationView, ContentFrame, NavView, Page, MainPage, ViewModel, Frame, MainViewModel
 
-### Community 41 - "Community 41"
-Cohesion: 0.20
-Nodes (4): NavigationExtensions, NavigationParameters, NavigationExtensions, NavigationExtensions
+### Community 65 - "Settings & Checklist"
+Cohesion: 0.13
+Nodes (14): ChecklistItem, Description, DescriptionKey, Title, TitleKey, SettingsViewModel, Get, ResetConfigurationCommand (+6 more)
 
-### Community 42 - "Community 42"
-Cohesion: 0.15
-Nodes (13): WindowsIsoDownloadProgress, BytesReceived, Eta, Percent, SpeedBytesPerSec, State, TotalBytes, WindowsIsoDownloadState (+5 more)
+### Community 66 - "Welcome Navigation & Dashboard"
+Cohesion: 0.16
+Nodes (4): INavigationService, Page, DashboardPage, ViewModel
 
-### Community 43 - "Community 43"
+### Community 67 - "Build Step Factory"
+Cohesion: 0.18
+Nodes (7): BuildStepFactory, IBuildStep, Description, DisplayName, Name, Order, IBuildStepFactory
+
+### Community 68 - "Build Context"
 Cohesion: 0.19
-Nodes (4): ILocalizationService, LocalizationService, Tagline, SourceTypeDisplay
+Nodes (7): BuildContext, BuildId, CancellationToken, IsCancellationRequested, SharedData, StartedAt, StepResults
 
-### Community 44 - "Community 44"
+### Community 69 - "Windows Download Page"
+Cohesion: 0.19
+Nodes (5): Page, WindowsDownloadPage, ViewModel, NavigationExtensions, NavigationExtensions
+
+### Community 70 - "System Info Service"
+Cohesion: 0.31
+Nodes (3): ISystemInfoService, SystemInfoService, MEMORYSTATUSEX
+
+### Community 71 - "Welcome System Info"
+Cohesion: 0.20
+Nodes (9): DriveInfoModel, FreeBytes, Model, Name, TotalBytes, UsagePercent, ISystemInfoService, SystemInfoService (+1 more)
+
+### Community 72 - "Build Wizard Page"
+Cohesion: 0.21
+Nodes (6): ILocalizationService, Page, WizardFrame, BuildWizardPage, ViewModel, Frame
+
+### Community 73 - "Windows Source Inspection"
 Cohesion: 0.15
 Nodes (13): WindowsSourceInspectionResult, Architecture, Build, Error, ImageFilePath, Indexes, Languages, RequiredWorkspaceBytes (+5 more)
 
-### Community 45 - "Community 45"
-Cohesion: 0.21
-Nodes (8): ContentFrame, NavView, Page, MainPage, ViewModel, Frame, NavigationView, MainViewModel
+### Community 74 - "Wizard Step Base"
+Cohesion: 0.15
+Nodes (6): WizardStepBase, CanEnter, DisplayTitle, IsValid, StepId, ValidationError
 
-### Community 46 - "Community 46"
-Cohesion: 0.21
-Nodes (8): BuildConfigInfo, ComponentsSelected, ModernAppsOptimized, PresetName, TelemetryStripped, TweaksEnabled, IProjectDataService, ProjectDataService
+### Community 75 - "Builder Main Page"
+Cohesion: 0.23
+Nodes (7): ContentFrame, NavView, Page, MainPage, ViewModel, Frame, MainViewModel
 
-### Community 47 - "Community 47"
-Cohesion: 0.17
-Nodes (8): SettingsViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, LanguageComboBox, Page, SettingsPage, ComboBox
-
-### Community 48 - "Community 48"
-Cohesion: 0.21
-Nodes (8): ContentFrame, NavView, Page, MainPage, ViewModel, Frame, NavigationView, MainViewModel
-
-### Community 49 - "Community 49"
-Cohesion: 0.18
-Nodes (10): NovaProfile, Everyday, Gaming, GamingAndStreaming, NotSelected, ProfileDefinition, Name, Profile (+2 more)
-
-### Community 50 - "Community 50"
-Cohesion: 0.17
-Nodes (12): ConfigurationSetting, Category, CurrentValue, DefaultValue, Description, DetailedExplanation, IsReversible, Key (+4 more)
-
-### Community 51 - "Community 51"
-Cohesion: 0.21
-Nodes (8): ContentFrame, NavView, Page, MainPage, ViewModel, Frame, NavigationView, MainViewModel
-
-### Community 52 - "Community 52"
-Cohesion: 0.18
-Nodes (10): NovaProfile, Everyday, Gaming, GamingAndStreaming, NotSelected, ProfileDefinition, Name, Profile (+2 more)
-
-### Community 53 - "Community 53"
-Cohesion: 0.17
-Nodes (12): ConfigurationSetting, Category, CurrentValue, DefaultValue, Description, DetailedExplanation, IsReversible, Key (+4 more)
-
-### Community 54 - "Community 54"
-Cohesion: 0.21
-Nodes (4): IProjectService, Current, Projects, WizardCompletionPage
-
-### Community 55 - "Community 55"
+### Community 76 - "Control Center Settings"
 Cohesion: 0.18
 Nodes (8): SettingsViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, LanguageComboBox, Page, SettingsPage, ComboBox
 
-### Community 56 - "Community 56"
-Cohesion: 0.24
-Nodes (4): ConfigurationService, Current, IConfigurationService, Current
+### Community 77 - "Welcome Settings"
+Cohesion: 0.18
+Nodes (8): SettingsViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, LanguageComboBox, Page, SettingsPage, ComboBox
 
-### Community 57 - "Community 57"
+### Community 78 - "Branding Options"
+Cohesion: 0.18
+Nodes (10): BrandingOptions, AccentColorHex, ApplyAccentColor, ApplyBootLogo, ApplyLockScreen, ApplyWallpaper, BootLogoPath, BrandName (+2 more)
+
+### Community 79 - "Windows Download Options"
+Cohesion: 0.18
+Nodes (9): WindowsDownloadOption, Architecture, DisplayName, Edition, Id, Language, Product, Source (+1 more)
+
+### Community 80 - "Download Workflow State"
+Cohesion: 0.18
+Nodes (9): DownloadWorkflowState, Cancelled, Cancelling, Completed, Downloading, Failed, Idle, Inspecting (+1 more)
+
+### Community 82 - "Pipeline Validation"
+Cohesion: 0.27
+Nodes (4): PipelineValidationResult, Errors, IsValid, Warnings
+
+### Community 83 - "Completion Wizard Step"
 Cohesion: 0.20
-Nodes (8): BuildConfigurationViewModel, Get, IsEverydaySelected, IsGamingSelected, IsGamingStreamingSelected, ResetConfigurationCommand, SelectedProfile, SelectProfileCommand
+Nodes (9): CompletionWizardStep, BuildSummary, DisplayTitle, FileSizeBytes, NextSteps, OutputFileName, OutputPath, OutputSha256 (+1 more)
 
-### Community 58 - "Community 58"
-Cohesion: 0.25
-Nodes (6): ActivityItem, Description, Icon, TimeAgo, IProjectDataService, ProjectDataService
-
-### Community 59 - "Community 59"
-Cohesion: 0.24
-Nodes (4): ConfigurationService, Current, IConfigurationService, Current
-
-### Community 60 - "Community 60"
-Cohesion: 0.20
-Nodes (8): BuildConfigurationViewModel, Get, IsEverydaySelected, IsGamingSelected, IsGamingStreamingSelected, ResetConfigurationCommand, SelectedProfile, SelectProfileCommand
-
-### Community 62 - "Community 62"
-Cohesion: 0.20
-Nodes (9): ChecklistItem, Description, DescriptionKey, Title, TitleKey, SettingsViewModel, Get, ResetConfigurationCommand (+1 more)
-
-### Community 63 - "Community 63"
-Cohesion: 0.33
-Nodes (9): EditionArchText, IntegrityText, OutputText, Page, ProfileText, ProjectNameText, ReadinessText, SourceText (+1 more)
-
-### Community 64 - "Community 64"
-Cohesion: 0.33
-Nodes (9): EditionArchText, IntegrityText, OutputText, Page, ProfileText, ProjectNameText, ReadinessText, SourceText (+1 more)
-
-### Community 65 - "Community 65"
+### Community 84 - "Wizard Step Interface"
 Cohesion: 0.22
-Nodes (6): AppTitleBar, RootFrame, Window, MainWindow, Frame, TitleBar
+Nodes (6): IWizardStep, CanEnter, DisplayTitle, IsValid, StepId, ValidationError
 
-### Community 66 - "Community 66"
-Cohesion: 0.33
-Nodes (9): EditionArchText, IntegrityText, OutputText, Page, ProfileText, ProjectNameText, ReadinessText, SourceText (+1 more)
-
-### Community 68 - "Community 68"
+### Community 85 - "Builder Project Status"
 Cohesion: 0.25
 Nodes (6): ProjectStatus, LastModified, ProjectName, StatusText, TargetBuild, Version
 
-### Community 69 - "Community 69"
+### Community 86 - "Builder Settings"
 Cohesion: 0.25
-Nodes (6): WindowsSourceInfo, Architecture, ChecksumStatus, Edition, IsLoaded, SourcePath
+Nodes (4): LanguageComboBox, Page, SettingsPage, ComboBox
 
-### Community 70 - "Community 70"
+### Community 87 - "Control Center Project Status"
+Cohesion: 0.25
+Nodes (6): ProjectStatus, LastModified, ProjectName, StatusText, TargetBuild, Version
+
+### Community 88 - "Welcome Build Config"
 Cohesion: 0.25
 Nodes (6): BuildConfigInfo, ComponentsSelected, ModernAppsOptimized, PresetName, TelemetryStripped, TweaksEnabled
 
-### Community 71 - "Community 71"
-Cohesion: 0.25
-Nodes (6): ProjectStatus, LastModified, ProjectName, StatusText, TargetBuild, Version
-
-### Community 72 - "Community 72"
+### Community 89 - "Welcome Windows Source"
 Cohesion: 0.25
 Nodes (6): WindowsSourceInfo, Architecture, ChecksumStatus, Edition, IsLoaded, SourcePath
 
-### Community 73 - "Community 73"
-Cohesion: 0.22
-Nodes (6): WindowsSourceViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, Page, WindowsSourcePage
-
-### Community 74 - "Community 74"
-Cohesion: 0.25
-Nodes (5): Application, App, DispatcherQueue, Window, WindowHandle
-
-### Community 75 - "Community 75"
-Cohesion: 0.25
-Nodes (5): Application, App, DispatcherQueue, Window, WindowHandle
-
-### Community 76 - "Community 76"
+### Community 90 - "System Info P/Invoke"
 Cohesion: 0.43
 Nodes (3): ISystemInfoService, SystemInfoService, MEMORYSTATUSEX
 
-### Community 79 - "Community 79"
+### Community 91 - "Visual State Groups"
+Cohesion: 0.25
+Nodes (8): CommonStates, FocusStates, EntranceStates, VisualStateGroup, CommonStates, FocusStates, CommonStates, FocusStates
+
+### Community 92 - "System Config Wizard Step"
+Cohesion: 0.25
+Nodes (7): SystemConfigurationWizardStep, DisplayTitle, IsEverydaySelected, IsGamingSelected, IsGamingStreamingSelected, SelectedProfile, StepId
+
+### Community 93 - "Build Manifest"
 Cohesion: 0.25
 Nodes (8): BuildManifest, BuildDate, BuildId, ConfigurationSummary, FileSizeBytes, OutputPath, Sha256, Success
 
-### Community 81 - "Community 81"
-Cohesion: 0.25
-Nodes (7): net10.0, Microsoft.Extensions.Http (11.0.1), Microsoft.NET.Sdk, Microsoft.NET.Test.Sdk (17.11.1), Moq (4.20.72), MSTest.TestAdapter (3.6.1), MSTest.TestFramework (3.6.1)
-
-### Community 82 - "Community 82"
-Cohesion: 0.29
-Nodes (4): LanguageComboBox, Page, SettingsPage, ComboBox
-
-### Community 83 - "Community 83"
-Cohesion: 0.25
-Nodes (8): BuildManifest, BuildDate, BuildId, ConfigurationSummary, FileSizeBytes, OutputPath, Sha256, Success
-
-### Community 84 - "Community 84"
+### Community 94 - "Control Center Build ISO"
 Cohesion: 0.25
 Nodes (6): BuildIsoViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, Page, BuildIsoPage
 
-### Community 85 - "Community 85"
+### Community 95 - "Control Center Windows Source"
 Cohesion: 0.25
 Nodes (6): WindowsSourceViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, Page, WindowsSourcePage
 
-### Community 86 - "Community 86"
+### Community 96 - "Control Center Build Config"
+Cohesion: 0.43
+Nodes (3): Page, BuildConfigurationPage, ViewModel
+
+### Community 97 - "Build Manifest"
 Cohesion: 0.25
 Nodes (8): BuildManifest, BuildDate, BuildId, ConfigurationSummary, FileSizeBytes, OutputPath, Sha256, Success
 
-### Community 87 - "Community 87"
+### Community 98 - "Welcome Build ISO"
+Cohesion: 0.25
+Nodes (6): BuildIsoViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, Page, BuildIsoPage
+
+### Community 99 - "Welcome Windows Source"
+Cohesion: 0.25
+Nodes (6): WindowsSourceViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, Page, WindowsSourcePage
+
+### Community 100 - "Windows Download Metadata"
+Cohesion: 0.29
+Nodes (6): WindowsDownloadInfo, DownloadUrl, ExpiresUtc, FileName, Sha256, SizeBytes
+
+### Community 101 - "Build Project Status"
+Cohesion: 0.29
+Nodes (7): BuildProjectStatus, BuildCompleted, BuildFailed, BuildInProgress, Configured, NotConfigured, ReadyToBuild
+
+### Community 102 - "System Drive Info"
 Cohesion: 0.29
 Nodes (6): DriveInfoModel, FreeBytes, Model, Name, TotalBytes, UsagePercent
 
-### Community 88 - "Community 88"
-Cohesion: 0.52
-Nodes (3): ISystemInfoService, SystemInfoService, MEMORYSTATUSEX
+### Community 103 - "Download Progress"
+Cohesion: 0.29
+Nodes (6): DownloadProgress, BytesReceived, Eta, Percent, SpeedBytesPerSec, TotalBytes
 
-### Community 89 - "Community 89"
+### Community 104 - "Build Configuration Page"
+Cohesion: 0.43
+Nodes (3): Page, BuildConfigurationPage, ViewModel
+
+### Community 105 - "Build ISO Page"
 Cohesion: 0.38
 Nodes (3): Page, BuildIsoPage, ViewModel
 
-### Community 90 - "Community 90"
+### Community 106 - "Build Project Status"
 Cohesion: 0.29
 Nodes (7): BuildProjectStatus, BuildCompleted, BuildFailed, BuildInProgress, Configured, NotConfigured, ReadyToBuild
 
-### Community 91 - "Community 91"
-Cohesion: 0.29
-Nodes (7): NovaConfiguration, HasCustomOverrides, IsApplied, LastModified, SchemaVersion, SelectedProfile, SettingOverrides
-
-### Community 92 - "Community 92"
-Cohesion: 0.29
-Nodes (7): SettingState, Applied, Configured, Default, Failed, PendingApplication, RequiresRestart
-
-### Community 93 - "Community 93"
+### Community 107 - "System Drive Info"
 Cohesion: 0.29
 Nodes (6): DriveInfoModel, FreeBytes, Model, Name, TotalBytes, UsagePercent
 
-### Community 94 - "Community 94"
-Cohesion: 0.29
-Nodes (3): NavigationGuardResult, BlockingReason, CanNavigate
-
-### Community 95 - "Community 95"
-Cohesion: 0.29
-Nodes (5): Application, App, DispatcherQueue, Window, WindowHandle
-
-### Community 96 - "Community 96"
+### Community 108 - "Build Project Status"
 Cohesion: 0.29
 Nodes (7): BuildProjectStatus, BuildCompleted, BuildFailed, BuildInProgress, Configured, NotConfigured, ReadyToBuild
 
-### Community 97 - "Community 97"
-Cohesion: 0.29
-Nodes (7): NovaConfiguration, HasCustomOverrides, IsApplied, LastModified, SchemaVersion, SelectedProfile, SettingOverrides
+### Community 109 - "Build Configuration Page"
+Cohesion: 0.43
+Nodes (3): Page, BuildConfigurationPage, ViewModel
 
-### Community 98 - "Community 98"
-Cohesion: 0.29
-Nodes (7): SettingState, Applied, Configured, Default, Failed, PendingApplication, RequiresRestart
-
-### Community 99 - "Community 99"
-Cohesion: 0.29
-Nodes (6): DriveInfoModel, FreeBytes, Model, Name, TotalBytes, UsagePercent
-
-### Community 100 - "Community 100"
-Cohesion: 0.52
-Nodes (3): ISystemInfoService, SystemInfoService, MEMORYSTATUSEX
-
-### Community 101 - "Community 101"
+### Community 110 - "Build Wizard Steps"
 Cohesion: 0.33
-Nodes (3): Page, DashboardPage, ViewModel
+Nodes (5): WizardStep, BuildIso, Completion, SystemConfiguration, WindowsSource
 
-### Community 102 - "Community 102"
+### Community 112 - "Branding Scale Transform"
 Cohesion: 0.33
-Nodes (5): AppTitleBar, RootFrame, Window, Frame, TitleBar
+Nodes (6): PressScale, BrandingLeftScale, BrandingRightScale, ScaleTransform, PressScale, PressScale
 
-### Community 103 - "Community 103"
+### Community 113 - "Delayed Build Step"
+Cohesion: 0.33
+Nodes (5): DelayedBuildStep, Description, DisplayName, Name, Order
+
+### Community 114 - "Failing Build Step"
+Cohesion: 0.33
+Nodes (5): FailingBuildStep, Description, DisplayName, Name, Order
+
+### Community 115 - "Navigation Guard Result"
 Cohesion: 0.33
 Nodes (3): NavigationGuardResult, BlockingReason, CanNavigate
 
-### Community 104 - "Community 104"
-Cohesion: 0.33
-Nodes (5): AppTitleBar, RootFrame, Window, Frame, TitleBar
-
-### Community 105 - "Community 105"
-Cohesion: 0.40
-Nodes (3): Page, DashboardPage, ViewModel
-
-### Community 106 - "Community 106"
+### Community 117 - "Navigation Guard Result"
 Cohesion: 0.33
 Nodes (3): NavigationGuardResult, BlockingReason, CanNavigate
 
-### Community 107 - "Community 107"
-Cohesion: 0.33
-Nodes (5): BuildIsoViewModel, Get, ResetConfigurationCommand, SelectProfileCommand, Page
+### Community 120 - "Profile Definition"
+Cohesion: 0.40
+Nodes (5): ProfileDefinition, Name, Profile, Purpose, SettingKeys
 
-### Community 108 - "Community 108"
+### Community 121 - "Checklist Item"
 Cohesion: 0.40
 Nodes (5): ChecklistItem, Description, DescriptionKey, Title, TitleKey
 
-### Community 109 - "Community 109"
+### Community 122 - "Profile Definition"
 Cohesion: 0.40
-Nodes (5): ChecklistItem, Description, DescriptionKey, Title, TitleKey
+Nodes (5): ProfileDefinition, Name, Profile, Purpose, SettingKeys
 
-### Community 111 - "Community 111"
-Cohesion: 0.67
-Nodes (3): OutputOptions, OutputDirectory, OutputFileName
+### Community 124 - "Scrollable Content"
+Cohesion: 0.50
+Nodes (4): ContentElement, ScrollViewer, ContentElement, ContentElement
+
+### Community 125 - "Content Presenter"
+Cohesion: 0.50
+Nodes (4): ContentPresenter, ContentPresenter, ContentPresenter, ContentPresenter
 
 ## Knowledge Gaps
-- **755 isolated node(s):** `net10.0`, `Microsoft.NET.Test.Sdk (17.11.1)`, `MSTest.TestAdapter (3.6.1)`, `MSTest.TestFramework (3.6.1)`, `Microsoft.Extensions.Http (11.0.1)` (+750 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 872 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **912 isolated node(s):** `TrustedHash`, `PinnedVersion`, `PowerShellPath`, `ScriptPath`, `SourceCommit` (+907 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 1042 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `DashboardViewModel` connect `Community 6` to `Community 2`, `Community 100`, `Community 101`, `Community 70`, `Community 71`, `Community 72`, `Community 109`, `Community 16`, `Community 17`, `Community 19`, `Community 23`, `Community 22`, `Community 54`, `Community 58`, `Community 59`, `Community 62`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+- **Why does `DashboardViewModel` connect `Dashboard View Model` to `FIDO Integrity Verification`, `Settings & Checklist`, `Dashboard & Branding UI`, `Project Management`, `Activity & Welcome Phases`, `Build Project Model`, `Tests & ViewModels`, `System Info Service`, `Build Wizard Page`, `System Info & Downloads`, `Navigation & Dashboard`, `Build Config & Source Info`, `Configuration Service`, `Builder Project Status`, `Navigation & Project Services`, `Host System Info`?**
+  _High betweenness centrality (0.135) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `DashboardViewModel` (e.g. with `DeleteProjectCommand` and `Get`) actually correct?**
   _`DashboardViewModel` has 6 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `net10.0`, `Microsoft.NET.Test.Sdk (17.11.1)`, `MSTest.TestAdapter (3.6.1)` to the rest of the system?**
-  _755 weakly-connected nodes found - possible missing edges._
-- **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.05291970802919708 - nodes in this community are weakly interconnected._
-- **Why does `DashboardViewModel` connect `Community 5` to `Community 2`, `Community 68`, `Community 69`, `Community 40`, `Community 105`, `Community 11`, `Community 76`, `Community 108`, `Community 46`, `Community 15`, `Community 23`, `Community 56`, `Community 25`, `Community 29`, `Community 62`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+- **What connects `TrustedHash`, `PinnedVersion`, `PowerShellPath` to the rest of the system?**
+  _912 weakly-connected nodes found - possible missing edges._
+- **Should `FIDO Integrity Verification` be split into smaller, more focused modules?**
+  _Cohesion score 0.055622188905547224 - nodes in this community are weakly interconnected._
+- **Why does `Page` connect `Dashboard & Branding UI` to `Branding Scale Transform`, `Navigation & Dashboard`, `Visual State Groups`, `Dashboard View Model`?**
+  _High betweenness centrality (0.105) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `DashboardViewModel` (e.g. with `DeleteProjectCommand` and `Get`) actually correct?**
   _`DashboardViewModel` has 6 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.05224963715529753 - nodes in this community are weakly interconnected._
+- **Should `Dashboard & Branding UI` be split into smaller, more focused modules?**
+  _Cohesion score 0.05028248587570622 - nodes in this community are weakly interconnected._
