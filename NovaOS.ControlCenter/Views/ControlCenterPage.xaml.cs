@@ -23,5 +23,3 @@ public sealed partial class ControlCenterPage : Page
         };
     }
 }
-EOF
-echo done

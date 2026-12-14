@@ -118,5 +118,3 @@ public sealed class SystemMonitorService : ISystemMonitorService
         catch { return ""; }
     }
 }
-EOF
-echo done

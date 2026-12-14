@@ -141,5 +141,3 @@ public partial class ControlCenterViewModel : ObservableObject
         }
     }
 }
-EOF
-echo done
