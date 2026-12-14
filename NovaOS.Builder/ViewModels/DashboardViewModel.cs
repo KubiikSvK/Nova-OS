@@ -124,14 +124,14 @@ public partial class DashboardViewModel : ObservableObject
         _systemInfoService = systemInfoService;
         _loc = loc;
         _projectService.CurrentChanged += (_, _) => Refresh();
-        RefreshSystemInfo();
+        RefreshSystemInfoAsync().ConfigureAwait(false);
         Refresh();
         InitChecklist();
     }
 
-    private void RefreshSystemInfo()
+    private async Task RefreshSystemInfoAsync()
     {
-        HostSystem = _systemInfoService.GetHostSystemInfo();
+        HostSystem = await _systemInfoService.GetHostSystemInfoAsync();
         OnPropertyChanged(nameof(CpuDisplay));
         OnPropertyChanged(nameof(CpuUsageDisplay));
         OnPropertyChanged(nameof(RamTotalDisplay));
@@ -146,6 +146,7 @@ public partial class DashboardViewModel : ObservableObject
         OnPropertyChanged(nameof(FirewallDisplay));
         OnPropertyChanged(nameof(MotherboardDisplay));
         OnPropertyChanged(nameof(FirmwareDisplay));
+        OnPropertyChanged(nameof(HostSystem));
     }
 
     private void InitChecklist()

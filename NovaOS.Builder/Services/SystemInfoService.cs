@@ -1,11 +1,16 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 using NovaOS.Builder.Models;
 
 namespace NovaOS.Builder.Services;
 
 public class SystemInfoService : ISystemInfoService
 {
+    private HostSystemInfo? _cachedInfo;
+    private DateTime _lastHardwareRefresh = DateTime.MinValue;
+    private static readonly TimeSpan HardwareCacheDuration = TimeSpan.FromHours(1);
+
     [StructLayout(LayoutKind.Sequential)]
     private class MEMORYSTATUSEX
     {
@@ -25,7 +30,16 @@ public class SystemInfoService : ISystemInfoService
 
     public HostSystemInfo GetHostSystemInfo()
     {
-        var info = new HostSystemInfo();
+        return GetHostSystemInfoInternal();
+    }
+
+    public Task<HostSystemInfo> GetHostSystemInfoAsync()
+    {
+        return Task.Run(GetHostSystemInfoInternal);
+    }
+
+    private HostSystemInfo GetHostSystemInfoInternal()
+    {
 
         // OS
         info.Architecture = RuntimeInformation.ProcessArchitecture.ToString();
@@ -75,25 +89,107 @@ public class SystemInfoService : ISystemInfoService
         // Logical processors
         info.LogicalProcessors = Environment.ProcessorCount;
 
-        // Physical cores + CPU usage via PowerShell (one invocation)
+        // Combined PowerShell Query for Performance
         try
         {
-            var cpuInfo = RunPowerShell("Get-CimInstance Win32_Processor | Select-Object -ExpandProperty NumberOfCores | Measure-Object -Sum | Select-Object -ExpandProperty Sum");
-            if (int.TryParse(cpuInfo.Trim(), out var cores) && cores > 0) info.PhysicalCores = cores;
-            else info.PhysicalCores = info.LogicalProcessors;
-        }
-        catch { info.PhysicalCores = info.LogicalProcessors; }
+            // We use LoadPercentage from Win32_Processor which is instant,
+            // instead of Get-Counter which requires a sample interval.
+            var script = @"
+$ErrorActionPreference = 'SilentlyContinue'
+$proc = Get-CimInstance Win32_Processor
+$gpus = Get-CimInstance Win32_VideoController
+$bb = Get-CimInstance Win32_BaseBoard
+$bios = Get-CimInstance Win32_BIOS
+$tpm = Get-Tpm
+$mp = Get-MpComputerStatus
+$fw = Get-NetFirewallProfile -Profile Domain,Public,Private | Where-Object { $_.Enabled -eq $false }
 
-        // CPU usage via PowerShell (no extra dependency)
-        try
-        {
-            var cpuUsage = RunPowerShell("(Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 1 -MaxSamples 1).CounterSamples.CookedValue");
-            if (double.TryParse(cpuUsage.Trim(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var u))
-                info.CpuUsagePercent = Math.Round(Math.Clamp(u, 0, 100), 1);
-            else
-                info.CpuUsagePercent = 0;
+$result = @{
+    Cores = ($proc | Measure-Object -Property NumberOfCores -Sum).Sum
+    CpuUsage = ($proc | Measure-Object -Property LoadPercentage -Average).Average
+    GpuNames = @($gpus | Select-Object -ExpandProperty Name)
+    GpuVram = @($gpus | Select-Object -ExpandProperty AdapterRAM)
+    MbMfg = $bb.Manufacturer
+    MbModel = $bb.Product
+    BiosMfg = $bios.Manufacturer
+    BiosVer = $bios.SMBIOSBIOSVersion
+    TpmPresent = $tpm.TpmPresent
+    TpmVer = $tpm.ManufacturerVersion
+    Defender = $mp.AntivirusEnabled
+    FirewallDisabledCount = ($fw | Measure-Object).Count
+}
+$result | ConvertTo-Json -Compress
+";
+            var json = RunPowerShell(script);
+            if (!string.IsNullOrWhiteSpace(json))
+            {
+                using var doc = JsonDocument.Parse(json);
+                var root = doc.RootElement;
+
+                if (root.TryGetProperty("Cores", out var coresProp) && coresProp.TryGetInt32(out var cores) && cores > 0)
+                    info.PhysicalCores = cores;
+                else
+                    info.PhysicalCores = info.LogicalProcessors;
+
+                if (root.TryGetProperty("CpuUsage", out var usageProp) && usageProp.TryGetDouble(out var usage))
+                    info.CpuUsagePercent = Math.Round(Math.Clamp(usage, 0, 100), 1);
+
+                if (root.TryGetProperty("GpuNames", out var gpusProp))
+                {
+                    if (gpusProp.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (var item in gpusProp.EnumerateArray())
+                        {
+                            var name = item.GetString();
+                            if (!string.IsNullOrEmpty(name)) info.GpuModels.Add(name);
+                        }
+                    }
+                    else if (gpusProp.ValueKind == JsonValueKind.String)
+                    {
+                        var name = gpusProp.GetString();
+                        if (!string.IsNullOrEmpty(name)) info.GpuModels.Add(name);
+                    }
+                }
+
+                if (root.TryGetProperty("GpuVram", out var vramProp))
+                {
+                    if (vramProp.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (var item in vramProp.EnumerateArray())
+                        {
+                            if (item.ValueKind == JsonValueKind.Number && item.TryGetInt64(out var v)) info.GpuVramBytes.Add(v);
+                            else if (item.ValueKind == JsonValueKind.String && long.TryParse(item.GetString(), out var vs)) info.GpuVramBytes.Add(vs);
+                        }
+                    }
+                    else if (vramProp.ValueKind == JsonValueKind.Number && vramProp.TryGetInt64(out var v))
+                    {
+                        info.GpuVramBytes.Add(v);
+                    }
+                }
+
+                if (root.TryGetProperty("MbMfg", out var mbMfgProp)) info.MotherboardManufacturer = mbMfgProp.GetString() ?? "Unavailable";
+                if (root.TryGetProperty("MbModel", out var mbModelProp)) info.MotherboardModel = mbModelProp.GetString() ?? "Unavailable";
+                if (root.TryGetProperty("BiosMfg", out var biosMfgProp)) info.BiosManufacturer = biosMfgProp.GetString() ?? "Unavailable";
+                if (root.TryGetProperty("BiosVer", out var biosVerProp)) info.BiosVersion = biosVerProp.GetString() ?? "Unavailable";
+
+                if (root.TryGetProperty("TpmPresent", out var tpmPProp)) info.TpmPresent = tpmPProp.GetBoolean();
+                if (root.TryGetProperty("TpmVer", out var tpmVProp)) info.TpmVersion = tpmVProp.GetString() ?? "Unavailable";
+                info.TpmStatus = info.TpmPresent ? "Present" : "Not present";
+
+                if (root.TryGetProperty("Defender", out var defProp)) info.DefenderStatus = (defProp.ValueKind == JsonValueKind.True || (defProp.ValueKind == JsonValueKind.String && defProp.GetString() == "True")) ? "Enabled" : "Disabled";
+                if (root.TryGetProperty("FirewallDisabledCount", out var fwProp) && fwProp.TryGetInt32(out var fwCount)) info.FirewallStatus = fwCount == 0 ? "Enabled" : "Disabled";
+            }
         }
-        catch { info.CpuUsagePercent = 0; }
+        catch
+        {
+            info.PhysicalCores = info.LogicalProcessors;
+            info.MotherboardManufacturer = info.MotherboardModel = info.BiosManufacturer = info.BiosVersion = "Unavailable";
+            info.TpmPresent = false; info.TpmVersion = "Unavailable"; info.TpmStatus = "Unavailable";
+            info.DefenderStatus = info.FirewallStatus = "Unavailable";
+        }
+
+        if (info.GpuModels.Count == 0) info.GpuModels.Add("Unavailable");
+        while (info.GpuVramBytes.Count < info.GpuModels.Count) info.GpuVramBytes.Add(0);
 
         // RAM via GlobalMemoryStatusEx
         try
@@ -106,14 +202,8 @@ public class SystemInfoService : ISystemInfoService
                 info.UsedRamBytes = Math.Max(0, info.TotalRamBytes - info.AvailableRamBytes);
                 info.RamUsagePercent = info.TotalRamBytes > 0 ? Math.Round((double)info.UsedRamBytes / info.TotalRamBytes * 100, 1) : 0;
             }
-            else
-            {
-                info.TotalRamBytes = 0;
-                info.AvailableRamBytes = 0;
-                info.UsedRamBytes = 0;
-            }
         }
-        catch { info.TotalRamBytes = info.AvailableRamBytes = info.UsedRamBytes = 0; }
+        catch { }
 
         // Drives
         try
@@ -133,120 +223,23 @@ public class SystemInfoService : ISystemInfoService
         }
         catch { }
 
-        // GPU
-        try
-        {
-            var gpuNames = RunPowerShell("Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name");
-            foreach (var line in gpuNames.Split('\n', StringSplitOptions.RemoveEmptyEntries))
-            {
-                var name = line.Trim();
-                if (!string.IsNullOrEmpty(name) && !info.GpuModels.Contains(name)) info.GpuModels.Add(name);
-            }
-            var vram = RunPowerShell("Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty AdapterRAM");
-            var vramLines = vram.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-            // Pair by index best-effort
-            int idx = 0;
-            foreach (var line in vramLines)
-            {
-                if (long.TryParse(line.Trim(), out var bytes) && bytes > 0)
-                {
-                    if (idx < info.GpuVramBytes.Count) info.GpuVramBytes[idx] = bytes;
-                    else
-                    {
-                        // ensure list sized
-                        while (info.GpuVramBytes.Count < idx) info.GpuVramBytes.Add(0);
-                        info.GpuVramBytes.Add(bytes);
-                    }
-                }
-                idx++;
-            }
-        }
-        catch { }
-        if (info.GpuModels.Count == 0) info.GpuModels.Add("Unavailable");
-        while (info.GpuVramBytes.Count < info.GpuModels.Count) info.GpuVramBytes.Add(0);
-
-        // Motherboard / BIOS
-        try
-        {
-            var mbMfg = RunPowerShell("(Get-CimInstance Win32_BaseBoard).Manufacturer").Trim();
-            var mbModel = RunPowerShell("(Get-CimInstance Win32_BaseBoard).Product").Trim();
-            info.MotherboardManufacturer = string.IsNullOrEmpty(mbMfg) ? "Unavailable" : mbMfg;
-            info.MotherboardModel = string.IsNullOrEmpty(mbModel) ? "Unavailable" : mbModel;
-        }
-        catch { info.MotherboardManufacturer = info.MotherboardModel = "Unavailable"; }
-
-        try
-        {
-            var biosMfg = RunPowerShell("(Get-CimInstance Win32_BIOS).Manufacturer").Trim();
-            var biosVer = RunPowerShell("(Get-CimInstance Win32_BIOS).SMBIOSBIOSVersion").Trim();
-            info.BiosManufacturer = string.IsNullOrEmpty(biosMfg) ? "Unavailable" : biosMfg;
-            info.BiosVersion = string.IsNullOrEmpty(biosVer) ? "Unavailable" : biosVer;
-        }
-        catch { info.BiosManufacturer = info.BiosVersion = "Unavailable"; }
-
-        // Firmware mode
+        // Firmware mode & Secure Boot
         try
         {
             using var sbKey = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\SecureBoot\State");
             if (sbKey != null)
             {
                 info.FirmwareMode = "UEFI";
+                var val = sbKey.GetValue("UEFISecureBootEnabled");
+                if (val != null) info.SecureBootEnabled = Convert.ToInt32(val) == 1;
             }
             else
             {
-                // fallback check
                 var fw = Environment.GetEnvironmentVariable("firmware_type");
                 info.FirmwareMode = string.Equals(fw, "UEFI", StringComparison.OrdinalIgnoreCase) ? "UEFI" : "Legacy";
             }
         }
         catch { info.FirmwareMode = "Unavailable"; }
-
-        // Secure Boot
-        try
-        {
-            using var sbKey = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\SecureBoot\State");
-            if (sbKey != null)
-            {
-                var val = sbKey.GetValue("UEFISecureBootEnabled");
-                if (val != null) info.SecureBootEnabled = Convert.ToInt32(val) == 1;
-            }
-        }
-        catch { }
-
-        // TPM
-        try
-        {
-            var tpmOut = RunPowerShell("Get-Tpm | Select-Object -ExpandProperty TpmPresent");
-            info.TpmPresent = tpmOut.Trim().Equals("True", StringComparison.OrdinalIgnoreCase);
-            if (info.TpmPresent)
-            {
-                var ver = RunPowerShell("Get-Tpm | Select-Object -ExpandProperty ManufacturerVersion");
-                info.TpmVersion = string.IsNullOrWhiteSpace(ver) ? "Unavailable" : ver.Trim();
-                info.TpmStatus = "Present";
-            }
-            else
-            {
-                info.TpmVersion = "Unavailable";
-                info.TpmStatus = "Not present";
-            }
-        }
-        catch { info.TpmPresent = false; info.TpmVersion = "Unavailable"; info.TpmStatus = "Unavailable"; }
-
-        // Defender
-        try
-        {
-            var def = RunPowerShell("Get-MpComputerStatus | Select-Object -ExpandProperty AntivirusEnabled");
-            info.DefenderStatus = def.Trim().Equals("True", StringComparison.OrdinalIgnoreCase) ? "Enabled" : "Disabled";
-        }
-        catch { info.DefenderStatus = "Unavailable"; }
-
-        // Firewall
-        try
-        {
-            var fw = RunPowerShell("(Get-NetFirewallProfile -Profile Domain,Public,Private | Where-Object { $_.Enabled -eq $false } | Measure-Object).Count");
-            info.FirewallStatus = fw.Trim() == "0" ? "Enabled" : "Disabled";
-        }
-        catch { info.FirewallStatus = "Unavailable"; }
 
         return info;
     }
