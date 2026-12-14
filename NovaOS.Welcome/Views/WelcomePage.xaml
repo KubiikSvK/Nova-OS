@@ -1,0 +1,59 @@
+<Page x:Class="NovaOS.Welcome.Views.WelcomePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:vm="using:NovaOS.Welcome.ViewModels.Welcome"
+    xmlns:converters="using:NovaOS.Welcome.Converters" mc:Ignorable="d">
+  <Page.Resources>
+    <converters:PhaseVisibilityConverter x:Key="PhaseVisibility" />
+  </Page.Resources>
+  <Grid RequestedTheme="Dark" Background="{StaticResource GraphiteBlackBrush}">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Grid.Row="0" Padding="32,24"><StackPanel Spacing="4"><TextBlock Text="NØVA OS" FontSize="22" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}"/><TextBlock Text="Welcome Setup" FontSize="13" Foreground="{StaticResource SilverMainBrush}"/></StackPanel></Border>
+    <ScrollViewer Grid.Row="1" Padding="40,24"><StackPanel Spacing="16" MaxWidth="900" HorizontalAlignment="Center">
+      <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=Introduction, Mode=OneWay}">
+        <TextBlock Text="Welcome to NØVA OS" FontSize="28" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}"/>
+        <TextBlock Text="NØVA OS rebrands and refines Windows for a cleaner, faster experience." TextWrapping="Wrap" FontSize="14" Foreground="{StaticResource SilverMainBrush}"/>
+        <TextBlock Text="• Modern cohesive design" FontSize="13" Foreground="{StaticResource SilverMainBrush}"/>
+        <TextBlock Text="• Curated essential apps" FontSize="13" Foreground="{StaticResource SilverMainBrush}"/>
+        <TextBlock Text="• Performance &amp; privacy tweaks" FontSize="13" Foreground="{StaticResource SilverMainBrush}"/>
+        <TextBlock Text="Disclaimer: based on Windows; Microsoft trademarks belong to Microsoft." FontSize="12" Foreground="#888888"/>
+      </StackPanel>
+      <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=WindowsUpdate, Mode=OneWay}">
+        <TextBlock Text="Windows Update" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}"/>
+        <ProgressBar Value="{x:Bind ViewModel.Progress, Mode=OneWay}" Maximum="100" Height="8"/>
+        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SilverMainBrush}" TextWrapping="Wrap"/>
+        <TextBlock Text="{x:Bind ViewModel.RebootMessage, Mode=OneWay}" FontSize="13" Foreground="#FFB86C" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.NeedsReboot, Mode=OneWay}"/>
+      </StackPanel>
+      <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=Drivers, Mode=OneWay}">
+        <TextBlock Text="Drivers" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}"/>
+        <ProgressBar Value="{x:Bind ViewModel.Progress, Mode=OneWay}" Maximum="100" Height="8"/>
+        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SilverMainBrush}" TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=AppSelection, Mode=OneWay}">
+        <TextBlock Text="Select Applications" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}"/>
+        <StackPanel Orientation="Horizontal" Spacing="8"><Button Content="Select All" Click="SelectAll_Click"/><Button Content="Select None" Click="SelectNone_Click"/></StackPanel>
+        <ScrollViewer Height="400" BorderBrush="{StaticResource SilverMainBrush}" BorderThickness="1" CornerRadius="8">
+          <ItemsControl ItemsSource="{x:Bind ViewModel.AvailableApps, Mode=OneWay}">
+            <ItemsControl.ItemTemplate><DataTemplate x:DataType="vm:PopularApp"><CheckBox Content="{x:Bind Name}" Margin="8,4"/></DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SilverMainBrush}"/>
+      </StackPanel>
+      <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=Installation, Mode=OneWay}">
+        <TextBlock Text="Installing Applications" FontSize="24" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}"/>
+        <ProgressBar Value="{x:Bind ViewModel.Progress, Mode=OneWay}" Maximum="100" Height="8"/>
+        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SilverMainBrush}" TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=Completion, Mode=OneWay}">
+        <TextBlock Text="All Done!" FontSize="28" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}"/>
+        <TextBlock Text="Setup complete. Tweaks applied. Welcome app will uninstall itself." TextWrapping="Wrap" FontSize="14" Foreground="{StaticResource SilverMainBrush}"/>
+        <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SilverMainBrush}" TextWrapping="Wrap"/>
+      </StackPanel>
+    </StackPanel></ScrollViewer>
+    <Border Grid.Row="2" Padding="32,16"><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+      <Button Content="Skip" Command="{x:Bind ViewModel.SkipPhaseCommand, Mode=OneWay}"/>
+      <Button Content="Get Started" Command="{x:Bind ViewModel.RunWindowsUpdateCommand, Mode=OneWay}" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=Introduction, Mode=OneWay}"/>
+      <Button Content="Run Windows Update" Command="{x:Bind ViewModel.RunWindowsUpdateCommand, Mode=OneWay}" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=WindowsUpdate, Mode=OneWay}"/>
+      <Button Content="Run Driver Detection" Command="{x:Bind ViewModel.RunDriverDetectionAsyncCommand, Mode=OneWay}" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=Drivers, Mode=OneWay}"/>
+      <Button Content="Install Selected Apps" Command="{x:Bind ViewModel.InstallSelectedAppsCommand, Mode=OneWay}" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=AppSelection, Mode=OneWay}"/>
+      <Button Content="Finish" Command="{x:Bind ViewModel.FinishCommand, Mode=OneWay}" Visibility="{x:Bind ViewModel.CurrentPhase, Converter={StaticResource PhaseVisibility}, ConverterParameter=Completion, Mode=OneWay}"/>
+    </StackPanel></Border>
+  </Grid>
+</Page>

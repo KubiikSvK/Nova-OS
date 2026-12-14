@@ -48,7 +48,9 @@ public class BuildProject
     public WindowsSourceSelection Source { get; set; } = new();
     public NovaConfiguration Configuration { get; set; } = new();
     public OutputOptions Output { get; set; } = new();
+    public BrandingOptions Branding { get; set; } = new();
     public WizardStep CurrentStep { get; set; } = WizardStep.WindowsSource;
     public BuildProjectStatus Status { get; set; } = BuildProjectStatus.NotConfigured;
     public List<BuildManifest> History { get; set; } = new();
 }
+

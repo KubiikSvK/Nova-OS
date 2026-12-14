@@ -48,7 +48,7 @@ public partial class App : Application
     /// Invoked when the application is launched.
     /// </summary>
     /// <param name="args">Details about the launch request and process.</param>
-    protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
+    protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
         // Restore persisted language preference, or detect from OS on first launch.
         try
@@ -83,6 +83,15 @@ public partial class App : Application
         catch
         {
             // Swallow: configuration failure must never prevent app launch.
+        }
+
+        // One-time run: if already completed, exit immediately
+        var welcomeService = NovaOS.Welcome.ViewModelLocator.GetService<NovaOS.Welcome.Services.IWelcomeService>();
+        if (!await welcomeService.IsFirstRunAsync())
+        {
+            // Already completed — exit
+            Environment.Exit(0);
+            return;
         }
 
         Window = new MainWindow();

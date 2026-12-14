@@ -16,6 +16,14 @@ public sealed partial class DashboardPage : Page
         ViewModel = ViewModelLocator.GetService<DashboardViewModel>();
         _navigationService = ViewModelLocator.GetService<INavigationService>();
         DataContext = ViewModel;
+        Loaded += OnLoaded;
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        // Trigger entrance animations for the branding banner
+        VisualStateManager.GoToState(this, "Loaded", true);
+        Loaded -= OnLoaded;
     }
 
     private void StartConfiguration_Click(object sender, RoutedEventArgs e)

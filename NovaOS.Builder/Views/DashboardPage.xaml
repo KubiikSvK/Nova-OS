@@ -10,16 +10,171 @@
     <ScrollViewer Padding="36,24,36,36">
         <StackPanel Spacing="24" MaxWidth="1200" HorizontalAlignment="Stretch">
 
-            <!-- Hero Banner -->
-            <Border Style="{StaticResource NovaCardStyle}" Padding="28,24">
-                <StackPanel Spacing="6">
-                    <TextBlock x:Uid="DashboardHeroTitle" Text="NØVA OS" FontSize="26" FontWeight="Bold" Foreground="{StaticResource SilverBrightBrush}" CharacterSpacing="50" />
-                    <TextBlock Text="{x:Bind ViewModel.Tagline, Mode=OneWay}" FontSize="15" Foreground="{StaticResource SilverMainBrush}" />
-                    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,12,0,0">
-                        <Button x:Uid="ActionStartConfiguration" Content="Start Configuration" Click="StartConfiguration_Click" />
-                        <Button x:Uid="ActionRefreshSystem" Content="Refresh System" Command="{x:Bind ViewModel.RefreshSystemCommand, Mode=OneWay}" />
+            <!-- Branding Banner – Prominent NØVA OS identity with animation placeholders -->
+            <Border Style="{StaticResource NovaCardStyle}" Padding="40,36" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Top row: Lottie/XAML animation placeholder (left) + Branding (center) -->
+                    <Grid Grid.Row="0" ColumnSpacing="24" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left animation placeholder -->
+                        <Border x:Name="BrandingAnimationLeft"
+                                Grid.Column="0"
+                                Width="80" Height="80"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Background="{StaticResource CosmicPurpleBrush}"
+                                CornerRadius="{StaticResource RadiusFull}"
+                                Opacity="0.3"
+                                Visibility="Visible"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="BrandingLeftScale" ScaleX="0.8" ScaleY="0.8" CenterX="40" CenterY="40" />
+                            </Border.RenderTransform>
+                            <!-- Placeholder for Lottie animation: ms-appx:///Assets/Animations/nova-logo.json -->
+                            <TextBlock Text="⚡" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource AccentVioletBrightBrush}" Opacity="0.6" />
+                        </Border>
+
+                        <!-- Center branding -->
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center" Spacing="6">
+                            <TextBlock x:Name="BrandingTitle" x:Uid="DashboardHeroTitle" Text="NØVA OS"
+                                       FontSize="48" FontWeight="Bold"
+                                       Foreground="{StaticResource SilverBrightBrush}"
+                                       CharacterSpacing="100"
+                                       HorizontalAlignment="Center"
+                                       Opacity="0"
+                                       RenderTransformOrigin="0.5,0.5">
+                                <TextBlock.RenderTransform>
+                                    <TranslateTransform X="0" Y="20" />
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+                            <TextBlock x:Name="BrandingTagline" x:Uid="DashboardTagline" Text="Your setup. Your experience."
+                                       FontSize="20"
+                                       Foreground="{StaticResource AccentVioletBrightBrush}"
+                                       FontWeight="Medium"
+                                       CharacterSpacing="50"
+                                       HorizontalAlignment="Center"
+                                       Opacity="0"
+                                       RenderTransformOrigin="0.5,0.5">
+                                <TextBlock.RenderTransform>
+                                    <TranslateTransform X="0" Y="20" />
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <!-- Right animation placeholder -->
+                        <Border x:Name="BrandingAnimationRight"
+                                Grid.Column="2"
+                                Width="80" Height="80"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Background="{StaticResource CosmicPurpleBrush}"
+                                CornerRadius="{StaticResource RadiusFull}"
+                                Opacity="0.3"
+                                Visibility="Visible"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="BrandingRightScale" ScaleX="0.8" ScaleY="0.8" CenterX="40" CenterY="40" />
+                            </Border.RenderTransform>
+                            <!-- Placeholder for Lottie animation: ms-appx:///Assets/Animations/nova-logo.json -->
+                            <TextBlock Text="⚡" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource AccentVioletBrightBrush}" Opacity="0.6" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Subtitle / intro text -->
+                    <TextBlock x:Name="BrandingIntro" x:Uid="DashboardIntro" Text="Clean Windows foundation customized for peak responsiveness, zero clutter, and uncompromising reliability."
+                               Grid.Row="1"
+                               FontSize="15"
+                               Foreground="{StaticResource SilverMutedBrush}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               MaxWidth="900"
+                               Margin="0,0,0,16"
+                               Opacity="0" />
+
+                    <!-- Quick action buttons -->
+                    <StackPanel x:Name="BrandingButtons" x:Uid="QuickActions" Grid.Row="2" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                Opacity="0" RenderTransformOrigin="0.5,0.5">
+                        <StackPanel.RenderTransform>
+                            <TranslateTransform X="0" Y="16" />
+                        </StackPanel.RenderTransform>
+                        <Button x:Uid="ActionStartConfiguration" Content="Start Configuration"
+                                Style="{StaticResource NovaPrimaryButtonStyle}"
+                                Click="StartConfiguration_Click" />
+                        <Button x:Uid="ActionRefreshSystem" Content="Refresh System"
+                                Style="{StaticResource NovaSecondaryButtonStyle}"
+                                Command="{x:Bind ViewModel.RefreshSystemCommand, Mode=OneWay}" />
                     </StackPanel>
-                </StackPanel>
+
+                    <!-- Entrance animations for branding banner -->
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="EntranceStates">
+                            <VisualState x:Name="Loaded">
+                                <Storyboard>
+                                    <!-- Title fade/slide in -->
+                                    <DoubleAnimation Storyboard.TargetName="BrandingTitle"
+                                                     Storyboard.TargetProperty="Opacity"
+                                                     From="0" To="1" Duration="0:0:0.6"
+                                                     EasingFunction="{StaticResource EaseOutExpo}" BeginTime="0:0:0.1" />
+                                    <DoubleAnimation Storyboard.TargetName="BrandingTitle"
+                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                     From="20" To="0" Duration="0:0:0.6"
+                                                     EasingFunction="{StaticResource EaseOutExpo}" BeginTime="0:0:0.1" />
+                                    <!-- Tagline fade/slide in -->
+                                    <DoubleAnimation Storyboard.TargetName="BrandingTagline"
+                                                     Storyboard.TargetProperty="Opacity"
+                                                     From="0" To="1" Duration="0:0:0.6"
+                                                     EasingFunction="{StaticResource EaseOutExpo}" BeginTime="0:0:0.2" />
+                                    <DoubleAnimation Storyboard.TargetName="BrandingTagline"
+                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                     From="20" To="0" Duration="0:0:0.6"
+                                                     EasingFunction="{StaticResource EaseOutExpo}" BeginTime="0:0:0.2" />
+                                    <!-- Intro text fade in -->
+                                    <DoubleAnimation Storyboard.TargetName="BrandingIntro"
+                                                     Storyboard.TargetProperty="Opacity"
+                                                     From="0" To="1" Duration="0:0:0.5"
+                                                     EasingFunction="{StaticResource EaseOutCubic}" BeginTime="0:0:0.4" />
+                                    <!-- Buttons stagger in -->
+                                    <DoubleAnimation Storyboard.TargetName="BrandingButtons"
+                                                     Storyboard.TargetProperty="Opacity"
+                                                     From="0" To="1" Duration="0:0:0.4"
+                                                     EasingFunction="{StaticResource EaseOutCubic}" BeginTime="0:0:0.5" />
+                                    <DoubleAnimation Storyboard.TargetName="BrandingButtons"
+                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                     From="16" To="0" Duration="0:0:0.4"
+                                                     EasingFunction="{StaticResource EaseOutCubic}" BeginTime="0:0:0.5" />
+                                    <!-- Side animation placeholders pulse -->
+                                    <DoubleAnimation Storyboard.TargetName="BrandingLeftScale"
+                                                     Storyboard.TargetProperty="ScaleX"
+                                                     From="0.8" To="1.05" Duration="0:0:0.8"
+                                                     EasingFunction="{StaticResource EaseOutCubic}" BeginTime="0:0:0.3" AutoReverse="True" RepeatBehavior="3x" />
+                                    <DoubleAnimation Storyboard.TargetName="BrandingLeftScale"
+                                                     Storyboard.TargetProperty="ScaleY"
+                                                     From="0.8" To="1.05" Duration="0:0:0.8"
+                                                     EasingFunction="{StaticResource EaseOutCubic}" BeginTime="0:0:0.3" AutoReverse="True" RepeatBehavior="3x" />
+                                    <DoubleAnimation Storyboard.TargetName="BrandingRightScale"
+                                                     Storyboard.TargetProperty="ScaleX"
+                                                     From="0.8" To="1.05" Duration="0:0:0.8"
+                                                     EasingFunction="{StaticResource EaseOutCubic}" BeginTime="0:0:0.4" AutoReverse="True" RepeatBehavior="3x" />
+                                    <DoubleAnimation Storyboard.TargetName="BrandingRightScale"
+                                                     Storyboard.TargetProperty="ScaleY"
+                                                     From="0.8" To="1.05" Duration="0:0:0.8"
+                                                     EasingFunction="{StaticResource EaseOutCubic}" BeginTime="0:0:0.4" AutoReverse="True" RepeatBehavior="3x" />
+                                </Storyboard>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                </Grid>
             </Border>
 
             <!-- Host System Info -->

@@ -19,6 +19,8 @@ public static class ViewModelLocator
         services.AddSingleton<IProjectService, ProjectService>();
 services.AddSingleton<ISystemInfoService, SystemInfoService>();
 services.AddSingleton<ILocalizationService, LocalizationService>();
+services.AddSingleton<ISystemMonitorService, SystemMonitorService>();
+services.AddTransient<ControlCenterViewModel>();
 
         // ViewModels
         services.AddTransient<DashboardViewModel>();

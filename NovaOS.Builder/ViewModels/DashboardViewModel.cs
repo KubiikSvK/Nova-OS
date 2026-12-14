@@ -45,7 +45,7 @@ public partial class DashboardViewModel : ObservableObject
         ? $"{HostSystem.AvailableRamBytes / 1024.0 / 1024.0 / 1024.0:F1} GB"
         : "Unavailable";
 
-    public string GpuDisplay => HostSystem?.GpuModels?.Count > 0 && HostSystem.GpuModels[0] != "Unavailable"
+    public string GpuDisplay => HostSystem?.GpuModels?.Count > 0 && HostSystem.GpuModels[0] != "Unavailable" && HostSystem.GpuModels[0] != "Unknown"
         ? HostSystem.GpuModels[0]
         : "Unavailable";
 
@@ -59,7 +59,7 @@ public partial class DashboardViewModel : ObservableObject
         }
     }
 
-    public string BiosDisplay => !string.IsNullOrWhiteSpace(HostSystem?.BiosManufacturer) && HostSystem.BiosManufacturer != "Unavailable"
+    public string BiosDisplay => !string.IsNullOrWhiteSpace(HostSystem?.BiosManufacturer) && HostSystem.BiosManufacturer != "Unavailable" && HostSystem.BiosManufacturer != "Unknown"
         ? $"{HostSystem.BiosManufacturer} {HostSystem.BiosVersion}"
         : "Unavailable";
 
@@ -73,7 +73,7 @@ public partial class DashboardViewModel : ObservableObject
 
     public string FirewallDisplay => HostSystem?.FirewallStatus ?? "Unavailable";
 
-    public string MotherboardDisplay => !string.IsNullOrWhiteSpace(HostSystem?.MotherboardManufacturer) && HostSystem.MotherboardManufacturer != "Unavailable"
+    public string MotherboardDisplay => !string.IsNullOrWhiteSpace(HostSystem?.MotherboardManufacturer) && HostSystem.MotherboardManufacturer != "Unavailable" && HostSystem.MotherboardManufacturer != "Unknown"
         ? $"{HostSystem.MotherboardManufacturer} {HostSystem.MotherboardModel}"
         : "Unavailable";
 
@@ -124,14 +124,21 @@ public partial class DashboardViewModel : ObservableObject
         _systemInfoService = systemInfoService;
         _loc = loc;
         _projectService.CurrentChanged += (_, _) => Refresh();
-        RefreshSystemInfo();
+
+        // Initialize async - fire and forget for initial load
+        _ = InitializeAsync();
+    }
+
+    private async Task InitializeAsync()
+    {
+        await RefreshSystemInfoAsync().ConfigureAwait(false);
         Refresh();
         InitChecklist();
     }
 
-    private void RefreshSystemInfo()
+    private async Task RefreshSystemInfoAsync()
     {
-        HostSystem = _systemInfoService.GetHostSystemInfo();
+        HostSystem = await _systemInfoService.GetHostSystemInfoAsync().ConfigureAwait(false);
         OnPropertyChanged(nameof(CpuDisplay));
         OnPropertyChanged(nameof(CpuUsageDisplay));
         OnPropertyChanged(nameof(RamTotalDisplay));
@@ -219,8 +226,9 @@ public partial class DashboardViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void RefreshSystem()
+    private async Task RefreshSystemAsync()
     {
-        RefreshSystemInfo();
+        await _systemInfoService.RefreshCacheAsync().ConfigureAwait(false);
+        await RefreshSystemInfoAsync().ConfigureAwait(false);
     }
 }

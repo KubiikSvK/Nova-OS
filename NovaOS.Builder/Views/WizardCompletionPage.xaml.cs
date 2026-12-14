@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using NovaOS.Builder.Models;
 using NovaOS.Builder.Services;
+using NovaOS.Builder.ViewModels.Wizard;
 
 namespace NovaOS.Builder.Views;
 
@@ -9,11 +10,13 @@ public sealed partial class WizardCompletionPage : Page
 {
     private readonly IProjectService _projectService;
     private readonly INavigationService _navigationService;
+    private readonly WizardViewModel _wizardViewModel;
 
     public WizardCompletionPage()
     {
         _projectService = ViewModelLocator.GetService<IProjectService>();
         _navigationService = ViewModelLocator.GetService<INavigationService>();
+        _wizardViewModel = ViewModelLocator.GetService<WizardViewModel>();
         this.InitializeComponent();
         Loaded += WizardCompletionPage_Loaded;
     }
@@ -39,17 +42,8 @@ public sealed partial class WizardCompletionPage : Page
 
     private void EditConfig_Click(object sender, RoutedEventArgs e)
     {
-        // Navigate back to System Configuration step (step 2) via parent BuildWizardPage frame
-        if (Frame?.Content is BuildWizardPage wizard)
-        {
-            wizard.ShowStep(WizardStep.SystemConfiguration);
-        }
-        else
-        {
-            var navParams = new NavigationParameters();
-            navParams.Set(NavigationParameters.WizardStepKey, WizardStep.SystemConfiguration);
-            _navigationService.Navigate(NavigationRoute.BuildWizard, navParams);
-        }
+        // Navigate back to System Configuration step (step 2) via WizardViewModel
+        _ = _wizardViewModel.TryNavigateToStepAsync(WizardStep.SystemConfiguration);
     }
 
     private void NewProject_Click(object sender, RoutedEventArgs e)

@@ -2,57 +2,468 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Color Palette Definitions -->
-    <!-- Graphite Black Base -->
-    <Color x:Key="GraphiteBlackColor">#121214</Color>
-    <Color x:Key="GraphiteCardColor">#1E1E22</Color>
-    <Color x:Key="GraphiteBorderColor">#2E2E34</Color>
+    <!-- ============================================================
+         NØVA OS Design System – "Klidné místo v digitálním světě"
+         Dark, elegant graphite with subtle violet moonlight accents.
+         Font: Exo 2 (Variable)
+         ============================================================ -->
 
-    <!-- Deep Cosmic Purple -->
-    <Color x:Key="CosmicPurpleDarkColor">#151022</Color>
-    <Color x:Key="CosmicPurpleColor">#241B38</Color>
-    <Color x:Key="CosmicPurpleLightColor">#362954</Color>
+    <!-- ─── Color Palette ─────────────────────────────────────── -->
+    <!-- Graphite Base (Night Sky) -->
+    <Color x:Key="GraphiteBlackColor">#0D0D0F</Color>
+    <Color x:Key="GraphiteCardColor">#17171A</Color>
+    <Color x:Key="GraphiteCardHoverColor">#1C1C20</Color>
+    <Color x:Key="GraphiteBorderColor">#25252A</Color>
+    <Color x:Key="GraphiteBorderFocusColor">#3A3A44</Color>
 
-    <!-- Violet Accents -->
-    <Color x:Key="AccentVioletColor">#8A2BE2</Color>
-    <Color x:Key="AccentVioletBrightColor">#9D4EDD</Color>
-    <Color x:Key="AccentVioletGlowColor">#C77DFF</Color>
+    <!-- Deep Cosmic Purple (Moonlight) -->
+    <Color x:Key="CosmicPurpleDarkColor">#130D1E</Color>
+    <Color x:Key="CosmicPurpleColor">#1C132D</Color>
+    <Color x:Key="CosmicPurpleLightColor">#2A1F42</Color>
+    <Color x:Key="CosmicPurpleGlowColor">#3D2C5E</Color>
 
-    <!-- Silver & Text Colors -->
-    <Color x:Key="SilverBrightColor">#F8F9FA</Color>
-    <Color x:Key="SilverMainColor">#E0E0E0</Color>
+    <!-- Violet Accents (Moonlight Beam) - Used sparingly, never neon -->
+    <Color x:Key="AccentVioletColor">#7C3AED</Color>
+    <Color x:Key="AccentVioletBrightColor">#8B5CF6</Color>
+    <Color x:Key="AccentVioletSubtleColor">#6D28D9</Color>
+    <Color x:Key="AccentVioletGlowColor">#A78BFA</Color>
+    <Color x:Key="AccentVioletMutedColor">#5B21B6</Color>
 
-    <!-- Brushes -->
+    <!-- Silver & Text Colors (Starlight) -->
+    <Color x:Key="SilverBrightColor">#F8F8F8</Color>
+    <Color x:Key="SilverMainColor">#D4D4D8</Color>
+    <Color x:Key="SilverMutedColor">#9CA3AF</Color>
+    <Color x:Key="SilverDimColor">#6B7280</Color>
+    <Color x:Key="SilverGhostColor">#4B5563</Color>
+
+    <!-- Semantic Status Colors (Subtle) -->
+    <Color x:Key="StatusSuccessColor">#16A34A</Color>
+    <Color x:Key="StatusWarningColor">#D97706</Color>
+    <Color x:Key="StatusErrorColor">#DC2626</Color>
+    <Color x:Key="StatusInfoColor">#2563EB</Color>
+
+    <!-- ─── Solid Color Brushes ───────────────────────────────── -->
     <SolidColorBrush x:Key="GraphiteBlackBrush" Color="{StaticResource GraphiteBlackColor}" />
     <SolidColorBrush x:Key="GraphiteCardBrush" Color="{StaticResource GraphiteCardColor}" />
+    <SolidColorBrush x:Key="GraphiteCardHoverBrush" Color="{StaticResource GraphiteCardHoverColor}" />
     <SolidColorBrush x:Key="GraphiteBorderBrush" Color="{StaticResource GraphiteBorderColor}" />
+    <SolidColorBrush x:Key="GraphiteBorderFocusBrush" Color="{StaticResource GraphiteBorderFocusColor}" />
 
     <SolidColorBrush x:Key="CosmicPurpleDarkBrush" Color="{StaticResource CosmicPurpleDarkColor}" />
     <SolidColorBrush x:Key="CosmicPurpleBrush" Color="{StaticResource CosmicPurpleColor}" />
     <SolidColorBrush x:Key="CosmicPurpleLightBrush" Color="{StaticResource CosmicPurpleLightColor}" />
+    <SolidColorBrush x:Key="CosmicPurpleGlowBrush" Color="{StaticResource CosmicPurpleGlowColor}" />
 
     <SolidColorBrush x:Key="AccentVioletBrush" Color="{StaticResource AccentVioletColor}" />
     <SolidColorBrush x:Key="AccentVioletBrightBrush" Color="{StaticResource AccentVioletBrightColor}" />
+    <SolidColorBrush x:Key="AccentVioletSubtleBrush" Color="{StaticResource AccentVioletSubtleColor}" />
     <SolidColorBrush x:Key="AccentVioletGlowBrush" Color="{StaticResource AccentVioletGlowColor}" />
+    <SolidColorBrush x:Key="AccentVioletMutedBrush" Color="{StaticResource AccentVioletMutedColor}" />
 
     <SolidColorBrush x:Key="SilverBrightBrush" Color="{StaticResource SilverBrightColor}" />
     <SolidColorBrush x:Key="SilverMainBrush" Color="{StaticResource SilverMainColor}" />
+    <SolidColorBrush x:Key="SilverMutedBrush" Color="{StaticResource SilverMutedColor}" />
+    <SolidColorBrush x:Key="SilverDimBrush" Color="{StaticResource SilverDimColor}" />
+    <SolidColorBrush x:Key="SilverGhostBrush" Color="{StaticResource SilverGhostColor}" />
 
-    <!-- Card Container Style -->
+    <SolidColorBrush x:Key="StatusSuccessBrush" Color="{StaticResource StatusSuccessColor}" />
+    <SolidColorBrush x:Key="StatusWarningBrush" Color="{StaticResource StatusWarningColor}" />
+    <SolidColorBrush x:Key="StatusErrorBrush" Color="{StaticResource StatusErrorColor}" />
+    <SolidColorBrush x:Key="StatusInfoBrush" Color="{StaticResource StatusInfoColor}" />
+
+    <!-- ─── Typography – Exo 2 Variable Font ──────────────────── -->
+    <!-- Exo 2 is embedded as a variable font (wght 100..900) -->
+    <FontFamily x:Key="Exo2Font">ms-appx:///Assets/Fonts/Exo2Variable.ttf#Exo 2</FontFamily>
+
+    <!-- Semantic Text Styles -->
+    <x:Double x:Key="TextSizeXS">11</x:Double>
+    <x:Double x:Key="TextSizeSM">12</x:Double>
+    <x:Double x:Key="TextSizeBase">13</x:Double>
+    <x:Double x:Key="TextSizeMD">14</x:Double>
+    <x:Double x:Key="TextSizeLG">15</x:Double>
+    <x:Double x:Key="TextSizeXL">17</x:Double>
+    <x:Double x:Key="TextSize2XL">20</x:Double>
+    <x:Double x:Key="TextSize3XL">24</x:Double>
+    <x:Double x:Key="TextSize4XL">28</x:Double>
+    <x:Double x:Key="TextSizeDisplay">36</x:Double>
+
+    <!-- Default TextBlock styling -->
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Exo2Font}" />
+        <Setter Property="FontSize" Value="{StaticResource TextSizeBase}" />
+        <Setter Property="Foreground" Value="{StaticResource SilverMainBrush}" />
+        <Setter Property="LineHeight" Value="1.5" />
+    </Style>
+
+    <!-- ─── Spacing System ────────────────────────────────────── -->
+    <x:Double x:Key="SpaceXS">4</x:Double>
+    <x:Double x:Key="SpaceSM">8</x:Double>
+    <x:Double x:Key="SpaceMD">12</x:Double>
+    <x:Double x:Key="SpaceLG">16</x:Double>
+    <x:Double x:Key="SpaceXL">24</x:Double>
+    <x:Double x:Key="Space2XL">32</x:Double>
+    <x:Double x:Key="Space3XL">48</x:Double>
+
+    <!-- ─── Corner Radius ─────────────────────────────────────── -->
+    <x:Double x:Key="RadiusSM">4</x:Double>
+    <x:Double x:Key="RadiusMD">8</x:Double>
+    <x:Double x:Key="RadiusLG">12</x:Double>
+    <x:Double x:Key="RadiusXL">16</x:Double>
+    <x:Double x:Key="RadiusFull">9999</x:Double>
+
+    <!-- ─── Elevation / Shadow ────────────────────────────────── -->
+    <DropShadowEffect x:Key="ElevationLow" BlurRadius="8" ShadowDepth="0" Opacity="0.15" Color="Black" />
+    <DropShadowEffect x:Key="ElevationMedium" BlurRadius="20" ShadowDepth="4" Opacity="0_2" Color="Black" />
+    <DropShadowEffect x:Key="ElevationHigh" BlurRadius="40" ShadowDepth="8" Opacity="0.25" Color="Black" />
+
+    <!-- Subtle violet glow for focus/active states -->
+    <DropShadowEffect x:Key="VioletGlowSubtle" BlurRadius="16" ShadowDepth="0" Opacity="0.15" Color="{StaticResource AccentVioletColor}" />
+    <DropShadowEffect x:Key="VioletGlowMedium" BlurRadius="24" ShadowDepth="0" Opacity="0.2" Color="{StaticResource AccentVioletColor}" />
+
+    <!-- ─── Animation Durations / Easing ──────────────────────── -->
+    <x:String x:Key="DurationInstant">0:0:0.08</x:String>
+    <x:String x:Key="DurationFast">0:0:0.15</x:String>
+    <x:String x:Key="DurationNormal">0:0:0.2</x:String>
+    <x:String x:Key="DurationSlow">0:0:0.3</x:String>
+    <x:String x:Key="DurationVerySlow">0:0:0.5</x:String>
+
+    <EasingFunctionBase x:Key="EaseOutCubic">
+        <CubicEase EasingMode="EaseOut" />
+    </EasingFunctionBase>
+    <EasingFunctionBase x:Key="EaseInOutCubic">
+        <CubicEase EasingMode="EaseInOut" />
+    </EasingFunctionBase>
+    <EasingFunctionBase x:Key="EaseOutExpo">
+        <ExponentialEase EasingMode="EaseOut" Exponent="4" />
+    </EasingFunctionBase>
+
+    <!-- ─── Base Control Styles ───────────────────────────────── -->
+
+    <!-- Card Container -->
     <Style x:Key="NovaCardStyle" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource GraphiteCardBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Padding" Value="20" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+        <Setter Property="Padding" Value="{StaticResource SpaceXL}" />
+        <Setter Property="Effect" Value="{StaticResource ElevationLow}" />
     </Style>
 
-    <Style TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource Exo2Regular}" />
+    <!-- Elevated Card (for modals, dropdowns) -->
+    <Style x:Key="NovaCardElevatedStyle" TargetType="Border" BasedOn="{StaticResource NovaCardStyle}">
+        <Setter Property="Effect" Value="{StaticResource ElevationMedium}" />
+        <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderFocusBrush}" />
     </Style>
 
-    <!-- Exo 2 Typography -->
-    <FontFamily x:Key="Exo2Regular">ms-appx:///Assets/Fonts/Exo2Variable.ttf#Exo 2</FontFamily>
-    <FontFamily x:Key="Exo2Medium">ms-appx:///Assets/Fonts/Exo2Variable.ttf#Exo 2</FontFamily>
-    <FontFamily x:Key="Exo2SemiBold">ms-appx:///Assets/Fonts/Exo2Variable.ttf#Exo 2</FontFamily>
+    <!-- Button Base -->
+    <Style x:Key="NovaButtonBaseStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource Exo2Font}" />
+        <Setter Property="FontSize" Value="{StaticResource TextSizeBase}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="{StaticResource SpaceLG},{StaticResource SpaceSM}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Primary Button (Violet accent – main CTA) -->
+    <Style x:Key="NovaPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource NovaButtonBaseStyle}">
+        <Setter Property="Background" Value="{StaticResource AccentVioletBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AccentVioletBrightBrush}" />
+        <Setter Property="Effect" Value="{StaticResource VioletGlowSubtle}" />
+    </Style>
+
+    <!-- Secondary Button (Graphite card with border) -->
+    <Style x:Key="NovaSecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource NovaButtonBaseStyle}">
+        <Setter Property="Background" Value="{StaticResource GraphiteCardBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource SilverMainBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
+    </Style>
+
+    <!-- Ghost Button (Text only, subtle hover) -->
+    <Style x:Key="NovaGhostButtonStyle" TargetType="Button" BasedOn="{StaticResource NovaButtonBaseStyle}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource SilverMutedBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Padding" Value="{StaticResource SpaceMD},{StaticResource SpaceXS}" />
+    </Style>
+
+    <!-- Danger Button -->
+    <Style x:Key="NovaDangerButtonStyle" TargetType="Button" BasedOn="{StaticResource NovaButtonBaseStyle}">
+        <Setter Property="Background" Value="{StaticResource GraphiteCardBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource StatusErrorBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource StatusErrorBrush}" />
+    </Style>
+
+    <!-- Button Visual State Animations -->
+    <Style TargetType="Button" BasedOn="{StaticResource NovaButtonBaseStyle}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GraphiteCardHoverBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SilverBrightBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimation Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource DurationFast}" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource CosmicPurpleLightBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ScaleTransform x:Name="PressScale" ScaleX="0.98" ScaleY="0.98" CenterX="0.5" CenterY="0.5" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GraphiteBorderBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SilverGhostBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="BorderBrush">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AccentVioletBrightBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Unfocused" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border x:Name="FocusBorder" BorderBrush="Transparent" BorderThickness="2" CornerRadius="{TemplateBinding CornerRadius}" Visibility="Collapsed" />
+                        <ContentPresenter x:Name="ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Margin="{TemplateBinding Padding}"
+                            AutomationProperties.AccessibilityView="Raw" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- TextBox / Input Style -->
+    <Style x:Key="NovaTextBoxStyle" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource Exo2Font}" />
+        <Setter Property="FontSize" Value="{StaticResource TextSizeBase}" />
+        <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+        <Setter Property="Background" Value="{StaticResource GraphiteCardBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+        <Setter Property="Padding" Value="{StaticResource SpaceMD},{StaticResource SpaceSM}" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GraphiteBorderFocusBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Focused">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AccentVioletBrightBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="FocusGlow" Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GraphiteBorderBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GraphiteBorderBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border x:Name="BorderElement"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}" />
+                        <Border x:Name="FocusGlow"
+                            BorderBrush="{StaticResource AccentVioletGlowBrush}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Visibility="Collapsed"
+                            Opacity="0.5" />
+                        <ScrollViewer x:Name="ContentElement"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AccessibilityView="Raw"
+                            IsTabStop="False"
+                            ZoomMode="Disabled" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ComboBox Style -->
+    <Style x:Key="NovaComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{StaticResource Exo2Font}" />
+        <Setter Property="FontSize" Value="{StaticResource TextSizeBase}" />
+        <Setter Property="Foreground" Value="{StaticResource SilverBrightBrush}" />
+        <Setter Property="Background" Value="{StaticResource GraphiteCardBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource GraphiteBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- ToggleSwitch Style -->
+    <Style x:Key="NovaToggleSwitchStyle" TargetType="ToggleSwitch">
+        <Setter Property="FontFamily" Value="{StaticResource Exo2Font}" />
+        <Setter Property="Foreground" Value="{StaticResource SilverMainBrush}" />
+    </Style>
+
+    <!-- ProgressBar Style -->
+    <Style x:Key="NovaProgressBarStyle" TargetType="ProgressBar">
+        <Setter Property="Height" Value="4" />
+        <Setter Property="Foreground" Value="{StaticResource AccentVioletBrush}" />
+        <Setter Property="Background" Value="{StaticResource GraphiteBorderBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusFull}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid x:Name="Root">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Determinate" />
+                                <VisualState x:Name="Indeterminate">
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <DoubleAnimation Storyboard.TargetName="IndeterminateRoot"
+                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                            From="-100" To="100" Duration="0:0:1.5" />
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Height="{TemplateBinding Height}" />
+                        <Border x:Name="PART_Indicator"
+                            Background="{TemplateBinding Foreground}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            HorizontalAlignment="Left"
+                            Height="{TemplateBinding Height}">
+                            <Border.RenderTransform>
+                                <TranslateTransform X="0" />
+                            </Border.RenderTransform>
+                        </Border>
+                        <Grid x:Name="IndeterminateRoot" Visibility="Collapsed">
+                            <Grid.RenderTransform>
+                                <TranslateTransform X="-100" />
+                            </Grid.RenderTransform>
+                            <Border Background="{TemplateBinding Foreground}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Width="100"
+                                Height="{TemplateBinding Height}"
+                                HorizontalAlignment="Left" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- NavigationViewItem Style -->
+    <Style x:Key="NovaNavItemStyle" TargetType="NavigationViewItem">
+        <Setter Property="FontFamily" Value="{StaticResource Exo2Font}" />
+        <Setter Property="FontSize" Value="{StaticResource TextSizeBase}" />
+        <Setter Property="Foreground" Value="{StaticResource SilverMutedBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="{StaticResource SpaceSM},0" />
+        <Setter Property="Padding" Value="{StaticResource SpaceMD},{StaticResource SpaceXS}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+    </Style>
+
+    <!-- Separator -->
+    <Style x:Key="NovaSeparatorStyle" TargetType="Border">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="{StaticResource GraphiteBorderBrush}" />
+        <Setter Property="Margin" Value="0,{StaticResource SpaceMD}" />
+        <Setter Property="Opacity" Value="0.5" />
+    </Style>
+
+    <!-- Page Transition Animations -->
+    <Storyboard x:Key="PageFadeInStoryboard">
+        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+            From="0" To="1" Duration="{StaticResource DurationNormal}"
+            EasingFunction="{StaticResource EaseOutExpo}" />
+        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+            From="16" To="0" Duration="{StaticResource DurationNormal}"
+            EasingFunction="{StaticResource EaseOutExpo}" />
+    </Storyboard>
+
+    <Storyboard x:Key="CardStaggerInStoryboard">
+        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+            From="0" To="1" Duration="{StaticResource DurationNormal}"
+            BeginTime="0:0:0.1" EasingFunction="{StaticResource EaseOutCubic}" />
+        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+            From="20" To="0" Duration="{StaticResource DurationNormal}"
+            BeginTime="0:0:0.1" EasingFunction="{StaticResource EaseOutCubic}" />
+    </Storyboard>
+
+    <!-- Icon Sizes -->
+    <x:Double x:Key="IconSizeXS">14</x:Double>
+    <x:Double x:Key="IconSizeSM">16</x:Double>
+    <x:Double x:Key="IconSizeMD">20</x:Double>
+    <x:Double x:Key="IconSizeLG">24</x:Double>
+    <x:Double x:Key="IconSizeXL">28</x:Double>
+
+    <!-- Focus Visual -->
+    <Style x:Key="NovaFocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderBrush="{StaticResource AccentVioletBrightBrush}"
+                        BorderThickness="2"
+                        CornerRadius="{StaticResource RadiusSM}"
+                        Margin="-2" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

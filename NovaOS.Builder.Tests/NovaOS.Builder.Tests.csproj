@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -26,5 +26,14 @@
     <Compile Include="..\NovaOS.Builder\Services\WindowsIsoDownloadResult.cs" Link="WindowsIsoDownloadResult.cs" />
     <Compile Include="..\NovaOS.Builder\Services\IWindowsIsoDownloadService.cs" Link="IWindowsIsoDownloadService.cs" />
     <Compile Include="..\NovaOS.Builder\Services\WindowsIsoDownloadService.cs" Link="WindowsIsoDownloadService.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\BuildStepResult.cs" Link="Core\BuildStepResult.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\BuildProgress.cs" Link="Core\BuildProgress.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\IBuildStep.cs" Link="Core\IBuildStep.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\IBuildContext.cs" Link="Core\IBuildContext.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\IBuildPipeline.cs" Link="Core\IBuildPipeline.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\BuildContext.cs" Link="Core\BuildContext.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\BuildPipelineBase.cs" Link="Core\BuildPipelineBase.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\IBuildStepFactory.cs" Link="Core\IBuildStepFactory.cs" />
+    <Compile Include="..\NovaOS.Builder\Core\BuildStepFactory.cs" Link="Core\BuildStepFactory.cs" />
   </ItemGroup>
 </Project>

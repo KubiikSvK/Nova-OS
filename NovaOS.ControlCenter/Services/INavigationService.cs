@@ -27,7 +27,7 @@ public class NavigationService : INavigationService
     public NavigationService()
     {
         // Route-to-page type mapping
-        _routeMap[NavigationRoute.Dashboard] = typeof(Views.DashboardPage);
+        _routeMap[NavigationRoute.Dashboard] = typeof(Views.ControlCenterPage);
         _routeMap[NavigationRoute.BuildWizard] = typeof(Views.BuildWizardPage);
         _routeMap[NavigationRoute.Settings] = typeof(Views.SettingsPage);
     }

@@ -4,7 +4,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:converters="using:NovaOS.Builder.Converters"
+    xmlns:vm="using:NovaOS.Builder.ViewModels.Wizard"
     mc:Ignorable="d">
+
+    <Page.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converters:BoolToAccentVioletGlowConverter x:Key="BoolToAccentVioletGlowConverter" />
+    </Page.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -16,13 +23,17 @@
         <!-- Step Indicator -->
         <Border Grid.Row="0" Background="{StaticResource GraphiteCardBrush}" Padding="24,16" BorderBrush="{StaticResource GraphiteBorderBrush}" BorderThickness="0,0,0,1">
             <StackPanel Spacing="12">
-                <TextBlock x:Name="StepTitleText" x:Uid="WizardStepTitle" Text="Step 1 of 4" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource SilverBrightBrush}" />
-                <ProgressBar x:Name="StepProgress" Value="25" Maximum="100" Height="4" Foreground="{StaticResource AccentVioletBrush}" Background="{StaticResource GraphiteBorderBrush}" />
+                <TextBlock x:Uid="WizardStepTitle" Text="{x:Bind ViewModel.StepTitleText, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource SilverBrightBrush}" />
+                <ProgressBar Value="{x:Bind ViewModel.StepProgress, Mode=OneWay}" Maximum="100" Height="4" Foreground="{StaticResource AccentVioletBrush}" Background="{StaticResource GraphiteBorderBrush}" />
                 <StackPanel Orientation="Horizontal" Spacing="16">
-                    <TextBlock x:Name="Step01Label" x:Uid="WizardStepWindowsSource" Text="01  Windows Source" FontSize="12" Foreground="{StaticResource AccentVioletGlowBrush}" />
-                    <TextBlock x:Name="Step02Label" x:Uid="WizardStepSystemConfig" Text="02  System Configuration" FontSize="12" Foreground="#666666" />
-                    <TextBlock x:Name="Step03Label" x:Uid="WizardStepBuildIso" Text="03  Build ISO" FontSize="12" Foreground="#666666" />
-                    <TextBlock x:Name="Step04Label" x:Uid="WizardStepCompletion" Text="04  Completion" FontSize="12" Foreground="#666666" />
+                    <TextBlock x:Uid="WizardStepWindowsSource" Text="01  Windows Source" FontSize="12"
+                               Foreground="{x:Bind ViewModel.IsWindowsSourceActive, Mode=OneWay, Converter={StaticResource BoolToAccentVioletGlowConverter}}" />
+                    <TextBlock x:Uid="WizardStepSystemConfig" Text="02  System Configuration" FontSize="12"
+                               Foreground="{x:Bind ViewModel.IsSystemConfigurationActive, Mode=OneWay, Converter={StaticResource BoolToAccentVioletGlowConverter}}" />
+                    <TextBlock x:Uid="WizardStepBuildIso" Text="03  Build ISO" FontSize="12"
+                               Foreground="{x:Bind ViewModel.IsBuildIsoActive, Mode=OneWay, Converter={StaticResource BoolToAccentVioletGlowConverter}}" />
+                    <TextBlock x:Uid="WizardStepCompletion" Text="04  Completion" FontSize="12"
+                               Foreground="{x:Bind ViewModel.IsCompletionActive, Mode=OneWay, Converter={StaticResource BoolToAccentVioletGlowConverter}}" />
                 </StackPanel>
             </StackPanel>
         </Border>
@@ -38,10 +49,10 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Button x:Name="BackButton" x:Uid="WizardNavBack" Content="Back" Click="BackButton_Click" IsEnabled="False" />
+                <Button x:Uid="WizardNavBack" Content="Back" Click="BackButton_Click" IsEnabled="{x:Bind ViewModel.CanGoBack, Mode=OneWay}" />
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12">
-                    <Button x:Name="CancelButton" x:Uid="WizardNavCancel" Content="Cancel" Click="CancelButton_Click" />
-                    <Button x:Name="NextButton" x:Uid="WizardNavNext" Content="Next" Click="NextButton_Click" Style="{StaticResource AccentButtonStyle}" />
+                    <Button x:Uid="WizardNavCancel" Content="Cancel" Click="CancelButton_Click" />
+                    <Button x:Uid="WizardNavNext" Content="{x:Bind ViewModel.NavigationButtonText, Mode=OneWay}" Click="NextButton_Click" Style="{StaticResource AccentButtonStyle}" IsEnabled="{x:Bind ViewModel.CanGoForward, Mode=OneWay}" />
                 </StackPanel>
             </Grid>
         </Border>
