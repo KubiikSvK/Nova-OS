@@ -10,6 +10,8 @@ This directory is the central engineering reference for the NØVA OS solution. I
 
 ## Start here
 
+- [Frozen Technical Vision Baseline](VISION_BASELINE.md) — immutable product principles and engineering invariants (version 1.0)
+
 | Document | Purpose |
 |---|---|
 | [Architecture](ARCHITECTURE.md) | Solution topology, application boundaries, runtime composition and navigation |
