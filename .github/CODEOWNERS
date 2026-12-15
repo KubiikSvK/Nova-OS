@@ -1,0 +1,4 @@
+# Product vision is controlled by the repository owner.
+# GitHub enforces required review only when branch protection/rulesets require CODEOWNERS review.
+Documentation/Technical/VISION_BASELINE.md @KubiikSvK
+Documentation/Technical/VISION_AMENDMENTS/ @KubiikSvK
