@@ -13,6 +13,7 @@ Centralized documentation for the NØVA OS ecosystem.
 ## Technical documentation
 
 - [Technical documentation index](Technical/README.md)
+- [Frozen NØVA OS technical vision](Technical/VISION_BASELINE.md)
 - [Solution architecture](Technical/ARCHITECTURE.md)
 - [Applications](Technical/APPLICATIONS.md)
 - [Builder pipeline](Technical/BUILDER_PIPELINE.md)
