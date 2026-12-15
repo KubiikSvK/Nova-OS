@@ -10,6 +10,18 @@ Centralized documentation for the NØVA OS ecosystem.
 - `SharedContracts/` — Shared contracts documentation
 - `History/` — Historical audits
 
+## Technical documentation
+
+- [Technical documentation index](Technical/README.md)
+- [Solution architecture](Technical/ARCHITECTURE.md)
+- [Applications](Technical/APPLICATIONS.md)
+- [Builder pipeline](Technical/BUILDER_PIPELINE.md)
+- [Data and persistence](Technical/DATA_AND_PERSISTENCE.md)
+- [Security and trust](Technical/SECURITY_AND_TRUST.md)
+- [Testing and quality](Technical/TESTING_AND_QUALITY.md)
+- [Known gaps and roadmap](Technical/KNOWN_GAPS_AND_ROADMAP.md)
+- [Architecture decisions](Technical/ARCHITECTURE_DECISIONS.md)
+
 ## Builder
 
 - [README](Builder/README.md)
