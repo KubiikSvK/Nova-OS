@@ -4,7 +4,7 @@
 
 ### Responsibility
 
-Builder is the authoring tool. It selects a Windows source, inspects the image, stores source metadata, configures a NØVA profile and runs an offline image/ISO build.
+Builder is the authoring tool. It selects a Windows source, inspects the image, stores source metadata and builds a profile-neutral ISO using the universal offline baseline. It does not offer usage-profile selection.
 
 ### Main implementation areas
 
@@ -22,16 +22,11 @@ Builder is the authoring tool. It selects a Windows source, inspects the image, 
 | ISO build | `BuildIsoWizardStep.cs` | Existing build implementation; major product and reliability gaps remain |
 | Tweak catalog | `TweakCatalog.cs` | Definitions/catalog exist; catalog presence does not prove all tweaks are applied |
 
-### User-facing profile model
+### Legacy profile implementation and target ownership
 
-`NovaProfile` currently defines:
+The audited Builder code currently contains a selectable profile model (`NotSelected`, `Gaming`, `GamingAndStreaming`, `Everyday`), persisted configuration and a profile marker in the build flow. This is existing implementation, not the accepted target design. The Wizard must have no profile-selection step, and Builder must not apply profile-specific offline tweaks. This legacy selector/model/marker must be audited and retired or migrated in a separately authorized code change.
 
-- `NotSelected`
-- `Gaming`
-- `GamingAndStreaming`
-- `Everyday`
-
-`NovaConfiguration` stores a schema version, selected profile, application state, last-modified timestamp and per-setting overrides. The current build step writes a profile marker and branding metadata into the offline image. Do not describe every item in the tweak catalog as an implemented DISM/registry/service operation: the catalog contains recommendation metadata and markers, and the complete application of all entries is not demonstrated by the inspected pipeline.
+Usage profiles belong to the installed-system experience: Welcome may choose/apply an initial profile after hardware detection, while Control Center owns ongoing Gaming, Streaming and Everyday runtime profiles, custom overrides and rollback. Do not describe every item in the tweak catalog as an implemented DISM/registry/service operation: the catalog contains recommendation metadata and markers, and the complete application of all entries is not demonstrated by the inspected pipeline.
 
 ### UI design and localization
 
@@ -41,7 +36,7 @@ Builder uses a graphite/dark visual system with violet accent and Exo 2 font ass
 
 ### Responsibility
 
-Welcome is the first-run and post-install user experience. It is intended to consume setup/profile/branding information produced by Builder and guide the user through the initial experience.
+Welcome is the first-run and post-install user experience. It detects hardware, performs initial post-install configuration and may apply an initial runtime usage profile. It consumes only the universal baseline/setup/branding data from Builder; Builder does not select or bake a usage profile into the ISO.
 
 ### Current source footprint
 
@@ -55,7 +50,7 @@ This documentation pass did not perform a full method-by-method audit of Welcome
 
 ### Responsibility
 
-Control Center is the installed-system management and monitoring surface. Its source includes a ControlCenter ViewModel, dashboard/settings pages, system information and system monitoring services.
+Control Center is the installed-system management and monitoring surface. It owns ongoing runtime usage profiles (Gaming, Streaming, Everyday), hardware-aware tuning, user overrides and rollback. Its source includes a ControlCenter ViewModel, dashboard/settings pages, system information and system monitoring services.
 
 ### Current source footprint
 
