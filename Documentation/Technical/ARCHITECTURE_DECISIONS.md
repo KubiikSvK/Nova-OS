@@ -64,3 +64,13 @@ This register records decisions that constrain implementation. A decision is not
 **Status:** Accepted workflow rule  
 **Decision:** Specification phases may be implemented but are not considered user-approved until the user explicitly approves them. Audits should be read-only unless implementation is explicitly requested.  
 **Implementation state:** The Wizard phase register documents this distinction. Preserve it in future technical updates.
+
+
+## ADR-010 — Universal profile-neutral ISO and runtime usage profiles
+
+**Status:** Accepted product and architecture decision  
+**Decision:** Builder creates one universal, profile-neutral Windows 11 Pro ISO. The Wizard must not ask users to select Gaming, Streaming, Everyday or Custom Profile before compilation. ISO-based tweaks are limited to the approved hardware-independent baseline.  
+**Ownership:** Welcome performs first-run hardware detection and initial post-install configuration. Control Center owns ongoing usage profiles (Gaming, Streaming, Everyday), hardware-aware tuning, user overrides and rollback. Profile manifests may be distributed as data for runtime components, but must not branch offline ISO output.  
+**Explicit exclusions from offline ISO profile logic:** CPU scheduling, power management, GPU tuning, RAM tuning, network tuning and other hardware-/usage-dependent performance tweaks.  
+**Wizard target flow:** Windows Source → Build ISO → Completion. The Build ISO stage may collect output destination and show a summary, but it does not contain a usage-profile selector.  
+**Implementation state:** Documentation decision accepted; existing profile-selection UI/configuration model and profile marker are still present in the audited code and are now legacy behavior to be removed/refactored in a separately authorized implementation task. No application code is changed by this decision record.
