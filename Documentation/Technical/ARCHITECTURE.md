@@ -99,7 +99,7 @@ flowchart TD
     Baseline --> DISM
 ```
 
-This diagram represents code-level dependencies, not a claim that every route or step has been runtime-validated.
+This diagram represents the target profile-neutral Wizard architecture, not the current runtime dependency graph. The audited code still contains the legacy SystemConfiguration/profile-selection step until a separately authorized implementation change removes it.
 
 ## 6. Cross-application integration
 
