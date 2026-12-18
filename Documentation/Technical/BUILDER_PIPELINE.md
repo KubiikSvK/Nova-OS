@@ -6,7 +6,7 @@ Builder turns an official Windows installation source into a NØVA OS installati
 
 1. Select or download a Windows source.
 2. Inspect the source and identify image indexes/metadata.
-3. Configure the NØVA profile and branding.
+3. Apply the universal NØVA offline baseline and branding; no usage-profile selection is performed.
 4. Prepare an isolated working copy of the installation media.
 5. Service the selected Windows image offline.
 6. Rebuild a bootable ISO.
@@ -70,9 +70,8 @@ The Wizard persists the source path, source type, checksum, architecture, Window
 | Step | Class | Responsibility |
 |---|---|---|
 | 1 — Windows Source | `WindowsSourceWizardStep` | Select/inspect source, resolve/download release, persist metadata |
-| 2 — System Configuration | `SystemConfigurationWizardStep` | Profile selection and configuration validation |
-| 3 — Build ISO | `BuildIsoWizardStep` | Output settings and offline image/ISO build |
-| 4 — Completion | `CompletionWizardStep` | Output summary, path, size, hash and next steps |
+| 2 — Build ISO | `BuildIsoWizardStep` | Output settings, universal offline baseline and ISO build |
+| 3 — Completion | `CompletionWizardStep` | Output summary, path, size, hash and next steps |
 
 The Wizard ViewModel owns the logical current step, navigation state and transition lock. Step classes own step-specific validation and lifecycle callbacks. See [Architecture](ARCHITECTURE.md) for the UI composition caveat.
 
@@ -86,7 +85,7 @@ The inspected `BuildIsoWizardStep.BuildAsync` currently performs approximately t
 4. Dismount the source ISO when the copy step finishes.
 5. Locate `sources/install.wim` or `sources/install.esd`.
 6. Mount the selected image index with DISM.
-7. Write a profile marker and branding metadata; copy the selected wallpaper if configured.
+7. Apply only the approved universal offline baseline and branding metadata; do not write a usage-profile marker or apply profile-specific tweaks.
 8. Inject `Autounattend.xml` into the copied media.
 9. Copy Welcome/Control Center MSIX files into the offline image if those packages are present beside the Builder executable.
 10. Inject `SetupComplete.cmd`.
@@ -184,3 +183,12 @@ Every external process should have:
 - [ ] Final image metadata confirms standard Windows 11 Pro only.
 - [ ] Build manifest records source, settings, tool versions, output and hash.
 - [ ] Runtime test boots the ISO in a disposable VM and completes installation.
+
+
+## 9. Universal baseline and profile boundary
+
+The generated ISO is profile-neutral. Every build applies the same approved, hardware-independent offline baseline; the Wizard has no Gaming, Streaming, Everyday or Custom Profile selection step. The baseline is intended to prevent unwanted consumer provisioning and establish validated privacy/service/task defaults before first sign-in.
+
+Do not put CPU scheduling, power plans, GPU configuration, RAM tuning, network tuning or other hardware-/usage-dependent performance tweaks into the offline ISO. Welcome performs hardware detection and initial post-install configuration. Control Center manages runtime usage profiles (Gaming, Streaming, Everyday), hardware-aware settings, custom overrides and rollback. Profile manifests may be packaged as data for those runtime components, but they must not cause Builder to produce different ISO variants.
+
+The currently documented profile marker in the inspected build flow is not part of the target design and must be removed/replaced during a separately authorized implementation change. This document update changes the plan only; it does not change the build code.
