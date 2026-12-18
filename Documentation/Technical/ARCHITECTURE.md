@@ -4,7 +4,7 @@
 
 NØVA OS is a Windows-focused product composed of three WinUI applications and a shared contracts project:
 
-- **NovaOS.Builder** — selects and inspects Windows installation media, configures a NØVA profile and produces a customized installation ISO.
+- **NovaOS.Builder** — selects and inspects Windows installation media, applies the universal NØVA offline baseline and produces a customized installation ISO. It does not offer usage-profile selection.
 - **NovaOS.Welcome** — first-run / welcome experience and post-install setup surface.
 - **NovaOS.ControlCenter** — installed-system control and monitoring surface.
 - **NovaOS.Shared.Contracts** — shared model contracts, currently including Windows source and image-index data.
@@ -68,9 +68,8 @@ Builder defines typed top-level routes in `Services/NavigationRoute.cs`:
 `NavigationService` maps routes to page types and supports registered/ad-hoc navigation guards. The Wizard itself has four logical states:
 
 1. `WindowsSource`
-2. `SystemConfiguration`
-3. `BuildIso`
-4. `Completion`
+2. `BuildIso`
+3. `Completion`
 
 The Wizard state machine lives in `WizardViewModel`; step behavior is represented by `IWizardStep` implementations. `BuildWizardPage.xaml` contains a nested `Frame` named `WizardFrame`, but the audited page code-behind does not navigate that frame to step pages. The page exposes the Wizard ViewModel and handles Back/Next/Cancel. The actual content composition between this nested frame and the separate step pages needs an explicit runtime/UI audit before treating the nested-page architecture as complete.
 
@@ -86,7 +85,7 @@ flowchart TD
     Shell --> Settings[Settings]
     WizardPage --> WVM[WizardViewModel]
     WVM --> Source[WindowsSourceWizardStep]
-    WVM --> Config[SystemConfigurationWizardStep]
+    WVM --> Baseline[Universal offline baseline]
     WVM --> Build[BuildIsoWizardStep]
     WVM --> Complete[CompletionWizardStep]
     Source --> Inspector[IWindowsImageInspector]
@@ -97,15 +96,14 @@ flowchart TD
     Build --> Media[robocopy / oscdimg]
     WVM --> Projects[IProjectService]
     Projects --> ProjectJson[Per-project JSON + index]
-    Config --> ConfigService[IConfigurationService]
-    ConfigService --> ConfigJson[nova-config.json]
+    Baseline --> DISM
 ```
 
 This diagram represents code-level dependencies, not a claim that every route or step has been runtime-validated.
 
 ## 6. Cross-application integration
 
-The intended product journey is Builder creates a configured Windows installation image, Welcome performs first-run/post-install actions, and Control Center provides ongoing controls. Builder contains code to inject `Autounattend.xml`, `SetupComplete.cmd` and optionally copy adjacent Welcome/Control Center MSIX packages into the offline image.
+The intended product journey is Builder creates one universal Windows installation image without Gaming/Streaming/Everyday selection. Welcome detects hardware and performs initial post-install configuration, including applying a suitable initial usage profile when supported. Control Center provides ongoing profile switching, settings and rollback. Builder contains code to inject `Autounattend.xml`, `SetupComplete.cmd` and optionally copy adjacent Welcome/Control Center MSIX packages into the offline image.
 
 Important limitation: the current build code copies MSIX files only if they exist beside the Builder executable. The presence of those files does not by itself prove package registration, dependency installation, signing compatibility or successful first-boot provisioning. Those behaviors need a dedicated integration test on a clean Windows installation.
 
@@ -123,3 +121,12 @@ Important limitation: the current build code copies MSIX files only if they exis
 ## 8. Architecture items requiring follow-up
 
 See [Known Gaps and Roadmap](KNOWN_GAPS_AND_ROADMAP.md), especially Wizard view composition, workspace ownership/recovery, cross-app contracts, build process lifecycle and runtime integration.
+
+
+## 9. Universal ISO baseline and runtime profiles
+
+- Builder always produces the same universal NØVA offline baseline for a given Windows source and approved tweak catalog. The Wizard must not ask the user to select Gaming, Streaming, Everyday or another usage profile.
+- ISO-based changes are limited to approved, hardware-independent baseline changes that should be present before first sign-in (for example approved component/provisioning removal, consumer-experience defaults, privacy defaults and validated service/task defaults).
+- Usage and hardware-specific performance tuning is not applied during offline ISO servicing. Welcome owns first-run hardware detection and initial post-install configuration; Control Center owns ongoing runtime profiles (Gaming, Streaming, Everyday) and user overrides.
+- Profile definitions/manifests may be shipped as data for Welcome/Control Center, but Builder must not branch the ISO build or inject profile-specific offline tweaks.
+- This is the target architecture. Existing profile-selection UI/configuration code is legacy implementation that must be audited and retired in a separate implementation change; this documentation update does not modify application code.
