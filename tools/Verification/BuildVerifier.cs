@@ -85,8 +85,8 @@ public sealed class BuildVerifier
 
         var combinedOutput = $"=== BUILD ===\n{buildResult.Output}\n\n=== TEST ===\n{testResult.Output}";
 
-        File.AppendAllText(buildLogPath, combinedOutput);
-        File.AppendAllText(testLogPath, combinedOutput);
+        File.WriteAllText(buildLogPath, buildResult.Output);
+        File.WriteAllText(testLogPath, testResult.Output);
 
         return new BuildVerificationResult
         {
@@ -118,6 +118,12 @@ public sealed class BuildVerifier
         var stopwatch = Stopwatch.StartNew();
         var exitCode = RunProcessWithTimeout(startInfo, out var output);
         stopwatch.Stop();
+
+        // output is empty when using shell redirection; read from the log file instead
+        if (File.Exists(logPath))
+        {
+            output = File.ReadAllText(logPath);
+        }
 
         return (exitCode, output, stopwatch.Elapsed);
     }
