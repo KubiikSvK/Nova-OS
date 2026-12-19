@@ -56,13 +56,13 @@
     <PropertyGroup> above to opt out.
   -->
   <ItemGroup>
-    <ProjectReference Include="..\NovaOS.Shared.Contracts\NovaOS.Shared.Contracts.csproj" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
+    <ProjectReference Include="..\..\..\shared\Contracts\NovaOS.Shared.Contracts\NovaOS.Shared.Contracts.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" />
   </ItemGroup>
 
   <!--

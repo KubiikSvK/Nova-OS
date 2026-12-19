@@ -162,6 +162,24 @@ overloaded gaming interface.
 The application is structured to separate its UI, models, services and
 view models.
 
+## SDK and package version pinning
+
+NØVA OS pins its .NET SDK and centralizes NuGet package versions so that
+everyone building the project uses the same toolchain and dependency set.
+
+-   **global.json** pins the .NET SDK to `10.0.0` with `rollForward` set to
+    `latestPatch`, so the latest 10.0.x patch is used while the major/minor
+    version stays fixed.
+-   **Directory.Packages.props** centralizes the versions of all NuGet packages
+    consumed by the ecosystem (WinUI 3, Windows App SDK, CommunityToolkit.Mvvm,
+    Microsoft.Extensions.*, Microsoft.Data.Sqlite, MSTest, Moq, and others).
+    Individual projects reference these packages without a hardcoded version so
+    a single file is the source of truth.
+
+No preview SDKs or mixed .NET versions are used. The target framework is
+`net10.0-windows10.0.26100.0` for UI projects and `net10.0` for non-UI
+libraries.
+
 ## Current development status
 
 **Stage: Early development / Alpha foundation**

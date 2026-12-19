@@ -1,0 +1,6 @@
+<Project>
+  <!-- Enable central package version management for all projects in the repo -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
