@@ -167,6 +167,10 @@ view models.
 NØVA OS pins its .NET SDK and centralizes NuGet package versions so that
 everyone building the project uses the same toolchain and dependency set.
 
+## Skill Inventory
+
+See [Documentation/SkillInventory.md](Documentation/SkillInventory.md) for the complete inventory of installed and discoverable skills.
+
 -   **global.json** pins the .NET SDK to `10.0.0` with `rollForward` set to
     `latestPatch`, so the latest 10.0.x patch is used while the major/minor
     version stays fixed.
