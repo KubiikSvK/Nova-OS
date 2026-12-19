@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Nova.Autopilot.Host</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nova.Autopilot.Storage\Nova.Autopilot.Storage.csproj" />
+    <ProjectReference Include="..\Nova.Platform.Contracts\Nova.Platform.Contracts.csproj" />
+    <ProjectReference Include="..\Nova.Platform.Diagnostics\Nova.Platform.Diagnostics.csproj" />
+    <ProjectReference Include="..\Nova.Platform.Processes\Nova.Platform.Processes.csproj" />
+    <ProjectReference Include="..\Nova.Platform.Security\Nova.Platform.Security.csproj" />
+  </ItemGroup>
+
+</Project>

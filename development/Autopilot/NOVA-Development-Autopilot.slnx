@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nova.Autopilot.Storage/Nova.Autopilot.Storage.csproj" />
+    <Project Path="src/Nova.Autopilot.Host/Nova.Autopilot.Host.csproj" />
+    <Project Path="src/Nova.Platform.Contracts/Nova.Platform.Contracts.csproj" />
+    <Project Path="src/Nova.Platform.Diagnostics/Nova.Platform.Diagnostics.csproj" />
+    <Project Path="src/Nova.Platform.Processes/Nova.Platform.Processes.csproj" />
+    <Project Path="src/Nova.Platform.Security/Nova.Platform.Security.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nova.Autopilot.Storage.Tests/Nova.Autopilot.Storage.Tests.csproj" />
+    <Project Path="tests/Nova.Platform.Processes.Tests/Nova.Platform.Processes.Tests.csproj" />
+    <Project Path="tests/Nova.Platform.Security.Tests/Nova.Platform.Security.Tests.csproj" />
+  </Folder>
+</Solution>
