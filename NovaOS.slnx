@@ -3,18 +3,18 @@
     <Platform Name="Any CPU" />
     <Platform Name="x64" />
   </Configurations>
-  <Project Path="NovaOS.Shared.Contracts/NovaOS.Shared.Contracts.csproj" />
-  <Project Path="NovaOS.Builder/NovaOS.Builder.csproj">
+  <Project Path="shared/Contracts/NovaOS.Shared.Contracts/NovaOS.Shared.Contracts.csproj" />
+  <Project Path="apps/Builder/NovaOS.Builder/NovaOS.Builder.csproj">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|Any CPU" Project="x64" />
     <Deploy Solution="*|x64" />
   </Project>
-  <Project Path="NovaOS.Welcome/NovaOS.Welcome.csproj">
+  <Project Path="apps/Welcome/NovaOS.Welcome/NovaOS.Welcome.csproj">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|Any CPU" Project="x64" />
     <Deploy Solution="*|x64" />
   </Project>
-  <Project Path="NovaOS.ControlCenter/NovaOS.ControlCenter.csproj">
+  <Project Path="apps/ControlCenter/NovaOS.ControlCenter/NovaOS.ControlCenter.csproj">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|Any CPU" Project="x64" />
     <Deploy Solution="*|x64" />
