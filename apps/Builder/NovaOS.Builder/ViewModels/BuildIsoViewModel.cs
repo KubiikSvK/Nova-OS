@@ -15,6 +15,7 @@ public partial class BuildIsoViewModel : ObservableObject
     private readonly IProjectService _projectService;
     private readonly IWindowsImageInspector _inspector;
     private readonly INavigationService _navigation;
+    private readonly IFidoProcessRunner _runner;
     private bool mountedByUs;
 
     [ObservableProperty] public partial string OutputDirectory { get; set; } = string.Empty;
@@ -27,11 +28,12 @@ public partial class BuildIsoViewModel : ObservableObject
     [ObservableProperty] public partial string OutputSha256 { get; set; } = string.Empty;
     [ObservableProperty] public partial string? Error { get; set; }
 
-    public BuildIsoViewModel(IProjectService projectService, IWindowsImageInspector inspector, INavigationService navigation)
+    public BuildIsoViewModel(IProjectService projectService, IWindowsImageInspector inspector, INavigationService navigation, IFidoProcessRunner runner)
     {
         _projectService = projectService;
         _inspector = inspector;
         _navigation = navigation;
+        _runner = runner;
         var p = projectService.Current;
         if (p != null && !string.IsNullOrWhiteSpace(p.Output.OutputDirectory)) OutputDirectory = p.Output.OutputDirectory;
         if (p != null && !string.IsNullOrWhiteSpace(p.Output.OutputFileName)) OutputFileName = p.Output.OutputFileName;
@@ -68,6 +70,7 @@ public partial class BuildIsoViewModel : ObservableObject
         StatusMessage = "Preparing workspace...";
         string? mountPoint = null;
         string? workDir = null;
+        string? mountWim = null;
         mountedByUs = false;
         try
         {
@@ -101,8 +104,9 @@ public partial class BuildIsoViewModel : ObservableObject
             var wimPath = Path.Combine(workDir, "sources", File.Exists(Path.Combine(workDir, "sources", "install.wim")) ? "install.wim" : "install.esd");
             if (!File.Exists(wimPath)) throw new InvalidOperationException("install.wim/esd not found in source.");
 
-            var mountWim = Path.Combine(workDir, "wim_mount");
-            Directory.CreateDirectory(mountWim);
+            var mountWimPath = Path.Combine(workDir, "wim_mount");
+            mountWim = mountWimPath;
+            Directory.CreateDirectory(mountWimPath);
             StatusMessage = "Mounting Windows image (DISM)...";
             Progress = 25;
             await RunDismAsync($"/Mount-Image /ImageFile:\"{wimPath}\" /Index:1 /MountDir:\"{mountWim}\"");
@@ -110,7 +114,7 @@ public partial class BuildIsoViewModel : ObservableObject
             // 4. Apply profile-based registry/config (offline). Protected components remain untouched.
             StatusMessage = "Applying configuration profile...";
             Progress = 40;
-            await ApplyProfileOfflineAsync(mountWim, project.Configuration.SelectedProfile);
+            var tweakSummary = await ApplyProfileOfflineAsync(mountWim, project.Configuration.SelectedProfile);
 
             // 5. Provision Welcome + Control Center MSIX if present
             StatusMessage = "Provisioning NØVA components...";
@@ -152,7 +156,7 @@ public partial class BuildIsoViewModel : ObservableObject
                 FileSizeBytes = new FileInfo(outputPath).Length,
                 Sha256 = OutputSha256,
                 Success = true,
-                ConfigurationSummary = $"Profile: {project.Configuration.SelectedProfile}"
+                ConfigurationSummary = tweakSummary
             };
             project.History.Add(manifest);
             project.Status = BuildProjectStatus.BuildCompleted;
@@ -168,7 +172,9 @@ public partial class BuildIsoViewModel : ObservableObject
         {
             Error = ex.Message;
             StatusMessage = "Build failed.";
-            // attempt cleanup mounts
+            // cleanup WIM mount on failure
+            try { await RunDismAsync($"/Unmount-Image /MountDir:\"{mountWim}\" /Discard"); } catch { }
+            // attempt cleanup ISO mount
             try { if (mountedByUs) await DismountAsync(project.Source.IsoPath); } catch { }
         }
         finally
@@ -179,13 +185,55 @@ public partial class BuildIsoViewModel : ObservableObject
     }
 
 
-    private async Task ApplyProfileOfflineAsync(string mountDir, NovaProfile profile)
+    private async Task<string> ApplyProfileOfflineAsync(string mountDir, NovaProfile profile)
     {
         // Only safe, documented offline tweaks. Protected components (Defender, Firewall, WU, servicing, recovery) are never touched.
         // Writes a marker file into the image so Welcome/ControlCenter can read profile selection.
         var marker = Path.Combine(mountDir, "Windows", "NovaProfile.txt");
         Directory.CreateDirectory(Path.GetDirectoryName(marker)!);
         await File.WriteAllTextAsync(marker, profile.ToString());
+
+        // Apply offline tweaks that have a payload (ProvisionedAppPackagePattern).
+        var tweaks = TweakCatalog.ForProfile(profile).ToList();
+        var tweakResults = new System.Text.StringBuilder();
+        for (var i = 0; i < tweaks.Count; i++)
+        {
+            var tweak = tweaks[i];
+            if (string.IsNullOrWhiteSpace(tweak.ProvisionedAppPackagePattern))
+            {
+                // Descriptive tweak, no offline payload
+                tweakResults.AppendLine($"[SKIP] {tweak.Key}: no offline payload");
+                continue;
+            }
+
+            StatusMessage = $"Applying offline tweak: {tweak.Name}...";
+            Progress = 45 + (50 * (i + 1) / tweaks.Count);
+
+            var applier = new OfflineTweakApplier(mountDir, tweak, _runner);
+            var result = await applier.ApplyAsync();
+
+            switch (result.Status)
+            {
+                case TweakApplicationStatus.Applied:
+                    tweakResults.AppendLine($"[APPLIED] {tweak.Key}: package removed");
+                    break;
+                case TweakApplicationStatus.NotNeeded:
+                    tweakResults.AppendLine($"[SKIPPED] {tweak.Key}: package not present");
+                    break;
+                case TweakApplicationStatus.Failed:
+                    var failureMsg = string.IsNullOrEmpty(result.Reason) ? "unknown reason" : result.Reason;
+                    tweakResults.AppendLine($"[FAILED] {tweak.Key}: {failureMsg}");
+                    throw new InvalidOperationException($"Offline tweak failed: {tweak.Key} - {failureMsg}");
+            }
+        }
+
+        var profileSummary = $"Profile: {profile}";
+        var tweakSummaryText = tweakResults.ToString().Trim();
+        if (tweakSummaryText.Length > 0)
+        {
+            profileSummary += $" | Tweaks: {tweakSummaryText.Replace("\r\n", " | ").Replace("\n", " | ").Replace(" |  ", " | ")}";
+        }
+        return profileSummary;
     }
 
     private async Task ProvisionNovaComponentsAsync(string mountDir)

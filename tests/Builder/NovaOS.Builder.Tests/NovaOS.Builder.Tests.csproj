@@ -13,6 +13,10 @@
     <PackageReference Include="Moq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Models\Tweak.cs" Link="Tweak.cs" />
+    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Models\NovaConfiguration.cs" Link="NovaConfiguration.cs" />
+    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\TweakCatalog.cs" Link="TweakCatalog.cs" />
+    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\OfflineTweakApplier.cs" Link="OfflineTweakApplier.cs" />
     <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\FidoOptions.cs" Link="FidoOptions.cs" />
     <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\FidoResult.cs" Link="FidoResult.cs" />
     <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\IFidoProvider.cs" Link="IFidoProvider.cs" />

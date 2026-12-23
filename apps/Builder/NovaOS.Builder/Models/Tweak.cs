@@ -37,4 +37,5 @@ public sealed class TweakDefinition
     public bool RecommendedForGamingStreaming { get; set; }
     public bool RecommendedForEveryday { get; set; }
     public bool IsProtected { get; set; } = false; // true = never disable (Defender/Firewall/WU/servicing/recovery)
+    public string? ProvisionedAppPackagePattern { get; set; }
 }
