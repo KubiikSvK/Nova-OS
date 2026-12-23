@@ -2,7 +2,7 @@ name: Windows CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, work]
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
@@ -25,17 +25,20 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Restore NuGet packages
-        run: dotnet restore NovaOS.Builder/NovaOS.Builder.csproj
+      - name: Restore NuGet packages (Builder)
+        run: dotnet restore apps/Builder/NovaOS.Builder/NovaOS.Builder.csproj --runtime win-x64 --p:PublishReadyToRun=true
 
-      - name: Build
-        run: dotnet build NovaOS.Builder/NovaOS.Builder.csproj --configuration Release --no-restore -p:PublishTrimmed=false
+      - name: Restore NuGet packages (Tests)
+        run: dotnet restore tests/Builder/NovaOS.Builder.Tests/NovaOS.Builder.Tests.csproj
 
-      - name: Build tests
-        run: dotnet build NovaOS.Builder.Tests/NovaOS.Builder.Tests.csproj --configuration Release --no-restore -p:PublishTrimmed=false
+      - name: Build Builder (Release)
+        run: dotnet build apps/Builder/NovaOS.Builder/NovaOS.Builder.csproj --configuration Release --no-restore -p:PublishTrimmed=false -p:PublishReadyToRun=false
+
+      - name: Build tests (Release)
+        run: dotnet build tests/Builder/NovaOS.Builder.Tests/NovaOS.Builder.Tests.csproj --configuration Release --no-restore -p:PublishTrimmed=false
 
       - name: Test
-        run: dotnet test NovaOS.Builder.Tests/NovaOS.Builder.Tests.csproj --configuration Release --no-build --verbosity normal
+        run: dotnet test tests/Builder/NovaOS.Builder.Tests/NovaOS.Builder.Tests.csproj --configuration Release --no-build --verbosity normal
 
       - name: Upload build artifacts
         if: success()
@@ -43,6 +46,6 @@ jobs:
         with:
           name: build-output
           path: |
-            NovaOS.Builder/bin/Release/
-            NovaOS.Builder.Tests/bin/Release/
+            apps/Builder/NovaOS.Builder/bin/Release/
+            apps/Builder/NovaOS.Builder.Tests/bin/Release/
           retention-days: 7
