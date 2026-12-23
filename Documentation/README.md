@@ -1,74 +1,44 @@
-# NØVA OS — Documentation
+# NØVA OS — Documentation System
 
-Centralized documentation for the NØVA OS ecosystem.
+**Status:** revised documentation baseline, derived from the supplied `Documentation.zip` and project context available on 2026-12-18.  
+**Authority:** this directory is the canonical, governed reference for the NØVA ecosystem.  
+**AI write policy:** read-only. AI agents may read and cite this directory but must not create, edit, rename, move, or delete files here. All AI-authored working material belongs in `WORK/`.
 
-## Structure
+## Start here
 
-- `Builder/` — NØVA OS Builder documentation
-- `ControlCenter/` — NØVA Control Center documentation
-- `Welcome/` — NØVA Welcome documentation
-- `SharedContracts/` — Shared contracts documentation
-- `History/` — Historical audits
+1. `00_VISION/` — product intent and principles. The original vision files were not included in the supplied archive; this section deliberately marks the gap instead of inventing their contents.
+2. `01_ECOSYSTEM/` — products, responsibilities, terminology and ecosystem boundaries.
+3. `02_TECHNOLOGY/` — technology inventory and platform-specific notes.
+4. `03_ARCHITECTURE/` — architecture rules, dependencies, persistence and data boundaries.
+5. `04_PROJECTS/` — project-specific architecture, status, roadmaps, guides and notices.
+6. `05_ENGINEERING/` — development workflow and quality standards.
+7. `06_SECURITY/` — security principles and the dated source audit.
+8. `07_STATUS/` — consolidated status and documentation discrepancies requiring verification.
+9. `08_HISTORY/` — historical audits and original documentation index; not current implementation truth.
+10. `WORK/` — the only writable documentation workspace for AI-generated and temporary documents.
 
-## Builder
+## Truth labels
 
-- [README](Builder/README.md)
-- [Project Status](Builder/PROJECT_STATUS.md)
-- [Architecture](Builder/PROJECT_ARCHITECTURE.md)
-- [Roadmap](Builder/ROADMAP.md)
-- [Known Issues](Builder/KNOWN_ISSUES.md)
-- [Development Guide](Builder/DEVELOPMENT_GUIDE.md)
-- [Changelog](Builder/CHANGELOG.md)
-- [Agents](Builder/AGENTS.md)
-- [Third-Party Notices](Builder/THIRD_PARTY_NOTICES.md)
+- **Implemented** — supported by current code/test evidence. A document derived only from the supplied documentation archive is not enough to prove current implementation.
+- **Partial** — some behavior exists; gaps are listed.
+- **Planned** — approved or proposed direction, not implemented.
+- **Historical** — retained for context; do not treat as current instructions.
+- **Unverified** — requires inspection of the current repository/code before reliance.
+- **Decision required** — conflicting or ambiguous source statements need owner resolution.
 
-## Control Center
+Every status claim must include an evidence date and point to code, tests, CI, or a decision record where possible. Do not silently convert roadmap items into implemented features.
 
-- [README](ControlCenter/README.md)
-- [Project Status](ControlCenter/PROJECT_STATUS.md)
-- [Architecture](ControlCenter/PROJECT_ARCHITECTURE.md)
-- [Roadmap](ControlCenter/ROADMAP.md)
-- [Known Issues](ControlCenter/KNOWN_ISSUES.md)
-- [Development Guide](ControlCenter/DEVELOPMENT_GUIDE.md)
-- [Changelog](ControlCenter/CHANGELOG.md)
-- [Agents](ControlCenter/AGENTS.md)
-- [Third-Party Notices](ControlCenter/THIRD_PARTY_NOTICES.md)
+## Read-only governance
 
-## Welcome
+The canonical documentation is immutable to AI agents. If an agent discovers a defect, stale statement, missing evidence, or improvement:
 
-- [README](Welcome/README.md)
-- [Project Status](Welcome/PROJECT_STATUS.md)
-- [Architecture](Welcome/PROJECT_ARCHITECTURE.md)
-- [Roadmap](Welcome/ROADMAP.md)
-- [Known Issues](Welcome/KNOWN_ISSUES.md)
-- [Development Guide](Welcome/DEVELOPMENT_GUIDE.md)
-- [Changelog](Welcome/CHANGELOG.md)
-- [Agents](Welcome/AGENTS.md)
-- [Third-Party Notices](Welcome/THIRD_PARTY_NOTICES.md)
+1. Do not edit canonical documentation.
+2. Create a proposal/report in `WORK/` with exact target path, evidence, proposed change, impact, and date.
+3. Wait for the repository owner to approve and apply the change (or explicitly authorize a maintainer workflow).
+4. After the canonical docs are updated by an authorized maintainer, archive or close the corresponding WORK item.
 
-## Shared Contracts
+`WORK/` is not a second documentation tree. It is a temporary staging area, not an alternative source of truth.
 
-- [README](SharedContracts/README.md)
+## Scope and limitations
 
-## History (historical audits)
-
-- [Builder audit](History/REDESIGN_1.0_PHASE_A_AUDIT_BUILDER.md)
-- [Control Center audit](History/REDESIGN_1.0_PHASE_A_AUDIT_CONTROLCENTER.md)
-- [Welcome audit](History/REDESIGN_1.0_PHASE_A_AUDIT_WELCOME.md)
-
-## Vision (protected)
-
-The `NovaOS.Builder/Documentation/Vision/` directory is intentionally left in place and is not part of this centralized structure. See `../NovaOS.Builder/Documentation/Vision/` (unchanged).
-
-## Wizard Specification Pack
-
-- [Pack README](../NovaOS.Builder/Documentation/NovaOS-Wizard-Specifications/README.md)
-- [General Prompt](../NovaOS.Builder/Documentation/NovaOS-Wizard-Specifications/GENERAL-PROMPT.md)
-- [Wizard Phase Register](../NovaOS.Builder/Documentation/NovaOS-Wizard-Specifications/Documentation/Development/PROJECT_STATUS.md)
-
-The Wizard Specification Pack is a nested specification baseline for WIZ-00 through WIZ-09. It is documentation-only and does not modify application source code. `Documentation/Builder/PROJECT_STATUS.md` remains the authoritative Builder project status; the pack's `PROJECT_STATUS.md` is a Wizard-specific phase register only.
-
-- Vision directory is protected and untouched.
-- All other Markdown documentation has been centralized here.
-- SHA-256 is a content fingerprint, not proof of authenticity.
-- Fido integration: Phase 1.11.1 (provider) and 1.11.2 (download service) implemented; see `Builder/PROJECT_STATUS.md`.
+This revision reorganizes and reconciles the supplied documentation archive. It is not a fresh source-code audit. Some source documents contain contradictory or stale statements; those are explicitly called out in `07_STATUS/DOCUMENTATION_REVIEW_FINDINGS.md`. Current code and tests must decide implementation truth.
