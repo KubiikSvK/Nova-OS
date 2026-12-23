@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0D0D0F" />
+<meta name="description" content="NØVA OS je připravovaný nástroj, který z oficiálního Microsoft ISO připraví čistší instalaci Windows 11 Pro pro hraní. Zatím alpha — hotová verze ke stažení ještě není." />
+<link rel="icon" href="data:," />
+<title>NØVA OS — čistší instalace Windows 11 Pro pro hraní</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  button, a.btn, summary { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    /* NØVA OS design tokens — NovaOS.Builder/Styles/ThemeResources.xaml
+       „Klidné místo v digitálním světě“ */
+    color-scheme: dark;
+    --bg:#0D0D0F;            /* GraphiteBlack — noční obloha */
+    --bg2:#130D1E;           /* CosmicDeep */
+    --panel:#17171A;         /* GraphiteCard */
+    --panel2:#1C1C20;        /* GraphiteHover */
+    --ink:#F8F8F8;           /* SilverLight — světlo hvězd */
+    --silver:#D4D4D8;
+    --muted:#9CA3AF;
+    --faint:#6B7280;
+    --line:#25252A;
+    --line-focus:#3A3A44;
+    --cosmic:#1C132D;
+    --cosmic-2:#2A1F42;
+    --cosmic-glow:#3D2C5E;
+    --accent:#7C3AED;        /* Violet — střídmě, nikdy neon */
+    --accent-bright:#8B5CF6;
+    --accent-subtle:#6D28D9;
+    --accent-glow:#A78BFA;
+    --accent-muted:#5B21B6;
+    --accent-ink:#F8F8F8;
+    --accent-soft:#1C132D;
+    --cyan:#A78BFA;
+    --good:#A78BFA;
+    --app-bg:#0D0D0F; --app-panel:#17171A; --app-panel2:#1C1C20; --app-line:#25252A;
+    --app-ink:#F8F8F8; --app-muted:#9CA3AF; --app-accent:#8B5CF6; --app-cyan:#A78BFA; --app-good:#A78BFA;
+    --shadow:0 24px 48px rgba(0,0,0,.48);
+    --glow:0 0 0 1px rgba(124,58,237,.45), 0 0 24px rgba(61,44,94,.40);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Exo 2",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent-glow);outline-offset:3px;box-shadow:var(--glow)}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"Exo 2",system-ui,sans-serif}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:32px;height:64px}
+  .wordmark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:19px;text-decoration:none;white-space:nowrap}
+  .wordmark .o{color:var(--accent-bright)}
+  .wordmark small{font-family:"Exo 2",system-ui,sans-serif;font-weight:500;font-size:10px;letter-spacing:.18em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:10px 13px;border-radius:10px}
+  .nav-links a{transition:color .2s ease-out, background .2s ease-out}
+  .nav-links a:hover{color:var(--ink);background:var(--panel2)}
+  .nav .btn{margin-left:8px}
+  @media (max-width:820px){ .nav-links{display:none} .nav .btn{margin-left:auto} }
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;justify-content:center;
+    padding:12px 24px;border-radius:12px;font-weight:600;font-size:16px;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:transform .2s ease-out, background .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-bright);box-shadow:var(--glow)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--line-focus);background:var(--panel2)}
+  .btn svg{flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% -10%, rgba(42,31,66,.55), rgba(19,13,30,.25) 55%, transparent 78%),
+      radial-gradient(1px 1px at 12% 22%, rgba(248,248,248,.5), transparent 100%),
+      radial-gradient(1px 1px at 28% 64%, rgba(212,212,216,.35), transparent 100%),
+      radial-gradient(1.5px 1.5px at 44% 14%, rgba(248,248,248,.4), transparent 100%),
+      radial-gradient(1px 1px at 63% 38%, rgba(212,212,216,.3), transparent 100%),
+      radial-gradient(1px 1px at 78% 18%, rgba(248,248,248,.45), transparent 100%),
+      radial-gradient(1.5px 1.5px at 88% 56%, rgba(167,139,250,.35), transparent 100%),
+      radial-gradient(1px 1px at 7% 78%, rgba(212,212,216,.28), transparent 100%),
+      radial-gradient(1px 1px at 93% 84%, rgba(248,248,248,.3), transparent 100%);
+  }
+  .hero-ring{
+    position:absolute;right:-190px;top:-210px;width:560px;height:560px;border-radius:50%;
+    border:1px solid color-mix(in srgb, var(--accent-muted) 65%, transparent);pointer-events:none;
+  }
+  .hero-ring::before{content:"";position:absolute;inset:64px;border-radius:50%;border:1px dashed color-mix(in srgb, var(--accent-muted) 45%, transparent)}
+  .hero-ring::after{
+    content:"";position:absolute;left:50%;top:-6%;width:1px;height:112%;
+    background:color-mix(in srgb, var(--accent-muted) 60%, transparent);transform:rotate(38deg);transform-origin:center;
+  }
+  .hero-in{position:relative;padding-top:80px;padding-bottom:88px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:48px;align-items:center}
+  .hero-in>*{min-width:0}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;font-family:"Exo 2",system-ui,sans-serif;
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px 7px 11px;
+  }
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-bright);box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+  h1{
+    margin:26px 0 0;font-size:clamp(37px,5.6vw,68px);line-height:1.04;overflow-wrap:break-word;
+    font-weight:800;letter-spacing:-.01em;text-wrap:balance;
+  }
+  h1 .hl{color:var(--accent-bright)}
+  h1 .strike{position:relative;white-space:nowrap}
+  h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.07em;background:var(--accent-subtle);transform:rotate(-3deg);border-radius:99px}
+  .lede{margin:24px 0 0;font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:34em;text-wrap:pretty}
+  .lede strong{color:var(--ink)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hero-note{margin-top:18px;font-size:14.5px;color:var(--muted);font-family:"Exo 2",system-ui,sans-serif}
+  .hero-note b{color:var(--accent-glow);font-weight:600}
+
+  /* ---------- app mockup ---------- */
+  .app{
+    background:var(--app-bg);color:var(--app-ink);border:1px solid var(--app-line);
+    border-radius:16px;box-shadow:var(--shadow);overflow:hidden;position:relative;
+    font-size:14px;
+  }
+  .app-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--app-line);background:var(--app-panel)}
+  .app-bar .tl{width:11px;height:11px;border-radius:50%;background:var(--line-focus)}
+  .app-bar .tl:first-child{background:var(--accent)}
+  .app-bar .title{margin-left:10px;font-weight:800;letter-spacing:.05em;font-size:13.5px}
+  .app-bar .title span{color:var(--app-accent)}
+  .app-bar .where{margin-left:auto;font-family:"Exo 2",system-ui,sans-serif;font-size:11px;color:var(--app-muted);letter-spacing:.06em}
+  .app-body{display:grid;grid-template-columns:148px 1fr;min-height:340px}
+  .app-side{border-right:1px solid var(--app-line);padding:16px 12px;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb, var(--app-panel) 55%, transparent)}
+  .app-side .item{padding:9px 11px;border-radius:9px;color:var(--app-muted);font-weight:600;font-size:13px;display:flex;align-items:center;gap:9px}
+  .app-side .item.on{background:var(--cosmic);color:var(--app-ink);box-shadow:inset 0 0 0 1px var(--cosmic-2)}
+  .app-side .item .n{font-family:"Exo 2",system-ui,sans-serif;font-size:10.5px;color:var(--app-accent);border:1px solid color-mix(in srgb, var(--app-accent) 45%, transparent);border-radius:6px;padding:1px 5px}
+  .app-side .foot{margin-top:auto;font-family:"Exo 2",system-ui,sans-serif;font-size:10.5px;color:var(--app-muted);line-height:1.7;padding:0 11px}
+  .app-main{padding:20px 22px 22px;min-width:0}
+  .app-main h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .app-main .sub{color:var(--app-muted);font-size:13px;margin-top:3px}
+  .steps{margin-top:18px;display:flex;flex-direction:column}
+  .step{display:flex;gap:13px;padding:11px 0;border-top:1px solid var(--app-line);align-items:flex-start}
+  .step:last-child{border-bottom:1px solid var(--app-line)}
+  .step .ic{
+    flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:1px;
+    border:1.5px solid var(--app-line);color:var(--app-muted);font-size:12px;font-weight:700;
+  }
+  .step.done .ic{background:color-mix(in srgb, var(--app-good) 18%, transparent);border-color:var(--app-good);color:var(--app-good)}
+  .step.now .ic{border-color:var(--app-accent);color:var(--app-accent)}
+  .step.now .ic::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--app-accent);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+  .step .tx{min-width:0;flex:1}
+  .step .tx b{display:block;font-size:14px;font-weight:700}
+  .step .tx span{display:block;color:var(--app-muted);font-size:12.5px;line-height:1.45}
+  .step .tag{flex:none;font-family:"Exo 2",system-ui,sans-serif;font-size:10.5px;letter-spacing:.05em;color:var(--app-muted);padding-top:4px}
+  .step.done .tag{color:var(--app-good)}
+  .step.now .tag{color:var(--app-accent)}
+  .bar{height:6px;border-radius:99px;background:var(--app-panel2);margin-top:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:62%;border-radius:99px;background:linear-gradient(90deg,var(--accent-subtle),var(--accent-bright))}
+  .app-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .app-chips span{
+    font-family:"Exo 2",system-ui,sans-serif;font-size:11px;color:var(--app-muted);
+    border:1px solid var(--app-line);border-radius:99px;padding:5px 11px;
+  }
+  .app-chips span b{color:var(--app-cyan);font-weight:600}
+  .float-card{
+    position:absolute;z-index:2;background:var(--app-panel);color:var(--app-ink);
+    border:1px solid var(--app-line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);
+    font-size:13px;max-width:250px;
+  }
+  .float-card b{display:flex;align-items:center;gap:8px;font-size:13.5px}
+  .float-card p{margin:4px 0 0;color:var(--app-muted);font-size:12.5px;line-height:1.5}
+  .float-card .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-bright);flex:none}
+  .fc-welcome{left:-18px;bottom:-30px}
+  .fc-control{right:-8px;top:-32px}
+  .hero-visual{position:relative;padding:8px 0}
+  @media (max-width:1020px){
+    .hero-in{grid-template-columns:minmax(0,1fr);gap:76px;padding-top:52px;padding-bottom:84px}
+    .fc-welcome{left:6px;bottom:-30px}
+    .fc-control{right:6px;top:-30px}
+    .hero-visual{margin-top:14px}
+  }
+  @media (max-width:560px){
+    .app-body{grid-template-columns:1fr}
+    .app-side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--app-line)}
+    .app-side .foot{display:none}
+    .float-card{max-width:210px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0}
+  .sec-head{max-width:760px}
+  .kicker{font-family:"Exo 2",system-ui,sans-serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-glow);font-weight:600}
+  h2{margin:14px 0 0;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+  .sec-head p{margin:16px 0 0;color:var(--muted);font-size:18px;text-wrap:pretty}
+
+  /* problem strip */
+  .problem{background:var(--bg2);border-bottom:1px solid var(--line);padding:0}
+  .problem-in{display:grid;grid-template-columns:repeat(3,1fr)}
+  .prob{padding:32px;border-left:1px solid var(--line)}
+  .prob:first-child{border-left:0;padding-left:0}
+  .prob .big{font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .prob .big span{color:var(--accent-bright)}
+  .prob p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+  @media (max-width:820px){
+    .problem-in{grid-template-columns:1fr}
+    .prob{border-left:0;border-top:1px solid var(--line);padding:26px 0}
+    .prob:first-child{border-top:0}
+  }
+
+  /* layers */
+  .layer-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .layer-tab{
+    text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;cursor:pointer;color:var(--ink);font:inherit;position:relative;
+    transition:border-color .2s ease-out, background .2s ease-out, box-shadow .2s ease-out;
+  }
+  .layer-tab:hover{border-color:var(--line-focus);background:var(--panel2)}
+  .layer-tab[aria-selected="true"]{border-color:var(--accent);background:var(--cosmic);box-shadow:var(--glow)}
+  .layer-tab .num{font-family:"Exo 2",system-ui,sans-serif;font-size:12px;color:var(--accent-glow);letter-spacing:.14em;font-weight:600}
+  .layer-tab h3{margin:10px 0 6px;font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .layer-tab p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+  .layer-tab .when{
+    display:inline-block;margin-top:14px;font-family:"Exo 2",system-ui,sans-serif;font-size:11px;
+    letter-spacing:.06em;color:var(--silver);border:1px solid var(--line-focus);
+    border-radius:99px;padding:4px 10px;
+  }
+  .layer-panel{
+    margin-top:16px;background:var(--app-bg);color:var(--app-ink);border:1px solid var(--app-line);
+    border-radius:var(--radius);padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;
+  }
+  .layer-panel h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .layer-panel .desc{color:var(--app-muted);margin:12px 0 0;font-size:16px}
+  .layer-panel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .layer-panel li{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--app-line);font-size:15.5px;align-items:flex-start}
+  .layer-panel li:first-child{border-top:0;padding-top:2px}
+  .layer-panel li svg{flex:none;margin-top:4px;color:var(--app-accent)}
+  .layer-panel li span{color:var(--app-muted)}
+  .layer-panel li b{color:var(--app-ink)}
+  @media (max-width:900px){
+    .layer-tabs{grid-template-columns:1fr}
+    .layer-panel{grid-template-columns:1fr;padding:24px;gap:24px}
+  }
+
+  /* welcome apps */
+  .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+  .pick-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .pick-card .ic{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+    background:var(--cosmic);border:1px solid var(--cosmic-2);color:var(--accent-glow);margin-bottom:16px;
+  }
+  .pick-card h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .pick-card>p{margin:9px 0 0;color:var(--muted);font-size:15.5px}
+  .pick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .pick-chips span{
+    font-size:13.5px;font-weight:600;color:var(--silver);
+    border:1px solid var(--line-focus);border-radius:99px;padding:6px 13px;background:var(--panel2);
+  }
+  .pick-note{margin:18px 0 0;font-size:14px;color:var(--faint)}
+  .pick-control{
+    margin-top:16px;border:1px dashed var(--cosmic-glow);border-radius:var(--radius);
+    padding:22px 32px;background:var(--bg2);display:flex;gap:20px;align-items:flex-start;
+  }
+  .pick-control svg{flex:none;margin-top:3px;color:var(--accent-glow)}
+  .pick-control p{margin:0;font-size:16px}
+  .pick-control p span{color:var(--muted)}
+  @media (max-width:820px){ .pick-grid{grid-template-columns:1fr} .pick-card{padding:24px} .pick-control{padding:22px 24px} }
+
+  /* profiles */
+  .profiles{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .profile-switch{
+    display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:38px;padding:6px;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  }
+  .profile-switch button{
+    font:inherit;font-weight:600;font-size:15.5px;padding:12px 20px;border-radius:12px;
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    transition:background .2s ease-out, color .2s ease-out, box-shadow .2s ease-out;
+  }
+  .profile-switch button:hover{color:var(--ink);background:var(--panel2)}
+  .profile-switch button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:var(--glow)}
+  .profile-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;margin-top:36px;align-items:start}
+  .profile-grid h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .profile-grid .desc{color:var(--muted);font-size:17.5px;margin:14px 0 0;text-wrap:pretty}
+  .profile-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pcol{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .pcol h4{margin:0 0 14px;font-family:"Exo 2",system-ui,sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .pcol.cut h4{color:var(--accent-glow)}
+  .pcol.keep h4{color:var(--silver)}
+  .pcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:15px}
+  .pcol li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+  .pcol li svg{flex:none;margin-top:3px}
+  .pcol.cut li svg{color:var(--accent-bright)}
+  .pcol.keep li svg{color:var(--silver)}
+  @media (max-width:900px){ .profile-grid{grid-template-columns:1fr;gap:28px} }
+  @media (max-width:560px){ .profile-cols{grid-template-columns:1fr} .profile-switch{display:flex} .profile-switch button{flex:1;padding:11px 8px;font-size:14.5px} }
+
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
+  .principle{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .principle .ic{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+    background:var(--cosmic);border:1px solid var(--cosmic-2);color:var(--accent-glow);margin-bottom:16px;
+  }
+  .principle h3{margin:0;font-size:20px;font-weight:800}
+  .principle p{margin:9px 0 0;color:var(--muted);font-size:15.5px}
+  @media (max-width:760px){ .principles{grid-template-columns:1fr} }
+
+  .not-box{
+    margin-top:16px;border:1px dashed var(--cosmic-glow);
+    border-radius:var(--radius);padding:24px 32px;display:flex;gap:24px;align-items:flex-start;
+    background:var(--bg2);
+  }
+  .not-box .o-mark{font-size:32px;font-weight:700;color:var(--accent-bright);line-height:1;flex:none}
+  .not-box p{margin:0;font-size:16.5px}
+  .not-box p b{font-weight:800}
+  .not-box p span{color:var(--muted)}
+
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .road-col{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .road-col h3{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:16px;font-weight:800}
+  .road-col h3 .tag{font-family:"Exo 2",system-ui,sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:99px;font-weight:600}
+  .tag-done{background:var(--cosmic);color:var(--accent-glow);border:1px solid var(--cosmic-2)}
+  .tag-now{background:var(--accent);color:var(--accent-ink)}
+  .tag-next{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .road-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;font-size:15px;color:var(--muted)}
+  .road-col li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+  .road-col li svg{flex:none;margin-top:3px}
+  .road-col .done li svg{color:var(--accent-glow)}
+  .road-col .now li svg{color:var(--accent-bright)}
+  .road-col .next li svg{color:var(--faint)}
+  .road-col li b{color:var(--ink);font-weight:700}
+  @media (max-width:900px){ .road{grid-template-columns:1fr} }
+
+  /* faq */
+  .faq{max-width:820px;margin-top:40px}
+  details{border-top:1px solid var(--line)}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:20px 4px;font-weight:700;font-size:17.5px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--accent-glow);font-weight:500;transition:transform .25s ease-out, border-color .2s ease-out}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details p{margin:0;padding:0 4px 22px;color:var(--muted);max-width:44em}
+  details p a{color:var(--accent-glow);font-weight:600}
+
+  /* cta + footer */
+  .cta{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg) 85%);color:var(--app-ink);border-top:1px solid var(--line)}
+  .cta .hero-ring{border-color:color-mix(in srgb, var(--accent-muted) 55%, transparent);right:auto;left:-220px;top:auto;bottom:-320px}
+  .cta-in{position:relative;padding-top:88px;padding-bottom:88px;text-align:center}
+  .cta h2{color:var(--app-ink);max-width:16em;margin-left:auto;margin-right:auto}
+  .cta p{color:var(--app-muted);max-width:36em;margin:18px auto 0;font-size:17.5px}
+  .cta .hero-cta{justify-content:center}
+  .cta .btn-ghost{color:var(--app-ink);border-color:var(--line-focus)}
+  footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;color:var(--muted);font-size:14.5px}
+  .foot-in .wordmark{font-size:16px;color:var(--ink)}
+  .foot-in a{color:var(--muted);font-weight:600;text-decoration:none;padding:8px 2px}
+  .foot-in a:hover{color:var(--ink)}
+  .foot-in .right{margin-left:auto;font-family:"Exo 2",system-ui,sans-serif;font-size:12.5px}
+  @media (max-width:640px){ section{padding:64px 0} .cta-in{padding-top:64px;padding-bottom:64px} .foot-in .right{margin-left:0} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#top" aria-label="NØVA OS — nahoru">N<span class="o">Ø</span>VA&nbsp;OS <small>ALPHA</small></a>
+    <nav class="nav-links" aria-label="Sekce stránky">
+      <a href="#jak-to-funguje">Jak to bude fungovat</a>
+      <a href="#profily">Profily</a>
+      <a href="#principy">Bezpečnost</a>
+      <a href="#stav">Stav projektu</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/KubiikSvK/Nova-OS" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05.78 2.12v3.14c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-ring" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <span class="status"><span class="dot"></span> Alpha · hotová verze ke stažení zatím není</span>
+        <h1>Čistší instalace Windows pro hraní. Bez <span class="strike">bloatwaru</span> a bez <span class="hl">cizího ISO</span>.</h1>
+        <p class="lede">NØVA OS je připravovaný nástroj, který z <strong>oficiálního Microsoft ISO</strong> připraví instalační médium bez vybraných předinstalovaných aplikací a zbytečných služeb. Po instalaci <strong>Welcome</strong> dokončí nastavení tvého účtu, má ti dát na výběr ze seznamu programů, které opravdu používáš — vybrané nainstaluje přes <strong>winget</strong> — a doporučit ovladače pro tvůj hardware. <strong>Control Center</strong> má hlídat výkon a změny po aktualizacích Windows.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/KubiikSvK/Nova-OS" target="_blank" rel="noopener">Sledovat vývoj na GitHubu</a>
+          <a class="btn btn-ghost" href="#jak-to-funguje">Jak to bude fungovat</a>
+        </div>
+        <p class="hero-note">Cíl: <b>standardní Windows 11 Pro</b> · potřebuješ vlastní licenci Windows · zatím alpha</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-card fc-control" aria-hidden="true">
+          <b><span class="pulse-dot"></span> Control Center</b>
+          <p>Má upozornit, když aktualizace změní nastavené tweaky.</p>
+        </div>
+
+        <div class="app" role="img" aria-label="Ukázka připravované aplikace NØVA OS Builder: příprava instalačního ISO v několika krocích">
+          <div class="app-bar">
+            <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+            <span class="title">N<span>Ø</span>VA OS</span>
+            <span class="where">BUILDER</span>
+          </div>
+          <div class="app-body">
+            <div class="app-side">
+              <div class="item on"><span class="n">01</span> Builder</div>
+              <div class="item"><span class="n">02</span> Welcome</div>
+              <div class="item"><span class="n">03</span> Control Center</div>
+              <div class="foot">profil: gaming<br/>cíl: windows 11 pro<br/>stav: alpha</div>
+            </div>
+            <div class="app-main">
+              <h3>Příprava instalačního média</h3>
+              <div class="sub">Ukázka Builderu: oficiální ISO → instalační médium podle profilu</div>
+              <div class="steps">
+                <div class="step done">
+                  <span class="ic">✓</span>
+                  <div class="tx"><b>Stažení oficiálního ISO</b><span>Přímo od Microsoftu, ne upravený obraz od třetí strany</span></div>
+                  <span class="tag">HOTOVO</span>
+                </div>
+                <div class="step done">
+                  <span class="ic">✓</span>
+                  <div class="tx"><b>Odstranění bloatwaru z obrazu</b><span>Vybrané předinstalované aplikace se do nového systému vůbec nedostanou</span></div>
+                  <span class="tag">HOTOVO</span>
+                </div>
+                <div class="step now">
+                  <span class="ic"></span>
+                  <div class="tx">
+                    <b>Nastavení v instalačním obrazu</b>
+                    <span>Úpravy, které lze provést ještě před instalací (ISO-based tweaky)</span>
+                    <div class="bar"><i></i></div>
+                  </div>
+                  <span class="tag">BĚŽÍ</span>
+                </div>
+                <div class="step">
+                  <span class="ic">4</span>
+                  <div class="tx"><b>Přidání Welcome + Control Center</b><span>Aby byly po instalaci připravené k použití</span></div>
+                  <span class="tag">ČEKÁ</span>
+                </div>
+              </div>
+              <div class="app-chips">
+                <span>zůstává zapnuté: <b>Defender</b></span>
+                <span>zůstává zapnuté: <b>Firewall</b></span>
+                <span>zůstává zapnuté: <b>Windows Update</b></span>
+                <span>zůstává: <b>Recovery</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card fc-welcome" aria-hidden="true">
+          <b><span class="pulse-dot"></span> Welcome</b>
+          <p>Po instalaci dokončí nastavení, nechá tě vybrat programy ze seznamu a nainstaluje je přes winget.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div class="problem">
+    <div class="wrap problem-in">
+      <div class="prob">
+        <div class="big">Nový Windows <span>není prázdný</span></div>
+        <p>I čistá instalace obsahuje předinstalované aplikace, nabídky a služby, které při hraní nepotřebuješ a které běží na pozadí.</p>
+      </div>
+      <div class="prob">
+        <div class="big">Aktualizace mohou nastavení <span>změnit</span></div>
+        <p>Větší aktualizace Windows umí přepsat ručně nastavené tweaky nebo vrátit odstraněné aplikace. Právě to má Control Center po aktualizaci zkontrolovat a ukázat ti.</p>
+      </div>
+      <div class="prob">
+        <div class="big">Upravené ISO od <span>cizího člověka</span>?</div>
+        <p>U předem upraveného Windows z internetu nevíš, co v něm autor změnil. NØVA OS proto vychází z oficiálního média Microsoftu a změny dělá až nástroj u tebe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYERS -->
+  <section id="jak-to-funguje">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Jak to bude probíhat</div>
+        <h2>Tři kroky od ISO po hotový systém</h2>
+        <p>Nejdřív Builder připraví instalační médium, potom Welcome po instalaci dokončí nastavení tvého účtu a nakonec má Control Center sledovat systém i po aktualizacích. Klikni na krok a podívej se, co přesně se v něm stane.</p>
+      </div>
+
+      <div class="layer-tabs" role="tablist" aria-label="Vrstvy NØVA OS">
+        <button class="layer-tab" role="tab" id="tab-builder" aria-selected="true" aria-controls="layer-panel" data-layer="builder">
+          <span class="num">VRSTVA 01</span>
+          <h3>Builder</h3>
+          <p>Na tvém PC připraví instalační médium z oficiálního ISO.</p>
+          <span class="when">PŘED INSTALACÍ</span>
+        </button>
+        <button class="layer-tab" role="tab" id="tab-welcome" aria-selected="false" aria-controls="layer-panel" data-layer="welcome">
+          <span class="num">VRSTVA 02</span>
+          <h3>Welcome</h3>
+          <p>Po instalaci a prvním přihlášení dokončí nastavení tvého účtu.</p>
+          <span class="when">PO OOBE</span>
+        </button>
+        <button class="layer-tab" role="tab" id="tab-control" aria-selected="false" aria-controls="layer-panel" data-layer="control">
+          <span class="num">VRSTVA 03</span>
+          <h3>Control Center</h3>
+          <p>Má sledovat výkon a změny, které přinesou aktualizace.</p>
+          <span class="when">PO INSTALACI</span>
+        </button>
+      </div>
+
+      <div class="layer-panel" id="layer-panel" role="tabpanel" aria-live="polite">
+        <div>
+          <h3 id="layer-title"></h3>
+          <p class="desc" id="layer-desc"></p>
+        </div>
+        <ul id="layer-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WELCOME APPS -->
+  <section id="programy" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Plán pro Welcome</div>
+        <h2>Místo bloatware to, co opravdu používáš</h2>
+        <p>Odstranit předinstalované aplikace nemá znamenat, že po instalaci budeš všechno hledat a stahovat ručně. V plánu je, že Welcome po prvním přihlášení ukáže předem vybraný seznam aplikací — katalog programů, které lidé opravdu používají. Ty si sám zaškrtneš ty, které chceš, a Welcome je stáhne a nainstaluje přes winget (Windows Package Manager od Microsoftu). K tomu má doporučit ovladače pro tvůj hardware. Jde o plánovanou funkci v alpha vývoji, ne o hotovou součást.</p>
+      </div>
+
+      <div class="pick-grid">
+        <article class="pick-card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Seznam aplikací, výběr je na tobě</h3>
+          <p>Welcome má obsahovat předem vybraný katalog aplikací — komunikaci, herní klienty i běžné nástroje. Projdeš si seznam, zaškrtneš jen to, co opravdu chceš, a zbytek se vůbec nenainstaluje. Vybrané programy pak Welcome stáhne a nainstaluje přes winget, oficiální správce balíčků ve Windows.</p>
+          <div class="pick-chips" aria-label="Příklady programů">
+            <span>Discord</span><span>Steam</span><span>WinRAR</span><span>7-Zip</span>
+            <span>prohlížeč podle tvého výběru</span><span>OBS Studio</span><span>Spotify</span>
+          </div>
+          <p class="pick-note">Příklady z plánovaného katalogu — finální seznam aplikací se bude teprve skládat.</p>
+        </article>
+
+        <article class="pick-card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+          <h3>Ovladače podle tvého hardwaru</h3>
+          <p>Welcome má rozpoznat klíčový hardware a doporučit k němu ovladače i doprovodné aplikace výrobců — takže po instalaci nebudeš lovit správnou verzi po webech. Stahovat se má z oficiálních zdrojů výrobců. Ovladače nejsou součástí seznamu aplikací instalovaných přes winget — Welcome je má jen doporučit podle tvé sestavy.</p>
+          <div class="pick-chips" aria-label="Příklady ovladačů a doprovodných aplikací">
+            <span>NVIDIA App pro grafiky NVIDIA</span><span>AMD Software pro grafiky AMD</span>
+            <span>nástroje Intelu pro jeho hardware</span><span>ovladače čipsetu, zvuku a sítě</span>
+          </div>
+          <p class="pick-note">Doporučení podle detekovaného hardwaru — co přesně se nabídne, záleží na tvé sestavě.</p>
+        </article>
+      </div>
+
+      <div class="pick-control">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+        <p><b>Vždy volitelné a pod tvojí kontrolou.</b> <span>Nic se nenainstaluje automaticky ani bez tvého výběru — přes winget se stáhnou jen aplikace, které si v seznamu sám zaškrtneš. Když nechceš nic, přeskočíš to a systém zůstane čistý.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILES -->
+  <section class="profiles" id="profily">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Profily</div>
+        <h2>Vybereš si podle toho, jak PC používáš</h2>
+        <p>Profil určuje, které aplikace a služby se odstraní nebo vypnou — a co naopak zůstane zapnuté. Cílem je méně zbytečností na pozadí a přehlednější systém, ne slib konkrétního nárůstu FPS.</p>
+      </div>
+
+      <div class="profile-switch" role="tablist" aria-label="Výběr profilu">
+        <button role="tab" aria-selected="true" data-profile="gaming">Gaming</button>
+        <button role="tab" aria-selected="false" data-profile="streaming">Gaming &amp; Streaming</button>
+        <button role="tab" aria-selected="false" data-profile="everyday">Everyday</button>
+      </div>
+
+      <div class="profile-grid" aria-live="polite">
+        <div>
+          <h3 id="profile-title"></h3>
+          <p class="desc" id="profile-desc"></p>
+        </div>
+        <div class="profile-cols">
+          <div class="pcol cut">
+            <h4>Profil odstraní / vypne</h4>
+            <ul id="profile-cut"></ul>
+          </div>
+          <div class="pcol keep">
+            <h4>Zůstane zapnuté / chráněné</h4>
+            <ul id="profile-keep"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principy">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Bezpečnost a hranice</div>
+        <h2>Co NØVA OS nebude dělat</h2>
+        <p>Méně bloatwaru nemá znamenat vypnuté zabezpečení, zablokované aktualizace ani systém, který po první chybě nejde obnovit.</p>
+      </div>
+
+      <div class="principles">
+        <article class="principle">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+          <h3>Jen oficiální Microsoft médium</h3>
+          <p>Builder pracuje s pravým ISO od Microsoftu a úpravy dělá až u tebe na PC. Nestahuješ žádný předem upravený obraz systému od třetí strany.</p>
+        </article>
+        <article class="principle">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Zabezpečení zůstává zapnuté</h3>
+          <p>Defender, Firewall, Windows Update i Recovery zůstávají zapnuté. V katalogu úprav jsou vedené jako chráněné komponenty, na které debloat nesahá.</p>
+        </article>
+        <article class="principle">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+          <h3>Aktualizace se neblokují</h3>
+          <p>Windows Update zůstává zapnutý. Control Center má po aktualizaci zkontrolovat, jestli nezměnila sledované tweaky nebo nevrátila odstraněnou aplikaci, a výsledek ti ukázat.</p>
+        </article>
+        <article class="principle">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></div>
+          <h3>Víš, co se mění</h3>
+          <p>Každý tweak v katalogu má určenou vrstvu (instalační obraz, nebo až po instalaci) a úroveň rizika. Žádné nepojmenované „optimalizace“, u kterých nevíš, co udělaly.</p>
+        </article>
+      </div>
+
+      <div class="not-box">
+        <div class="o-mark" aria-hidden="true">Ø</div>
+        <p><b>Co NØVA OS není a co potřebuješ:</b> <span>není to vlastní operační systém ani „upravený Windows“ ke stažení, neobsahuje licenci a neobchází aktivaci. Potřebuješ vlastní licenci Windows — cílovou edicí je standardní Windows 11 Pro.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="stav" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Stav projektu</div>
+        <h2>Můžeš si to už stáhnout? Zatím ne.</h2>
+        <p>Projekt je v alpha fázi: základ aplikace a katalogu úprav stojí, ale celý průchod od ISO po nainstalovaný a hlídaný systém se teprve skládá. Na GitHubu najdeš kód a dokumentaci, ne hotový instalátor pro běžné použití.</p>
+      </div>
+
+      <div class="road">
+        <div class="road-col">
+          <h3><span class="tag tag-done">Hotový základ</span></h3>
+          <ul class="done">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Vizuální identita a navigace</b> aplikace v C# a WinUI 3</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Lokalizace</b> a konfigurační model profilů</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tweak katalog</b> s vrstvami, rizikem a chráněnými komponentami</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Základy</b> Welcome a Control Center</span></li>
+          </ul>
+        </div>
+        <div class="road-col">
+          <h3><span class="tag tag-now">Rozpracováno</span></h3>
+          <ul class="now">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>ISO engine</b> — práce s instalačním obrazem od stažení po sestavení média</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Provisioning</b> — přibalení Welcome a Control Center do instalace</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Jeden sdílený manifest</b> tweaků pro všechny tři aplikace</span></li>
+          </ul>
+        </div>
+        <div class="road-col">
+          <h3><span class="tag tag-next">Další kroky</span></h3>
+          <ul class="next">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>End-to-end test ve VM</b> — od ISO přes OOBE po hlídání tweaků</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Ověření napříč buildy</b> Windows, aby debloat nerozbil Store ani OOBE</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Seznam aplikací ve Welcome</b> — uživatel si sám vybere, co chce, a vybrané se nainstaluje přes winget; k tomu doporučení ovladačů podle detekovaného hardwaru</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>První verze ke stažení</b> pro testery přes GitHub Releases</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Časté otázky</div>
+        <h2>Otázky před stažením</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Můžu si NØVA OS stáhnout už teď?<span class="plus">+</span></summary>
+          <p>Ne jako hotový produkt. Projekt je v alpha fázi, takže na GitHubu najdeš zdrojový kód a dokumentaci, ale ne instalátor, který bychom doporučili na hlavní počítač. Až bude verze vhodná k testování, objeví se v GitHub Releases.</p>
+        </details>
+        <details>
+          <summary>Potřebuju vlastní licenci Windows?<span class="plus">+</span></summary>
+          <p>Ano. NØVA OS licenci neobsahuje a aktivaci neobchází. Cílovou edicí je standardní Windows 11 Pro, takže potřebuješ vlastní platnou licenci pro tuhle edici.</p>
+        </details>
+        <details>
+          <summary>Je to upravený Windows, nebo vlastní operační systém?<span class="plus">+</span></summary>
+          <p>Ani jedno. NØVA OS je sada nástrojů pro Windows: Builder připraví instalační médium z oficiálního Microsoft ISO, Welcome dokončí nastavení po instalaci a Control Center má systém dál sledovat. Základem vždy zůstává oficiální Windows od Microsoftu.</p>
+        </details>
+        <details>
+          <summary>Vypne to Defender, Firewall nebo aktualizace?<span class="plus">+</span></summary>
+          <p>Ne. Defender, Firewall, Windows Update i Recovery zůstávají zapnuté a jsou vedené jako chráněné komponenty. Control Center má po aktualizaci jen zkontrolovat, jestli nezměnila sledované nastavení, a ukázat ti to.</p>
+        </details>
+        <details>
+          <summary>Nainstaluje mi Welcome Discord, Steam a ovladače automaticky?<span class="plus">+</span></summary>
+          <p>Ne. V plánu je, že Welcome po instalaci ukáže předem vybraný seznam aplikací — například Discord, Steam nebo WinRAR — a ty si sám zaškrtneš, které opravdu chceš. Jen ty vybrané se pak stáhnou a nainstalují přes winget (Windows Package Manager). Ovladače a doprovodné aplikace, třeba NVIDIA App pro grafiku NVIDIA, má Welcome doporučit podle tvého hardwaru. Jde zatím o plánovanou funkci v alpha vývoji, ne o hotovou součást.</p>
+        </details>
+        <details>
+          <summary>Zvýší mi to FPS ve hrách?<span class="plus">+</span></summary>
+          <p>To neslibujeme a žádné konkrétní číslo neuvádíme. Cílem je čistší instalace s méně předinstalovanými aplikacemi a službami na pozadí. Jestli a o kolik se to projeví na výkonu, závisí na tvém hardwaru a hře.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="hero-ring" aria-hidden="true"></div>
+    <div class="wrap cta-in">
+      <div class="kicker">Stav: alpha</div>
+      <h2>Hotová verze zatím není. Vývoj můžeš sledovat.</h2>
+      <p>Celý vývoj probíhá veřejně na GitHubu — kód, dokumentace i to, co zatím nefunguje. Dokud tam nebude verze ke stažení pro testery, ber NØVA OS jako rozpracovaný projekt, ne jako hotový nástroj na hlavní PC.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/KubiikSvK/Nova-OS" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.35.78 1.05.78 2.12v3.14c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          Sledovat KubiikSvK/Nova-OS
+        </a>
+        <a class="btn btn-ghost" href="#jak-to-funguje">Přečíst, jak to bude fungovat</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="wordmark">N<span class="o">Ø</span>VA&nbsp;OS</span>
+    <a href="#jak-to-funguje">Jak to bude fungovat</a>
+    <a href="#profily">Profily</a>
+    <a href="#stav">Stav projektu</a>
+    <a href="https://github.com/KubiikSvK/Nova-OS" target="_blank" rel="noopener">GitHub</a>
+    <span class="right">Windows je ochranná známka Microsoftu. NØVA OS není produkt Microsoftu.</span>
+  </div>
+</footer>
+
+<script>
+  var CHECK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var CROSS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var SHIELD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg>';
+
+  var LAYERS = {
+    builder: {
+      title: 'Builder — instalační médium připravíš předem',
+      desc: 'Builder běží na tvém současném PC ještě před reinstalací a pracuje přímo s instalačním obrazem. Výsledkem je instalační médium, které si sám vytvoříš — ne hotový Windows ke stažení od nás.',
+      items: [
+        ['Stáhne oficiální ISO', ' — pravé médium od Microsoftu pro Windows 11 Pro, ne upravený obraz od třetí strany.'],
+        ['Odstraní vybraný bloatware z obrazu', ' — předinstalované aplikace podle zvoleného profilu se do nového systému vůbec nedostanou.'],
+        ['Použije nastavení pro instalační obraz', ' — úpravy, které lze provést ještě před instalací (tzv. ISO-based tweaky).'],
+        ['Přidá Welcome a Control Center', ' — aby byly po instalaci připravené k použití.']
+      ]
+    },
+    welcome: {
+      title: 'Welcome — nastavení po instalaci',
+      desc: 'Některá nastavení lze změnit až pro konkrétní uživatelský účet, takže v instalačním obrazu udělat nejdou. Welcome se spustí po OOBE — průvodci prvním nastavením Windows — a dokončí je na jednom místě. V plánu je, že zároveň ukáže seznam vybraných aplikací, ze kterého si sám zvolíš, co chceš — a vybrané nainstaluje přes winget.',
+      items: [
+        ['Spustí se po prvním nastavení Windows', ' — jakmile projdeš průvodcem OOBE a přihlásíš se.'],
+        ['Dokončí nastavení tvého účtu', ' — tweaky, které Builder v instalačním obrazu nastavit nemohl.'],
+        ['Použije zvolený profil', ' — Gaming, Gaming & Streaming, nebo Everyday podle toho, jak počítač používáš.'],
+        ['Ukáže seznam vybraných aplikací', ' — plánovaný katalog například s Discordem, Steamem nebo WinRARem místo předinstalovaného bloatwaru. Sám si zaškrtneš, co opravdu chceš, a jen to se stáhne a nainstaluje přes winget (Windows Package Manager). Nic se nenainstaluje automaticky.'],
+        ['Doporučí ovladače podle hardwaru', ' — například NVIDIA App pro grafiky NVIDIA a obdobné nástroje AMD či Intelu, ideálně z oficiálních zdrojů výrobců. Tohle doporučení je oddělené od seznamu aplikací instalovaných přes winget.'],
+        ['Předá systém Control Centeru', ' — od té chvíle má na změny po aktualizacích dohlížet on.']
+      ]
+    },
+    control: {
+      title: 'Control Center — přehled i po aktualizacích',
+      desc: 'Tohle je plánovaná role Control Centeru, ne hotová funkce: aktualizace Windows mohou přepsat nastavené tweaky nebo vrátit odstraněné aplikace. Control Center má takové změny po aktualizaci najít a ukázat ti je, místo aby proběhly potichu.',
+      items: [
+        ['Má hlídat výkon systému', ' — přehled o tom, co systém zatěžuje a co se změnilo.'],
+        ['Má kontrolovat tweaky po aktualizacích', ' — upozornit tě, když Windows Update nějaký přepíše.'],
+        ['Má hlídat návrat odstraněných aplikací', ' — pokud se po aktualizaci vrátí, dozvíš se to.'],
+        ['Má držet přehled o zvoleném profilu', ' — abys viděl, v jakém stavu systém oproti tvému nastavení je.']
+      ]
+    }
+  };
+
+  var layerTitle = document.getElementById('layer-title');
+  var layerDesc = document.getElementById('layer-desc');
+  var layerList = document.getElementById('layer-list');
+  var layerTabs = Array.prototype.slice.call(document.querySelectorAll('.layer-tab'));
+
+  function renderLayer(key){
+    var data = LAYERS[key];
+    layerTitle.textContent = data.title;
+    layerDesc.textContent = data.desc;
+    layerList.innerHTML = data.items.map(function(item){
+      return '<li>' + CHECK + '<span><b>' + item[0] + '</b>' + item[1] + '</span></li>';
+    }).join('');
+    layerTabs.forEach(function(tab){
+      tab.setAttribute('aria-selected', tab.getAttribute('data-layer') === key ? 'true' : 'false');
+    });
+  }
+  layerTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ renderLayer(tab.getAttribute('data-layer')); });
+  });
+  renderLayer('builder');
+
+  var PROFILES = {
+    gaming: {
+      title: 'Gaming',
+      desc: 'Pro hráče, kteří chtějí co nejméně předinstalovaných aplikací a služeb na pozadí. Přínosem má být čistší a přehlednější systém — konkrétní nárůst FPS neslibujeme.',
+      cut: ['Předinstalovaný bloatware', 'Zbytečné služby na pozadí', 'Reklamní a doporučovací prvky', 'Vybraná telemetrie a personalizované nabídky'],
+      keep: ['Defender a Firewall', 'Windows Update', 'Recovery a obnovení systému', 'Ovladače a herní funkce Windows']
+    },
+    streaming: {
+      title: 'Gaming & Streaming',
+      desc: 'Pro hráče, kteří zároveň streamují. Odstraňuje podobné zbytečnosti jako Gaming, ale výslovně nechává být vše, na čem stojí vysílání — aby debloat nerozbil OBS ani zachytávání obrazu.',
+      cut: ['Předinstalovaný bloatware', 'Zbytečné služby na pozadí', 'Reklamní a doporučovací prvky', 'Nabídky a tipy během hraní a vysílání'],
+      keep: ['OBS a zachytávání obrazu', 'Audio funkce a směrování zvuku', 'Defender, Firewall a Update', 'Recovery a obnovení systému']
+    },
+    everyday: {
+      title: 'Everyday',
+      desc: 'Klidnější varianta pro běžné používání: odstraní zbytečnosti a reklamu, ale bez agresivních zásahů. Pro práci, školu i domácí počítač, kde je důležitější, aby všechno dál fungovalo.',
+      cut: ['Předinstalovaný bloatware', 'Reklamní a doporučovací prvky', 'Nabídky a tipy, které nikdo nechtěl', 'Zbytečné aplikace na pozadí'],
+      keep: ['Defender a Firewall', 'Windows Update', 'Store a běžné aplikace', 'Recovery a obnovení systému']
+    }
+  };
+
+  var profileTitle = document.getElementById('profile-title');
+  var profileDesc = document.getElementById('profile-desc');
+  var profileCut = document.getElementById('profile-cut');
+  var profileKeep = document.getElementById('profile-keep');
+  var profileTabs = Array.prototype.slice.call(document.querySelectorAll('.profile-switch button'));
+
+  function renderProfile(key){
+    var data = PROFILES[key];
+    profileTitle.textContent = data.title;
+    profileDesc.textContent = data.desc;
+    profileCut.innerHTML = data.cut.map(function(i){ return '<li>' + CROSS + '<span>' + i + '</span></li>'; }).join('');
+    profileKeep.innerHTML = data.keep.map(function(i){ return '<li>' + SHIELD + '<span>' + i + '</span></li>'; }).join('');
+    profileTabs.forEach(function(tab){
+      tab.setAttribute('aria-selected', tab.getAttribute('data-profile') === key ? 'true' : 'false');
+    });
+  }
+  profileTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ renderProfile(tab.getAttribute('data-profile')); });
+  });
+  renderProfile('gaming');
+</script>
+</body>
+</html>
