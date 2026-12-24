@@ -5,10 +5,10 @@ namespace Nova.Platform.Processes.Tests;
 
 public class StreamingProcessRunnerTests
 {
-    private static ProcessExecutionPolicy Policy(TimeSpan timeout, params string[] environment) => new(
+    private static ProcessExecutionPolicy Policy(TimeSpan timeout, string[]? environment = null) => new(
         WorkingDirectory: Path.GetTempPath(),
         Timeout: timeout,
-        EnvironmentAllowlist: environment.Length == 0 ? null : environment);
+        EnvironmentAllowlist: environment);
 
     private sealed class RecordingSink : IProcessOutputSink
     {

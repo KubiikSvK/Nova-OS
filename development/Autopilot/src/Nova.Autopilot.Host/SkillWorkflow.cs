@@ -143,7 +143,7 @@ public sealed class SkillWorkflow : ISkillWorkflow
         var processResult = await _processRunner.RunAsync(
             executable: skillName,
             arguments: BuildArguments(skillName, description, normalizedWorkspace),
-            policy: new ProcessExecutionPolicy(normalizedWorkspace),
+            policy: ProcessExecutionPolicy.WithSecureBaseline(normalizedWorkspace),
             cancellationToken: cancellationToken);
 
         if (processResult.Cancelled || cancellationToken.IsCancellationRequested)

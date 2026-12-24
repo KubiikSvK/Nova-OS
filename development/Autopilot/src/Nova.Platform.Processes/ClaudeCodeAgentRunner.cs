@@ -113,7 +113,7 @@ public sealed class ClaudeCodeAgentRunner : IAgentRunner
             executable,
             arguments,
             configuration.WorkingDirectory,
-            EnvironmentAllowlist: DefaultEnvironmentAllowlist()));
+            EnvironmentAllowlist: ProcessExecutionPolicy.SecureEnvironmentBaseline));
     }
 
     private static List<string> BuildArguments(AgentRunConfiguration configuration)
@@ -146,8 +146,6 @@ public sealed class ClaudeCodeAgentRunner : IAgentRunner
 
         return arguments;
     }
-
-    private static IReadOnlyCollection<string> DefaultEnvironmentAllowlist() => Array.Empty<string>();
 
     private static string? ExtractVersion(string output)
     {

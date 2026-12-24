@@ -66,19 +66,30 @@ public sealed class SafeProcessRunner : ISafeProcessRunner, IAsyncDisposable
             foreach (var arg in arguments)
                 psi.ArgumentList.Add(arg);
 
-            // Apply environment allowlist: clear, then add only allowed vars from current process.
-            if (policy.EnvironmentAllowlist is not null)
+            // Validate the allowlist before starting: null/empty = deny-all (valid), but
+            // invalid entries (empty, non-usable names, duplicates, denylisted
+            // loader/preload/startup variables) fail closed.
+            if (!ProcessExecutionPolicy.TryValidateEnvironmentAllowlist(policy.EnvironmentAllowlist, out var invalidEntries))
             {
-                psi.Environment.Clear();
-                foreach (var name in policy.EnvironmentAllowlist)
-                {
-                    var value = Environment.GetEnvironmentVariable(name);
-                    if (value is not null)
-                        psi.Environment[name] = value;
-                }
+                var described = string.Join(", ", invalidEntries.Select(ProcessExecutionPolicy.DescribeEntry));
+                return Fail(ErrorCodes.InvalidArgument,
+                    $"Invalid environment allowlist entries: {described}", started, arguments);
+            }
+
+            // Apply environment allowlist: clear, then add only allowed vars from current process.
+            // Null or empty allowlist => deny-all environment (no parent vars).
+            psi.Environment.Clear();
+            foreach (var name in policy.EnvironmentAllowlist ?? Array.Empty<string>())
+            {
+                var value = Environment.GetEnvironmentVariable(name);
+                if (value is not null)
+                    psi.Environment[name] = value;
             }
 
             process = new Process { StartInfo = psi };
+
+            // Start before associating with the Job Object.
+            process.Start();
 
             // Associate the process with a Job Object for process-tree termination.
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))

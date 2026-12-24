@@ -123,7 +123,7 @@ public sealed class CodexCliAgentRunner : IAgentRunner
             executable,
             arguments,
             configuration.WorkingDirectory,
-            EnvironmentAllowlist: Array.Empty<string>()));
+            EnvironmentAllowlist: ProcessExecutionPolicy.SecureEnvironmentBaseline));
     }
 
     private static string? ExtractVersion(string output)

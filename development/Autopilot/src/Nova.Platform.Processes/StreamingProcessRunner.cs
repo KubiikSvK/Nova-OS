@@ -78,16 +78,24 @@ public sealed class StreamingProcessRunner : ISafeProcessRunner, IStreamingProce
             foreach (var arg in arguments)
                 psi.ArgumentList.Add(arg);
 
-            // Environment allowlist: clear, then copy only approved variables.
-            if (policy.EnvironmentAllowlist is not null)
+            // Validate the allowlist before starting: null/empty = deny-all (valid), but
+            // invalid entries (empty, non-usable names, duplicates, denylisted
+            // loader/preload/startup variables) fail closed.
+            if (!ProcessExecutionPolicy.TryValidateEnvironmentAllowlist(policy.EnvironmentAllowlist, out var invalidEntries))
             {
-                psi.Environment.Clear();
-                foreach (var name in policy.EnvironmentAllowlist)
-                {
-                    var value = Environment.GetEnvironmentVariable(name);
-                    if (value is not null)
-                        psi.Environment[name] = value;
-                }
+                var described = string.Join(", ", invalidEntries.Select(ProcessExecutionPolicy.DescribeEntry));
+                return Fail(ErrorCodes.InvalidArgument,
+                    $"Invalid environment allowlist entries: {described}", started, arguments);
+            }
+
+            // Environment allowlist: clear, then copy only approved variables.
+            // Null or empty allowlist => deny-all environment (no parent vars).
+            psi.Environment.Clear();
+            foreach (var name in policy.EnvironmentAllowlist ?? Array.Empty<string>())
+            {
+                var value = Environment.GetEnvironmentVariable(name);
+                if (value is not null)
+                    psi.Environment[name] = value;
             }
 
             // Validate non-positive timeout before starting the process.
