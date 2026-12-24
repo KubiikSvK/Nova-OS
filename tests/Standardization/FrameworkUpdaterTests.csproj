@@ -1,30 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="MSTest.TestAdapter" />
     <PackageReference Include="MSTest.TestFramework" />
-    <PackageReference Include="Microsoft.Extensions.Http" />
-    <PackageReference Include="Moq" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\FidoOptions.cs" Link="FidoOptions.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\FidoResult.cs" Link="FidoResult.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\IFidoProvider.cs" Link="IFidoProvider.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\IFidoProcessRunner.cs" Link="IFidoProcessRunner.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\IFidoIntegrityVerifier.cs" Link="IFidoIntegrityVerifier.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\DefaultFidoIntegrityVerifier.cs" Link="DefaultFidoIntegrityVerifier.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\FidoProvider.cs" Link="FidoProvider.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\DefaultFidoProcessRunner.cs" Link="DefaultFidoProcessRunner.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\WindowsIsoDownloadOptions.cs" Link="WindowsIsoDownloadOptions.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\WindowsIsoDownloadProgress.cs" Link="WindowsIsoDownloadProgress.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\WindowsIsoDownloadResult.cs" Link="WindowsIsoDownloadResult.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\IWindowsIsoDownloadService.cs" Link="IWindowsIsoDownloadService.cs" />
-    <Compile Include="..\..\..\apps\Builder\NovaOS.Builder\Services\WindowsIsoDownloadService.cs" Link="WindowsIsoDownloadService.cs" />
+    <Compile Include="..\..\tools\Standardization\FrameworkUpdater.cs" Link="FrameworkUpdater.cs" />
   </ItemGroup>
 </Project>

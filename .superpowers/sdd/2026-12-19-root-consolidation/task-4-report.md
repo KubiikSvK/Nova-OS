@@ -41,7 +41,7 @@ MSTest suite (6 tests): single-target net11→net10, WinUI net11→net10-windows
 ## Commit
 Committed on branch `work` with message "standardize Autopilot projects to .NET 10 LTS". Only task-related files were staged; pre-existing unrelated uncommitted changes were preserved untouched.
 
-Commit hash: 05ceb01
+Commit hash: 74953a7
 Test summary: FrameworkUpdaterTests 6/6, Consolidation 1/1, Builder 35/35, Autopilot Storage 12/12 — all passing.
 
 ## Concerns

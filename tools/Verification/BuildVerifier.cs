@@ -1,6 +1,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace NovaOS.Verification;
 
@@ -56,7 +58,7 @@ public sealed class BuildVerificationResult
 public sealed class BuildVerifier
 {
     private const string SolutionFile = "NovaOS.slnx";
-    private const int ProcessTimeoutMilliseconds = 300_000; // 5 minutes
+    private const int DefaultProcessTimeoutMilliseconds = 300_000; // 5 minutes
     private readonly string _repoRoot;
     private readonly string _artifactsDir;
 
@@ -73,15 +75,16 @@ public sealed class BuildVerifier
     /// <summary>
     /// Runs the full build and test verification.
     /// </summary>
+    /// <param name="cancellationToken">Token to cancel the operation. Cancellation terminates any
+    /// in-flight child process and returns a failed result rather than throwing.</param>
     /// <returns>A <see cref="BuildVerificationResult"/> containing exit codes and log paths.</returns>
-    public BuildVerificationResult RunBuild()
+    public BuildVerificationResult RunBuild(CancellationToken cancellationToken = default)
     {
-        var timestamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss");
-        var buildLogPath = Path.Combine(_artifactsDir, $"build_{timestamp}.log");
-        var testLogPath = Path.Combine(_artifactsDir, $"test_{timestamp}.log");
+        var buildLogPath = UniqueLogPath("build");
+        var testLogPath = UniqueLogPath("test");
 
-        var buildResult = RunDotnetBuild(buildLogPath);
-        var testResult = RunDotnetTest(testLogPath);
+        var buildResult = RunDotnetBuild(buildLogPath, cancellationToken);
+        var testResult = RunDotnetTest(testLogPath, cancellationToken);
 
         var combinedOutput = $"=== BUILD ===\n{buildResult.Output}\n\n=== TEST ===\n{testResult.Output}";
 
@@ -103,7 +106,9 @@ public sealed class BuildVerifier
     /// <summary>
     /// Runs `dotnet build` for the solution using shell redirection to avoid pipe deadlocks.
     /// </summary>
-    private (int ExitCode, string Output, TimeSpan Duration) RunDotnetBuild(string logPath)
+    private (int ExitCode, string Output, TimeSpan Duration) RunDotnetBuild(
+        string logPath,
+        CancellationToken cancellationToken)
     {
         var solutionPath = Path.Combine(_repoRoot, SolutionFile);
         var startInfo = new ProcessStartInfo
@@ -116,13 +121,13 @@ public sealed class BuildVerifier
         };
 
         var stopwatch = Stopwatch.StartNew();
-        var exitCode = RunProcessWithTimeout(startInfo, out var output);
+        var exitCode = RunProcessWithTimeout(startInfo, DefaultProcessTimeoutMilliseconds, cancellationToken, out var output);
         stopwatch.Stop();
 
         // output is empty when using shell redirection; read from the log file instead
         if (File.Exists(logPath))
         {
-            output = File.ReadAllText(logPath);
+            output = ReadLogFileWithRetry(logPath);
         }
 
         return (exitCode, output, stopwatch.Elapsed);
@@ -131,7 +136,9 @@ public sealed class BuildVerifier
     /// <summary>
     /// Runs `dotnet test` for all known test projects using shell redirection.
     /// </summary>
-    private (int ExitCode, string Output, TimeSpan Duration) RunDotnetTest(string logPath)
+    private (int ExitCode, string Output, TimeSpan Duration) RunDotnetTest(
+        string logPath,
+        CancellationToken cancellationToken)
     {
         var testProjects = new[]
         {
@@ -149,6 +156,8 @@ public sealed class BuildVerifier
 
         foreach (var project in testProjects)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             var projectPath = Path.Combine(_repoRoot, project);
             if (!File.Exists(projectPath))
             {
@@ -158,7 +167,7 @@ public sealed class BuildVerifier
 
             combinedWriter.WriteLine($"=== TEST: {project} ===");
 
-            var perProjectLog = Path.Combine(_artifactsDir, $"test_{Guid.NewGuid():N}.log");
+            var perProjectLog = UniqueLogPath($"test_{Path.GetFileNameWithoutExtension(project)}");
             var startInfo = new ProcessStartInfo
             {
                 FileName = "cmd",
@@ -168,12 +177,12 @@ public sealed class BuildVerifier
                 CreateNoWindow = true
             };
 
-            var exitCode = RunProcessWithTimeout(startInfo, out var output);
+            var exitCode = RunProcessWithTimeout(startInfo, DefaultProcessTimeoutMilliseconds, cancellationToken, out var output);
 
             // output is empty when using shell redirection; read from the per-project log file instead
             if (File.Exists(perProjectLog))
             {
-                var fileContent = File.ReadAllText(perProjectLog);
+                var fileContent = ReadLogFileWithRetry(perProjectLog);
                 combinedWriter.WriteLine(fileContent);
             }
 
@@ -194,27 +203,84 @@ public sealed class BuildVerifier
         return (overallExitCode, fullOutput, stopwatch.Elapsed);
     }
 
-    private static int RunProcessWithTimeout(ProcessStartInfo startInfo, out string output)
+    private static int RunProcessWithTimeout(
+        ProcessStartInfo startInfo,
+        int timeoutMilliseconds,
+        CancellationToken cancellationToken,
+        out string output)
     {
         output = string.Empty;
         using var process = Process.Start(startInfo)!;
 
-        var exited = process.WaitForExit(ProcessTimeoutMilliseconds);
+        using var timeoutCts = new CancellationTokenSource(timeoutMilliseconds);
+        using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeoutCts.Token);
 
-        if (!exited)
+        using (linkedCts.Token.Register(state =>
         {
+            var proc = (Process)state!;
             try
             {
-                process.Kill();
+                if (!proc.HasExited)
+                {
+                    proc.Kill();
+                }
             }
             catch
             {
                 // Process may already be gone.
             }
-            return -1;
-        }
+        }, process))
+        {
+            var exited = process.WaitForExit(timeoutMilliseconds);
+            if (!exited)
+            {
+                try
+                {
+                    process.Kill();
+                }
+                catch
+                {
+                    // Process may already be gone.
+                }
+                return -1;
+            }
 
-        return process.ExitCode;
+            return process.ExitCode;
+        }
+    }
+
+    private static string ReadLogFileWithRetry(string path, int maxRetries = 10, int delayMilliseconds = 100)
+    {
+        for (int i = 0; i < maxRetries; i++)
+        {
+            try
+            {
+                using var stream = new FileStream(path, FileMode.Open, FileAccess.Read,
+                    FileShare.ReadWrite | FileShare.Delete);
+                using var reader = new StreamReader(stream);
+                return reader.ReadToEnd();
+            }
+            catch (IOException)
+            {
+                if (i == maxRetries - 1)
+                    throw;
+                Thread.Sleep(delayMilliseconds);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                if (i == maxRetries - 1)
+                    throw;
+                Thread.Sleep(delayMilliseconds);
+            }
+        }
+        return string.Empty;
+    }
+
+    private static string UniqueLogPath(string prefix)
+    {
+        return Path.Combine(
+            Path.GetTempPath(),
+            $"{prefix}_{Guid.NewGuid():N}.log");
     }
 
     private static string FindRepoRoot()

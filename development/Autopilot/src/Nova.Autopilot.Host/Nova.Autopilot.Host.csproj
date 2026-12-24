@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Nova.Autopilot.Services\Nova.Autopilot.Services.csproj" />
     <ProjectReference Include="..\Nova.Autopilot.Storage\Nova.Autopilot.Storage.csproj" />
     <ProjectReference Include="..\Nova.Platform.Contracts\Nova.Platform.Contracts.csproj" />
     <ProjectReference Include="..\Nova.Platform.Diagnostics\Nova.Platform.Diagnostics.csproj" />

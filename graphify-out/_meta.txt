@@ -1,0 +1,5 @@
+node0: {"id": "readme_nova_os", "label": "NØVA OS", "file_type": "concept", "source_file": "C:\\Users\\jvane\\Projekty\\NOVA-OS\\README.md", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null, "rationale": "Not a replacement operating system and not a modified Windows distribution; it works with genuine Windows installation media and configures the installation experience around the user's choices."}
+node1: {"id": "readme_nova_ecosystem", "label": "The NØVA ecosystem", "file_type": "concept", "source_file": "C:\\Users\\jvane\\Projekty\\NOVA-OS\\README.md", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null}
+edge0: {"source": "readme_nova_os", "target": "readme_nova_ecosystem", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "C:\\Users\\jvane\\Projekty\\NOVA-OS\\README.md", "source_location": null, "weight": 1.0}
+coverage keys: ['C:\\Users\\jvane\\Projekty\\NOVA-OS\\README.md']
+coverage value sample: 308

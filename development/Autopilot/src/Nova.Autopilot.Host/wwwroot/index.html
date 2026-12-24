@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <title>NØVA OS — Developer Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-subtle: #12121a;
+            --card: #1a1a24;
+            --border: #2a2a3a;
+            --fg: #e8e8f0;
+            --muted: #6b6b80;
+            --accent: #bd93f9;
+            --accent-hover: #c4a0f8;
+            --danger: #ff7979;
+            --success: #79ff79;
+            --warning: #ffc94a;
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f5f0;
+            --bg-subtle: #e8e8e0;
+            --card: #ffffff;
+            --border: #d0d0d8;
+            --fg: #111111;
+            --muted: #555555;
+            --accent: #6c5dd6;
+            --danger: #d13438;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            margin: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--fg);
+        }
+
+        /* Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .app {
+                grid-template-columns: 280px 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .app {
+                grid-template-columns: 280px 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Sidebar navigation */
+        .sidebar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.875rem;
+            height: fit-content;
+        }
+
+        .sidebar h2 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin: 0 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            color: var(--muted);
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 0.25rem 0;
+            font-size: 0.875rem;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .nav-link:hover {
+            background: rgba(189, 147, 249, 0.15);
+            color: var(--accent);
+        }
+
+        .nav-link.active {
+            background: rgba(189, 147, 249, 0.25);
+            color: var(--accent);
+        }
+
+        /* Main content */
+        .main {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin: 0 0 0.75rem 0;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card:hover {
+            border-color: rgba(189, 147, 249, 0.3);
+        }
+
+        .card h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .card p {
+            font-size: 0.8125rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Status pills */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-Draft { background: rgba(255, 175, 0, 0.15); color: #ffb500; }
+        .status-Analyzing { background: rgba(255, 150, 0, 0.15); color: #ff9600; }
+        .status-Proposed { background: rgba(189, 147, 249, 0.15); color: var(--accent); }
+        .status-AwaitingApproval { background: rgba(100, 100, 220, 0.15); color: #6466dc; }
+        .status-Queued { background: rgba(255, 200, 0, 0.15); color: #ffc800; }
+        .status-PreparingWorkspace { background: rgba(255, 100, 150, 0.15); #ff6496; }
+        .status-Running { background: rgba(255, 255, 0, 0.15); color: #fff; }
+        .status-Validating { background: rgba(100, 200, 255, 0.15); color: #64c8ff; }
+        .status-Reviewing { background: rgba(255, 180, 255, 0.15); color: #ffb4ff; }
+        .status-Repairing { background: rgba(255, 255, 0, 0.15); color: #fff; }
+        .status-Completed { background: rgba(79, 215, 79, 0.15); color: #4fd74f; }
+        .status-Failed { background: rgba(255, 100, 100, 0.15); color: #ff6464; }
+        .status-Cancelled { background: rgba(180, 180, 200, 0.15); color: #b4b4c8; }
+        .status-Escalated { background: rgba(255, 150, 100, 0.15); color: #ff9664; }
+        .status-NeedsRecovery { background: rgba(255, 200, 0, 0.15); color: #ffc800; }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--bg-subtle);
+            color: var(--muted);
+            font-size: 0.75rem;
+            text-align: left;
+            padding: 0.5rem 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover td {
+            background: rgba(189, 147, 249, 0.05);
+        }
+
+        .status-badge {
+            padding: 0.125rem 0.375rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Forms */
+        .form-control {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--fg);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(189, 147, 249, 0.15);
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--border);
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Empty state */
+        .empty {
+            color: var(--muted);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            min-width: 200px;
+            z-index: 1000;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .spinner {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>NØVA OS Dashboard</h2>
+            <a href="#" class="nav-link active" id="navTasks">Tasks</a>
+            <a href="#" class="nav-link" id="navHealth">Health</a>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main">
+            <!-- Tasks -->
+            <section class="section" id="tasksSection">
+                <div class="empty" id="tasksEmpty">Načítání úloh...</div>
+                <div id="tasksContent" style="display:none;"></div>
+                <div id="tasksLoading" class="empty" style="display:none;">Načítání úloh...</div>
+            </section>
+
+            <!-- Health -->
+            <section class="section" id="healthSection" style="display:none;">
+                <div class="empty" id="healthEmpty">Načítání stavu...</div>
+                <div id="healthContent" style="display:none;"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast" class="toast" style="display:none;"></div>
+
+    <script type="module">
+        const THEME = 'dark';
+        const API_BASE = '/api';
+
+        // Helpers
+        function setStatus(el, statusKey) {
+            el.className = `status-pill status-${statusKey}`;
+            el.textContent = statusKey.replace(/([A-Z])/g, ' $1').trim();
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            toast.style.background = type === 'success' ? 'rgba(121,255,121,0.2)' : type === 'error' ? 'rgba(255,121,121,0.2)' : 'rgba(189,147,249,0.2)';
+            setTimeout(() => toast.style.display = 'none', 4000);
+        }
+
+        async function apiGet(path) {
+            const resp = await fetch(`${API_BASE}${path}`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            return resp.json();
+        }
+
+        async function apiPost(path, body) {
+            const resp = await fetch(`${API_BASE}${path}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            return resp.json();
+        }
+
+        // Render tasks
+        function renderTasks(tasks) {
+            const empty = document.getElementById('tasksEmpty');
+            const content = document.getElementById('tasksContent');
+            const loading = document.getElementById('tasksLoading');
+
+            if (tasks.length === 0) {
+                empty.textContent = 'Žádné úlohy';
+                empty.style.display = 'block';
+                content.style.display = 'none';
+                loading.style.display = 'none';
+                return;
+            }
+
+            empty.style.display = 'none';
+            content.style.display = 'block';
+            loading.style.display = 'none';
+
+            const tbody = content.querySelector('tbody');
+            if (!tbody) {
+                content.innerHTML = `
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Popis</th>
+                            <th>Stav</th>
+                            <th>Role</th>
+                            <th>Created</th>
+                            <th>Target branch</th>
+                        </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>`;
+            }
+            const tbody2 = content.querySelector('tbody');
+            tbody2.innerHTML = tasks.map(t => `
+                <tr>
+                    <td><code>${t.taskId}</code></td>
+                    <td>${t.description}</td>
+                    <td><span class="status-badge status-${t.status.toLowerCase()}">${t.status}</span></td>
+                    <td>${t.role}</td>
+                    <td>${new Date(t.createdUtc).toLocaleString()}</td>
+                    <td>${t.targetBranch || '-'}</td>
+                </tr>`).join('');
+        }
+
+        // Render health
+        function renderHealth(healthy, name, message) {
+            const empty = document.getElementById('healthEmpty');
+            const content = document.getElementById('healthContent');
+
+            if (healthy) {
+                empty.style.display = 'none';
+                content.innerHTML = `
+                    <div class="card">
+                        <h3>Stav</h3>
+                        <p>Healthy</p>
+                        <p><strong>Check:</strong> ${name}</p>
+                        <p><strong>Message:</strong> ${message}</p>
+                    </div>
+                `;
+            } else {
+                empty.style.display = 'none';
+                content.innerHTML = `
+                    <div class="card">
+                        <h3>Stav</h3>
+                        <p>Unhealthy</p>
+                        <p><strong>Check:</strong> ${name}</p>
+                        <p><strong>Message:</strong> ${message}</p>
+                    </div>
+                `;
+            }
+            content.style.display = 'block';
+        }
+
+        // Nav switch
+        function switchSection(id) {
+            ['tasksSection', 'healthSection'].forEach(s => {
+                document.getElementById(s).style.display = s === id ? 'block' : 'none';
+            });
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Initial load
+            switchSection('tasksSection');
+
+            try {
+                const [health, tasks] = await Promise.all([
+                    apiGet('/health'),
+                    apiGet('/api/tasks')
+                ]);
+
+                renderHealth(health.status === 'healthy', health.check, health.message);
+                renderTasks(tasks);
+            } catch (err) {
+                console.error(err);
+                showToast(`Chyba: ${err.message}`, 'error');
+                document.getElementById('tasksEmpty').textContent = 'Chyba při načítání';
+                document.getElementById('healthEmpty').textContent = 'Chyba při načítání';
+            }
+        });
+
+        // Nav clicks
+        document.getElementById('navTasks').addEventListener('click', (e) => {
+            e.preventDefault();
+            switchSection('tasksSection');
+        });
+        document.getElementById('navHealth').addEventListener('click', (e) => {
+            e.preventDefault();
+            switchSection('healthSection');
+        });
+    </script>
+</body>
+</html>

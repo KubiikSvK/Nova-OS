@@ -1,23 +1,41 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="coverlet.collector" Version="6.0.4" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-    <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\Nova.Platform.Security\Nova.Platform.Security.csproj" />
     <ProjectReference Include="..\..\src\Nova.Platform.Contracts\Nova.Platform.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Processes\Nova.Platform.Processes.csproj" />
+    <Compile Remove="TestHelper\**" />
   </ItemGroup>
+
+  <!-- Build TestHelper as a standalone console app so tests can invoke it
+       as an external executable (no entry-point conflict with the test runner).
+       The built dll/exe/runtimeconfig are copied into the test output directory
+       so StreamingProcessRunnerTests can launch TestHelper.exe directly. -->
+  <Target Name="BuildTestHelper" BeforeTargets="Build">
+    <Exec Command="dotnet build TestHelper/TestHelper.csproj -c $(Configuration)" />
+    <ItemGroup>
+      <_TestHelperFiles Include="TestHelper\bin\$(Configuration)\net10.0\TestHelper.dll" />
+      <_TestHelperFiles Include="TestHelper\bin\$(Configuration)\net10.0\TestHelper.exe" />
+      <_TestHelperFiles Include="TestHelper\bin\$(Configuration)\net10.0\TestHelper.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_TestHelperFiles)" DestinationFolder="$(OutDir)" />
+  </Target>
 
 </Project>

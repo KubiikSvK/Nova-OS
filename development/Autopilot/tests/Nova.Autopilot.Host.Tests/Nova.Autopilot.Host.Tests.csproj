@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <PackageReference Include="Moq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Nova.Autopilot.Host\Nova.Autopilot.Host.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Autopilot.Storage\Nova.Autopilot.Storage.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Contracts\Nova.Platform.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Diagnostics\Nova.Platform.Diagnostics.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Processes\Nova.Platform.Processes.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Security\Nova.Platform.Security.csproj" />
+  </ItemGroup>
+
+</Project>

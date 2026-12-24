@@ -1,0 +1,55 @@
+COV:
+  93	C:\Users\jvane\Projekty\NOVA-OS\apps\ControlCenter\NovaOS.ControlCenter\Assets\Fonts\OFL.txt
+  351	C:\Users\jvane\Projekty\NOVA-OS\apps\ControlCenter\NovaOS.ControlCenter\Documentation\Vision\NOVA_CONTROL_CENTER.md
+  439	C:\Users\jvane\Projekty\NOVA-OS\apps\ControlCenter\NovaOS.ControlCenter\Documentation\Vision\NOVA_OS_BUILDER.md
+  357	C:\Users\jvane\Projekty\NOVA-OS\apps\ControlCenter\NovaOS.ControlCenter\Documentation\Vision\NOVA_WELCOME.md
+  116	C:\Users\jvane\Projekty\NOVA-OS\apps\ControlCenter\NovaOS.ControlCenter\Documentation\Vision\README.md
+  93	C:\Users\jvane\Projekty\NOVA-OS\apps\Welcome\NovaOS.Welcome\Assets\Fonts\OFL.txt
+  351	C:\Users\jvane\Projekty\NOVA-OS\apps\Welcome\NovaOS.Welcome\Documentation\Vision\NOVA_CONTROL_CENTER.md
+  439	C:\Users\jvane\Projekty\NOVA-OS\apps\Welcome\NovaOS.Welcome\Documentation\Vision\NOVA_OS_BUILDER.md
+  357	C:\Users\jvane\Projekty\NOVA-OS\apps\Welcome\NovaOS.Welcome\Documentation\Vision\NOVA_WELCOME.md
+  116	C:\Users\jvane\Projekty\NOVA-OS\apps\Welcome\NovaOS.Welcome\Documentation\Vision\README.md
+  94	C:\Users\jvane\Projekty\NOVA-OS\development\Autopilot\ARCHITECTURE_REVIEW_REPORT.md
+  102	C:\Users\jvane\Projekty\NOVA-OS\development\Autopilot\SECURITY_REVIEW_REPORT.md
+  96	C:\Users\jvane\Projekty\NOVA-OS\development\Autopilot\Section-6-Final-Report.md
+  90	C:\Users\jvane\Projekty\NOVA-OS\development\Autopilot\TEST_RECONCILIATION_REPORT.md
+  495	C:\Users\jvane\Projekty\NOVA-OS\development\Autopilot\src\Nova.Autopilot.Host\wwwroot\index.html
+  414	C:\Users\jvane\Projekty\NOVA-OS\docs\superpowers\plans\2026-12-19-root-consolidation.md
+  87	C:\Users\jvane\Projekty\NOVA-OS\docs\superpowers\reports\2026-12-19-consolidation-report.md
+  12	C:\Users\jvane\Projekty\NOVA-OS\web\index.html
+NODES:
+{"id": "apps_controlcenter_novaos_controlcenter_assets_fonts_ofl_sil_of_1_1", "file_type": "document", "confidence": 1.0, "rationale": "SIL Open Font License 1.1 terms"}
+{"id": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_control_center_overview", "file_type": "document", "confidence": 1.0, "rationale": "NØVA Control Center product and technical specification"}
+{"id": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_os_builder_wizard", "file_type": "document", "confidence": 1.0, "rationale": "NØVA OS Builder four-stage wizard specification"}
+{"id": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_welcome_orchestrator", "file_type": "document", "confidence": 1.0, "rationale": "NØVA Welcome first-run orchestrator specification"}
+{"id": "apps_controlcenter_novaos_controlcenter_documentation_vision_readme_documentation_hub", "file_type": "document", "confidence": 1.0, "rationale": "NØVA OS Documentation Hub"}
+{"id": "apps_welcome_novaos_welcome_assets_fonts_ofl_sil_of_1_1", "file_type": "document", "confidence": 1.0, "rationale": "SIL Open Font License 1.1 (Welcome copy)"}
+{"id": "apps_welcome_novaos_welcome_documentation_vision_nova_control_center_overview", "file_type": "document", "confidence": 1.0, "rationale": "NØVA Control Center product specification (Welcome copy)"}
+{"id": "apps_welcome_novaos_welcome_documentation_vision_nova_os_builder_wizard", "file_type": "document", "confidence": 1.0, "rationale": "NØVA OS Builder wizard specification (Welcome copy)"}
+{"id": "apps_welcome_novaos_welcome_documentation_vision_nova_welcome_orchestrator", "file_type": "document", "confidence": 1.0, "rationale": "NØVA Welcome orchestrator specification (Welcome copy)"}
+{"id": "apps_welcome_novaos_welcome_documentation_vision_readme_documentation_hub", "file_type": "document", "confidence": 1.0, "rationale": "NØVA OS Documentation Hub (Welcome copy)"}
+{"id": "development_autopilot_architecture_review_report_architecture_review", "file_type": "rationale", "confidence": 0.95, "rationale": "Architecture review findings: constructor-time redaction recommended for LogEvent vs ConsoleLogger/InMemoryLogger; WindowsPathValidator.Validate() delegates containment/traversal to callers; Scope Discipline list"}
+{"id": "development_autopilot_security_review_report_security_review", "file_type": "rationale", "confidence": 0.95, "rationale": "Security review findings: four pre-existing findings including ConsoleLogger redaction gaps, LogEvent properties unredacted, InMemoryLogger unredacted, WindowsPathValidator fail-open delegation"}
+{"id": "development_autopilot_section_6_final_report_final_report", "file_type": "document", "confidence": 1.0, "rationale": "Mission 2.1 Process Runner Validation final report: 14/14 Processes tests pass, SafeProcessRunner dead code not registered in DI, StreamingProcessRunner is THE fixed runner"}
+{"id": "development_autopilot_test_reconciliation_report_test_reconciliation", "file_type": "document", "confidence": 0.95, "rationale": "Test inventory: 43 method declarations total (SkillWorkflowTests 8, TasksControllerTests 8, SqliteStorageTests 12, UnitTest1 2); 41 with real assertions; 2 empty placeholders; passing status NOT verified"}
+{"id": "development_autopilot_src_nova_autopilot_host_wwwroot_index_developer_dashboard", "file_type": "code", "confidence": 1.0, "rationale": "NØVA OS Developer Dashboard single-file HTML with CSS-variable theming, sidebar navigation, API calls, and switchSection latent bug"}
+{"id": "docs_superpowers_plans_2026-12-19_root_consolidation_consolidation_plan", "file_type": "document", "confidence": 1.0, "rationale": "Root Consolidation .NET 10 Standardization and Find-Skills Integration Implementation Plan: 10 tasks, global constraints, subagent-driven recommendation"}
+{"id": "docs_superpowers_reports_2026-12-19_consolidation_report_consolidation_report", "file_type": "document", "confidence": 1.0, "rationale": "Final Verification and Report: Date 2026-12-19, Branch work, Status 'All 10 tasks complete', build 0 errors/0 warnings ~30.81s, tests 1/1 passed"}
+{"id": "web_index_nova_autopilot_dashboard", "file_type": "code", "confidence": 1.0, "rationale": "Minimal Vite/React entry shell: div root, script module src/main.tsx, lang en, title NØVA Autopilot Dashboard"}
+EDGES:
+{"source": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_control_center_overview", "target": "apps_welcome_novaos_welcome_documentation_vision_nova_control_center_overview", "relation": "conceptually_related_to", "confidence": 1.0}
+{"source": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_os_builder_wizard", "target": "apps_welcome_novaos_welcome_documentation_vision_nova_os_builder_wizard", "relation": "conceptually_related_to", "confidence": 1.0}
+{"source": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_welcome_orchestrator", "target": "apps_welcome_novaos_welcome_documentation_vision_nova_welcome_orchestrator", "relation": "conceptually_related_to", "confidence": 1.0}
+{"source": "apps_controlcenter_novaos_controlcenter_documentation_vision_readme_documentation_hub", "target": "apps_welcome_novaos_welcome_documentation_vision_readme_documentation_hub", "relation": "conceptually_related_to", "confidence": 1.0}
+{"source": "apps_controlcenter_novaos_controlcenter_assets_fonts_ofl_sil_of_1_1", "target": "apps_welcome_novaos_welcome_assets_fonts_ofl_sil_of_1_1", "relation": "semantically_similar_to", "confidence": 1.0}
+{"source": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_control_center_overview", "target": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_os_builder_wizard", "relation": "conceptually_related_to", "confidence": 1.0}
+{"source": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_os_builder_wizard", "target": "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_welcome_orchestrator", "relation": "conceptually_related_to", "confidence": 1.0}
+{"source": "development_autopilot_architecture_review_report_architecture_review", "target": "development_autopilot_security_review_report_security_review", "relation": "references", "confidence": 1.0}
+{"source": "development_autopilot_security_review_report_security_review", "target": "development_autopilot_section_6_final_report_final_report", "relation": "references", "confidence": 1.0}
+{"source": "development_autopilot_section_6_final_report_final_report", "target": "development_autopilot_test_reconciliation_report_test_reconciliation", "relation": "references", "confidence": 1.0}
+{"source": "docs_superpowers_plans_2026-12-19_root_consolidation_consolidation_plan", "target": "docs_superpowers_reports_2026-12-19_consolidation_report_consolidation_report", "relation": "references", "confidence": 1.0}
+{"source": "web_index_nova_autopilot_dashboard", "target": "development_autopilot_src_nova_autopilot_host_wwwroot_index_developer_dashboard", "relation": "semantically_similar_to", "confidence": 1.0}
+HYPER:
+{"relation": "semantically_related_to", "subjects": ["apps_controlcenter_novaos_controlcenter_assets_fonts_ofl_sil_of_1_1", "apps_welcome_novaos_welcome_assets_fonts_ofl_sil_of_1_1", "apps_controlcenter_novaos_controlcenter_documentation_vision_nova_control_center_overview", "apps_welcome_novaos_welcome_documentation_vision_nova_control_center_overview"]}
+{"relation": "conceptually_related_to", "subjects": ["development_autopilot_architecture_review_report_architecture_review", "development_autopilot_security_review_report_security_review", "development_autopilot_section_6_final_report_final_report", "development_autopilot_test_reconciliation_report_test_reconciliation"]}
+{"relation": "references", "subjects": ["docs_superpowers_plans_2026-12-19_root_consolidation_consolidation_plan", "docs_superpowers_reports_2026-12-19_consolidation_report_consolidation_report", "web_index_nova_autopilot_dashboard"]}

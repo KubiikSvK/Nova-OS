@@ -6,10 +6,12 @@
     <Project Path="src/Nova.Platform.Diagnostics/Nova.Platform.Diagnostics.csproj" />
     <Project Path="src/Nova.Platform.Processes/Nova.Platform.Processes.csproj" />
     <Project Path="src/Nova.Platform.Security/Nova.Platform.Security.csproj" />
+    <Project Path="src/Nova.Autopilot.Services/Nova.Autopilot.Services.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Nova.Autopilot.Storage.Tests/Nova.Autopilot.Storage.Tests.csproj" />
     <Project Path="tests/Nova.Platform.Processes.Tests/Nova.Platform.Processes.Tests.csproj" />
     <Project Path="tests/Nova.Platform.Security.Tests/Nova.Platform.Security.Tests.csproj" />
+    <Project Path="tests/Nova.Autopilot.Host.Tests/Nova.Autopilot.Host.Tests.csproj" />
   </Folder>
 </Solution>
