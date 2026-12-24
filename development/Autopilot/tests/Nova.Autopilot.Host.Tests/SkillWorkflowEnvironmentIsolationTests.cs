@@ -31,11 +31,11 @@ public class SkillWorkflowEnvironmentIsolationTests : IDisposable
             var helper = _testHelperPath;
             var policy = ProcessExecutionPolicy.WithSecureBaseline(Path.GetTempPath());
             var result = await new StreamingProcessRunner().RunAsync(
-                helper, ["env", "TEST_SECRET_KEY"], policy);
+                helper, ["env", "TEST_SECRET_KEY", "PATH"], policy);
 
             // PATH should be present (secure baseline), secret should not leak.
             Assert.IsTrue(result.StandardOutput.Contains("PATH="));
-            Assert.IsFalse(result.StandardOutput.Contains("TEST_SECRET_KEY"));
+            Assert.IsFalse(result.StandardOutput.Contains("super-secret-value-12345"));
         }
         finally
         {

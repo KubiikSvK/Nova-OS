@@ -25,4 +25,18 @@
     <ProjectReference Include="..\..\src\Nova.Platform.Security\Nova.Platform.Security.csproj" />
   </ItemGroup>
 
+  <!-- Build TestHelper as a standalone console app so tests can invoke it
+       as an external executable (no entry-point conflict with the test runner).
+       The built dll/exe/runtimeconfig are copied into the test output directory
+       so SkillWorkflowEnvironmentIsolationTests can launch TestHelper.exe directly. -->
+  <Target Name="BuildTestHelper" BeforeTargets="Build">
+    <Exec Command="dotnet build $(MSBuildThisFileDirectory)..\Nova.Platform.Processes.Tests\TestHelper\TestHelper.csproj -c $(Configuration)" />
+    <ItemGroup>
+      <_TestHelperFiles Include="$(MSBuildThisFileDirectory)..\Nova.Platform.Processes.Tests\TestHelper\bin\$(Configuration)\net10.0\TestHelper.dll" />
+      <_TestHelperFiles Include="$(MSBuildThisFileDirectory)..\Nova.Platform.Processes.Tests\TestHelper\bin\$(Configuration)\net10.0\TestHelper.exe" />
+      <_TestHelperFiles Include="$(MSBuildThisFileDirectory)..\Nova.Platform.Processes.Tests\TestHelper\bin\$(Configuration)\net10.0\TestHelper.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_TestHelperFiles)" DestinationFolder="$(OutDir)" />
+  </Target>
+
 </Project>
