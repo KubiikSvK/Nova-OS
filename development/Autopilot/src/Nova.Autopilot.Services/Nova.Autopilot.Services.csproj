@@ -6,11 +6,13 @@
     <RootNamespace>Nova.Autopilot.Services</RootNamespace>
     <AssemblyName>Nova.Autopilot.Services</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Nova.Platform.Contracts\Nova.Platform.Contracts.csproj" />
     <ProjectReference Include="..\Nova.Autopilot.Storage\Nova.Autopilot.Storage.csproj" />
+    <ProjectReference Include="..\Nova.Platform.Processes\Nova.Platform.Processes.csproj" />
   </ItemGroup>
 
 </Project>

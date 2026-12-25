@@ -39,9 +39,9 @@ public sealed class SqliteStorage : IStorage
             using var cmd = connection.CreateCommand();
             cmd.CommandText = @"
                 INSERT INTO tasks (task_id, correlation_id, status, role, description,
-                    workspace_path, target_branch, created_utc, updated_utc)
+                    workspace_path, target_branch, created_utc, updated_utc, workflow_id)
                 VALUES (@taskId, @correlationId, @status, @role, @description,
-                    @workspacePath, @targetBranch, @createdUtc, @updatedUtc)";
+                    @workspacePath, @targetBranch, @createdUtc, @updatedUtc, @workflowId)";
             cmd.Parameters.AddWithValue("@taskId", record.TaskId);
             cmd.Parameters.AddWithValue("@correlationId", record.CorrelationId);
             cmd.Parameters.AddWithValue("@status", record.Status.ToString());
@@ -51,6 +51,7 @@ public sealed class SqliteStorage : IStorage
             cmd.Parameters.AddWithValue("@targetBranch", (object?)record.TargetBranch ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@createdUtc", record.CreatedUtc.ToString("O"));
             cmd.Parameters.AddWithValue("@updatedUtc", record.UpdatedUtc.ToString("O"));
+            cmd.Parameters.AddWithValue("@workflowId", record.WorkflowId ?? string.Empty);
 
             await cmd.ExecuteNonQueryAsync(cancellationToken);
             return Result.Success();
@@ -72,7 +73,7 @@ public sealed class SqliteStorage : IStorage
             using var cmd = connection.CreateCommand();
             cmd.CommandText = @"
                 SELECT task_id, correlation_id, status, role, description,
-                       workspace_path, target_branch, created_utc, updated_utc
+                       workspace_path, target_branch, created_utc, updated_utc, workflow_id
                 FROM tasks WHERE task_id = @taskId";
             cmd.Parameters.AddWithValue("@taskId", taskId);
 
@@ -89,7 +90,8 @@ public sealed class SqliteStorage : IStorage
                 reader.GetString(5),
                 reader.IsDBNull(6) ? null : reader.GetString(6),
                 DateTimeOffset.Parse(reader.GetString(7), null, System.Globalization.DateTimeStyles.RoundtripKind),
-                DateTimeOffset.Parse(reader.GetString(8), null, System.Globalization.DateTimeStyles.RoundtripKind)));
+                DateTimeOffset.Parse(reader.GetString(8), null, System.Globalization.DateTimeStyles.RoundtripKind),
+                reader.IsDBNull(9) ? string.Empty : reader.GetString(9)));
         }
         catch (Exception ex)
         {
@@ -134,8 +136,8 @@ public sealed class SqliteStorage : IStorage
             await connection.OpenAsync(cancellationToken);
 
             var sql = status is null
-                ? "SELECT task_id, correlation_id, status, role, description, workspace_path, target_branch, created_utc, updated_utc FROM tasks ORDER BY created_utc DESC"
-                : "SELECT task_id, correlation_id, status, role, description, workspace_path, target_branch, created_utc, updated_utc FROM tasks WHERE status = @status ORDER BY created_utc DESC";
+                ? "SELECT task_id, correlation_id, status, role, description, workspace_path, target_branch, created_utc, updated_utc, workflow_id FROM tasks ORDER BY created_utc DESC"
+                : "SELECT task_id, correlation_id, status, role, description, workspace_path, target_branch, created_utc, updated_utc, workflow_id FROM tasks WHERE status = @status ORDER BY created_utc DESC";
 
             using var cmd = connection.CreateCommand();
             cmd.CommandText = sql;
@@ -154,7 +156,8 @@ public sealed class SqliteStorage : IStorage
                     reader.GetString(5),
                     reader.IsDBNull(6) ? null : reader.GetString(6),
                     DateTimeOffset.Parse(reader.GetString(7), null, System.Globalization.DateTimeStyles.RoundtripKind),
-                    DateTimeOffset.Parse(reader.GetString(8), null, System.Globalization.DateTimeStyles.RoundtripKind)));
+                    DateTimeOffset.Parse(reader.GetString(8), null, System.Globalization.DateTimeStyles.RoundtripKind),
+                    reader.IsDBNull(9) ? string.Empty : reader.GetString(9)));
             }
         }
         catch
@@ -461,6 +464,76 @@ public sealed class SqliteStorage : IStorage
         catch (Exception ex)
         {
             return Result.Failure(ErrorCodes.StorageFailed, $"Failed to delete skill record: {ex.Message}");
+        }
+    }
+
+    /// <inheritdoc/>
+    public async Task<Result> AddDependencyAsync(string workflowId, string taskId, string dependsOnTaskId, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            using var connection = new Microsoft.Data.Sqlite.SqliteConnection(_connectionString);
+            await connection.OpenAsync(cancellationToken);
+
+            using var cmd = connection.CreateCommand();
+            cmd.CommandText = @"
+                INSERT OR IGNORE INTO task_dependencies (workflow_id, task_id, depends_on_task_id, created_utc)
+                VALUES (@workflowId, @taskId, @dependsOnTaskId, @createdUtc)";
+            cmd.Parameters.AddWithValue("@workflowId", workflowId ?? string.Empty);
+            cmd.Parameters.AddWithValue("@taskId", taskId);
+            cmd.Parameters.AddWithValue("@dependsOnTaskId", dependsOnTaskId);
+            cmd.Parameters.AddWithValue("@createdUtc", DateTimeOffset.UtcNow.ToString("O"));
+
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
+            return Result.Success();
+        }
+        catch (Exception ex)
+        {
+            return Result.Failure(ErrorCodes.StorageFailed, $"Failed to add task dependency: {ex.Message}");
+        }
+    }
+
+    /// <inheritdoc/>
+    public async Task<Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>> ListDependenciesAsync(IEnumerable<string> taskIds, CancellationToken cancellationToken = default)
+    {
+        var result = new Dictionary<string, List<string>>();
+        var ids = taskIds.ToList();
+        if (ids.Count == 0)
+            return Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>.Success(new Dictionary<string, IReadOnlyList<string>>());
+
+        try
+        {
+            using var connection = new Microsoft.Data.Sqlite.SqliteConnection(_connectionString);
+            await connection.OpenAsync(cancellationToken);
+
+            var inClause = string.Join(",", ids.Select((_, i) => $"@id{i}"));
+            using var cmd = connection.CreateCommand();
+            cmd.CommandText = $"SELECT task_id, depends_on_task_id FROM task_dependencies WHERE task_id IN ({inClause})";
+
+            for (int i = 0; i < ids.Count; i++)
+            {
+                cmd.Parameters.AddWithValue($"@id{i}", ids[i]);
+            }
+
+            using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                var taskId = reader.GetString(0);
+                var dependsOn = reader.GetString(1);
+
+                if (!result.TryGetValue(taskId, out var list))
+                {
+                    list = new List<string>();
+                    result[taskId] = list;
+                }
+                list.Add(dependsOn);
+            }
+
+            return Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>.Success(result.ToDictionary(k => k.Key, k => (IReadOnlyList<string>)k.Value));
+        }
+        catch (Exception ex)
+        {
+            return Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>.Failure(ErrorCodes.StorageFailed, $"Failed to list dependencies: {ex.Message}");
         }
     }
 

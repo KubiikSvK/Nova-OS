@@ -16,6 +16,13 @@ public interface ITaskStore
 
     /// <summary>Lists tasks, optionally filtered by status.</summary>
     Task<IReadOnlyList<TaskRecord>> ListTasksAsync(TaskStatus? status = null, CancellationToken cancellationToken = default);
+
+    /// <summary>Adds a dependency between two tasks.</summary>
+    Task<Result> AddDependencyAsync(string workflowId, string taskId, string dependsOnTaskId, CancellationToken cancellationToken = default);
+
+    /// <summary>Lists all dependencies for a set of tasks.</summary>
+    /// <returns>A result wrapping a dictionary mapping task IDs to their dependencies.</returns>
+    Task<Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>> ListDependenciesAsync(IEnumerable<string> taskIds, CancellationToken cancellationToken = default);
 }
 
 /// <summary>

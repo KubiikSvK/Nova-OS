@@ -71,3 +71,17 @@ public enum PolicyDecision
     RequiresAuthorization,
     Escalated,
 }
+
+/// <summary>
+/// Runtime status of an agent process within the orchestration flow.
+/// </summary>
+public enum AgentStatus
+{
+    Idle,
+    Starting,
+    Running,
+    Completed,
+    Failed,
+    Cancelled,
+    TimedOut,
+}

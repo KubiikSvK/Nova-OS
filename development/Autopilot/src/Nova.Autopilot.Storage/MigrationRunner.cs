@@ -9,7 +9,7 @@ public sealed class MigrationRunner : IMigrationRunner
     private readonly string _connectionString;
 
     /// <summary>The latest migration version.</summary>
-    public const int LatestVersion = 3;
+    public const int LatestVersion = 4;
 
     /// <summary>Creates a migration runner for the given SQLite connection string.</summary>
     public MigrationRunner(string connectionString)
@@ -50,6 +50,7 @@ public sealed class MigrationRunner : IMigrationRunner
                 new Migration(1, MigrationV1.Sql),
                 new Migration(2, MigrationV2.Sql),
                 new Migration(3, MigrationV3.Sql),
+                new Migration(4, MigrationV4.Sql),
             };
 
             foreach (var migration in migrations)
@@ -211,7 +212,8 @@ internal static class MigrationV1
             workspace_path TEXT NOT NULL,
             target_branch TEXT,
             created_utc TEXT NOT NULL,
-            updated_utc TEXT NOT NULL
+            updated_utc TEXT NOT NULL,
+            workflow_id TEXT NOT NULL DEFAULT ''
         );
 
         CREATE TABLE IF NOT EXISTS execution_history (
@@ -236,5 +238,24 @@ internal static class MigrationV1
 
         CREATE INDEX IF NOT EXISTS IX_execution_history_task_id ON execution_history(task_id);
         CREATE INDEX IF NOT EXISTS IX_evidence_bundles_task_id ON evidence_bundles(task_id);
+    ";
+}
+
+/// <summary>
+/// Schema migration version 4: adds the task dependencies table for persistent
+/// dependency graphs used by TaskScheduler.
+/// </summary>
+internal static class MigrationV4
+{
+    public const string Sql = @"
+        CREATE TABLE IF NOT EXISTS task_dependencies (
+            workflow_id TEXT NOT NULL DEFAULT '',
+            task_id TEXT NOT NULL,
+            depends_on_task_id TEXT NOT NULL,
+            created_utc TEXT NOT NULL,
+            PRIMARY KEY (task_id, depends_on_task_id)
+        );
+        CREATE INDEX IF NOT EXISTS IX_task_dependencies_task_id ON task_dependencies(task_id);
+        CREATE INDEX IF NOT EXISTS IX_task_dependencies_depends_on_task_id ON task_dependencies(depends_on_task_id);
     ";
 }

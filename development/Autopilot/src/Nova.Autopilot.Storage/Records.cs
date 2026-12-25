@@ -13,6 +13,7 @@ namespace Nova.Autopilot.Storage;
 /// <param name="TargetBranch">Target branch for integration.</param>
 /// <param name="CreatedUtc">Creation timestamp UTC.</param>
 /// <param name="UpdatedUtc">Last update timestamp UTC.</param>
+/// <param name="WorkflowId">Workflow identifier this task belongs to.</param>
 public readonly record struct TaskRecord(
     string TaskId,
     string CorrelationId,
@@ -22,7 +23,8 @@ public readonly record struct TaskRecord(
     string WorkspacePath,
     string? TargetBranch,
     DateTimeOffset CreatedUtc,
-    DateTimeOffset UpdatedUtc)
+    DateTimeOffset UpdatedUtc,
+    string WorkflowId)
 {
     public TaskRecord WithStatus(TaskStatus status)
         => this with { Status = status, UpdatedUtc = DateTimeOffset.UtcNow };
@@ -110,7 +112,7 @@ public readonly record struct WorkspaceRecord(
 /// <param name="TaskId">Task that was interrupted.</param>
 /// <param name="DetectedUtc">Timestamp the interruption was detected.</param>
 /// <param name="Reason">Why the task was considered interrupted.</param>
-/// <param name="Resolution">Resolution action (NeedsRecovery, Queued, Cancelled, Escalated).</param>
+/// <param name="Resolution">Resolution action (NeedsRecovery, Queued, Cancelled, escalated).</param>
 /// <param name="Details">Structured recovery details, if any.</param>
 public readonly record struct RecoveryRecord(
     string RecoveryId,
@@ -119,6 +121,7 @@ public readonly record struct RecoveryRecord(
     string Reason,
     string Resolution,
     string? Details);
+
 /// <param name="AttemptId">Stable attempt identifier.</param>
 /// <param name="TaskId">Parent task identifier.</param>
 /// <param name="StartedUtc">Execution start timestamp UTC.</param>
@@ -190,3 +193,45 @@ public readonly record struct SkillRegistryRecord(
     public SkillRegistryRecord WithApproval(bool approved)
         => this with { Approved = approved, UpdatedUtc = DateTimeOffset.UtcNow };
 }
+
+/// <summary>
+/// A record of an agent run within the orchestration flow.
+/// </summary>
+/// <param name="AgentRunId">Stable agent run identifier.</param>
+/// <param name="TaskId">Task the agent run belongs to.</param>
+/// <param name="Role">Agent role (Implementer/Reviewer).</param>
+/// <param name="Provider">Provider name (ClaudeCode/Codex).</param>
+/// <param name="Status">Current agent status.</param>
+/// <param name="StartedUtc">Start timestamp UTC.</param>
+/// <param name="CompletedUtc">Completion timestamp UTC, if completed.</param>
+/// <param name="ExitCode">Process exit code, if applicable.</param>
+/// <param name="Output">Captured output, if any.</param>
+/// <param name="ErrorMessage">Error message, if failed.</param>
+public readonly record struct AgentRunRecord(
+    string AgentRunId,
+    string TaskId,
+    AgentRole Role,
+    string Provider,
+    AgentStatus Status,
+    DateTimeOffset StartedUtc,
+    DateTimeOffset? CompletedUtc,
+    int? ExitCode,
+    string? Output,
+    string? ErrorMessage)
+{
+    public AgentRunRecord WithStatus(AgentStatus status)
+        => this with { Status = status, CompletedUtc = DateTimeOffset.UtcNow };
+}
+
+/// <summary>
+/// A dependency between two tasks in a workflow.
+/// </summary>
+/// <param name="WorkflowId">Workflow identifier.</param>
+/// <param name="TaskId">Task that depends on another.</param>
+/// <param name="DependsOnTaskId">The task that must complete first.</param>
+/// <param name="CreatedUtc">Timestamp when the dependency was recorded.</param>
+public readonly record struct TaskDependencyRecord(
+    string WorkflowId,
+    string TaskId,
+    string DependsOnTaskId,
+    DateTimeOffset CreatedUtc);

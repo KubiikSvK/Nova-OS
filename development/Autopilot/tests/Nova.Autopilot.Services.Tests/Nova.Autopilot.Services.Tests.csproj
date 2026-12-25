@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" />
+    <PackageReference Include="Moq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Nova.Autopilot.Services\Nova.Autopilot.Services.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Autopilot.Storage\Nova.Autopilot.Storage.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Contracts\Nova.Platform.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Diagnostics\Nova.Platform.Diagnostics.csproj" />
+    <ProjectReference Include="..\..\src\Nova.Platform.Processes\Nova.Platform.Processes.csproj" />
+  </ItemGroup>
+
+</Project>
