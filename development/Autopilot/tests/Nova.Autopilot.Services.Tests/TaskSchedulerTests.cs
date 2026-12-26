@@ -6,7 +6,10 @@ using Nova.Autopilot.Services.Planning;
 using Nova.Autopilot.Services.Scheduling;
 using Nova.Autopilot.Storage;
 using Nova.Platform.Contracts;
+using System;
 using System.Collections.Concurrent;
+using System.Threading;
+using System.Threading.Tasks;
 using TaskScheduler = Nova.Autopilot.Services.Scheduling.TaskScheduler;
 using PlatformTaskStatus = Nova.Platform.Contracts.TaskStatus;
 
@@ -295,11 +298,60 @@ public sealed class TaskSchedulerTests : IDisposable
 
         await scheduler.RecoverFromStorageAsync(CancellationToken.None);
 
+        // Recovery resumes execution: the Queued task is picked up and completed.
+        var completedStatus = await WaitUntilAsync(
+            () => scheduler.GetTaskStatusAsync("recovered-1").Result.Status == PlatformTaskStatus.Completed,
+            TimeSpan.FromSeconds(10));
+        Assert.IsTrue(completedStatus, "recovered-1 should transition to Completed after recovery resumes execution.");
+
         var statuses = await scheduler.GetAllTaskStatusesAsync();
         Assert.AreEqual(1, statuses.Count);
         Assert.AreEqual("recovered-1", statuses[0].TaskId);
-        Assert.AreEqual(PlatformTaskStatus.Queued, statuses[0].Status);
-        Assert.AreEqual(0, orchestrator.ExecutedTaskIds.Count);
+        Assert.AreEqual(PlatformTaskStatus.Completed, statuses[0].Status);
+        Assert.AreEqual(1, orchestrator.ExecutedTaskIds.Count);
+        Assert.AreEqual("recovered-1", orchestrator.ExecutedTaskIds[0]);
+
+        // Terminal task was not re-executed.
+        Assert.DoesNotContain("done-1", orchestrator.ExecutedTaskIds);
+    }
+
+    [TestMethod]
+    public async Task RecoverFromStorageAsync_PersistsRecoveryRecords()
+    {
+        var now = DateTimeOffset.UtcNow;
+        var queued = new TaskRecord("recovered-2", "corr-3", PlatformTaskStatus.Queued, AgentRole.Implementer, "Queued task", "", null, now, now, "workflow-2");
+        var failed = new TaskRecord("failed-1", "corr-4", PlatformTaskStatus.Failed, AgentRole.Implementer, "Failed task", "", null, now, now, "workflow-2");
+        var cancelled = new TaskRecord("cancelled-1", "corr-5", PlatformTaskStatus.Cancelled, AgentRole.Implementer, "Cancelled task", "", null, now, now, "workflow-2");
+
+        Assert.IsTrue((await _harness.Storage.CreateTaskAsync(queued, CancellationToken.None)).IsSuccess);
+        Assert.IsTrue((await _harness.Storage.CreateTaskAsync(failed, CancellationToken.None)).IsSuccess);
+        Assert.IsTrue((await _harness.Storage.CreateTaskAsync(cancelled, CancellationToken.None)).IsSuccess);
+
+        var orchestrator = new FakeAgentOrchestrator((taskId, _) => Task.FromResult(Success(taskId)));
+        var scheduler = new TaskScheduler(_planner, orchestrator, _harness.Registry, _harness.Storage, _harness.Logger);
+
+        await scheduler.RecoverFromStorageAsync(CancellationToken.None);
+
+        // The recovered Queued task is resumed and completed.
+        var completedStatus = await WaitUntilAsync(
+            () => scheduler.GetTaskStatusAsync("recovered-2").Result.Status == PlatformTaskStatus.Completed,
+            TimeSpan.FromSeconds(10));
+        Assert.IsTrue(completedStatus, "recovered-2 should transition to Completed after recovery resumes execution.");
+
+        var statuses = await scheduler.GetAllTaskStatusesAsync();
+        Assert.AreEqual(1, statuses.Count);
+        Assert.AreEqual("recovered-2", statuses[0].TaskId);
+        Assert.AreEqual(PlatformTaskStatus.Completed, statuses[0].Status);
+        Assert.AreEqual(1, orchestrator.ExecutedTaskIds.Count);
+        Assert.AreEqual("recovered-2", orchestrator.ExecutedTaskIds[0]);
+
+        // Verify recovery records were persisted to SQLite
+        var recoveryResult = await _harness.Storage.GetRecoveryRecordsAsync(CancellationToken.None);
+        Assert.IsTrue(recoveryResult.IsSuccess);
+        var recoveryRecords = recoveryResult.Value;
+        Assert.AreEqual(1, recoveryRecords.Count);
+        Assert.AreEqual("recovered-2", recoveryRecords[0].TaskId);
+        Assert.AreEqual(RecoveryResolution.Restored, recoveryRecords[0].Resolution);
     }
 
     private async Task<IReadOnlyList<TaskScheduleStatus>> WaitForCompletionAsync(int expectedTaskCount)
@@ -351,6 +403,17 @@ public sealed class TaskSchedulerTests : IDisposable
         }
 
         throw new TimeoutException("Condition was not met within the timeout.");
+    }
+
+    private static async Task<bool> WaitUntilAsync(Func<bool> condition, TimeSpan timeout)
+    {
+        var deadline = DateTimeOffset.UtcNow.Add(timeout);
+        while (DateTimeOffset.UtcNow < deadline)
+        {
+            if (condition()) return true;
+            await Task.Delay(50);
+        }
+        return false;
     }
 
     private static WorkflowPlan CreatePlan(params TaskDefinition[] tasks)

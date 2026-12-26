@@ -50,7 +50,8 @@ public sealed class TaskService
             workspacePath,
             targetBranch,
             now,
-            now);
+            now,
+            correlationId.Value);
 
         var result = await _storage.CreateTaskAsync(record, cancellationToken);
         if (result.IsFailure)
@@ -103,7 +104,7 @@ public sealed class TaskService
     }
 
     /// <summary>Lists tasks, optionally filtered by status.</summary>
-    public async Task<IReadOnlyList<TaskRecord>> ListTasksAsync(
+    public async Task<Result<IReadOnlyList<TaskRecord>>> ListTasksAsync(
         TaskStatus? status = null,
         CancellationToken cancellationToken = default)
     {

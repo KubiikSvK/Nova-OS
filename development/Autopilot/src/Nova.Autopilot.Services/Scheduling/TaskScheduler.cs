@@ -153,7 +153,16 @@ namespace Nova.Autopilot.Services.Scheduling
                     {
                         foreach (var dep in deps)
                         {
-                            await _storage.AddDependencyAsync(workflowPlan.WorkflowId, taskId, dep, cancellationToken);
+                            var depResult = await _storage.AddDependencyAsync(workflowPlan.WorkflowId, taskId, dep, cancellationToken);
+                            if (depResult.IsFailure)
+                            {
+                                return new ScheduleResult
+                                {
+                                    IsSuccess = false,
+                                    ErrorMessage = $"Failed to add dependency {dep} -> {taskId}: {depResult.Message}",
+                                    ScheduledTaskIds = scheduledTaskIds
+                                };
+                            }
                         }
                     }
                 }
@@ -609,10 +618,8 @@ namespace Nova.Autopilot.Services.Scheduling
         /// </summary>
         public async Task RecoverFromStorageAsync(CancellationToken cancellationToken = default)
         {
-            var tasks = await _storage.ListTasksAsync(null, cancellationToken);
-            var allTaskIds = tasks.Select(t => t.TaskId).ToList();
-            var depResult = await _storage.ListDependenciesAsync(allTaskIds, cancellationToken);
-            if (!depResult.IsSuccess)
+            var tasksResult = await _storage.ListTasksAsync(null, cancellationToken);
+            if (!tasksResult.IsSuccess)
             {
                 _logger.Log(new LogEvent(
                     DateTimeOffset.UtcNow,
@@ -620,11 +627,12 @@ namespace Nova.Autopilot.Services.Scheduling
                     "TaskScheduler",
                     Severity.Error,
                     "RecoveryFailed",
-                    $"Failed to load dependencies: {depResult.Message}",
+                    $"Failed to load tasks: {tasksResult.Message}",
                     string.Empty));
                 return;
             }
-            var dependencies = depResult.Value!;
+            var tasks = tasksResult.Value!;
+            var allTaskIds = tasks.Select(t => t.TaskId).ToList();
 
             var workflowTasks = new Dictionary<string, List<TaskRecord>>();
             var workflowDeps = new Dictionary<string, Dictionary<string, List<string>>>();
@@ -640,17 +648,26 @@ namespace Nova.Autopilot.Services.Scheduling
                 taskList.Add(task);
             }
 
-            // Group dependencies by workflow using task->workflow map
+            // Group dependencies by workflow
             var taskWorkflowMap = tasks.ToDictionary(t => t.TaskId, t => t.WorkflowId);
-            foreach (var (taskId, deps) in dependencies)
+            foreach (var workflowId in workflowTasks.Keys)
             {
-                if (!taskWorkflowMap.TryGetValue(taskId, out var wfId)) continue;
-                if (!workflowDeps.TryGetValue(wfId, out var depsDict)) continue;
-                if (!depsDict.ContainsKey(taskId))
+                var workflowTaskIds = workflowTasks[workflowId].Select(t => t.TaskId).ToList();
+                var depResult = await _storage.ListDependenciesAsync(workflowTaskIds, workflowId, cancellationToken);
+                if (!depResult.IsSuccess)
                 {
-                    depsDict[taskId] = new List<string>();
+                    _logger.Log(new LogEvent(
+                        DateTimeOffset.UtcNow,
+                        "Nova.Autopilot.Services.Scheduling",
+                        "TaskScheduler",
+                        Severity.Error,
+                        "RecoveryFailed",
+                        $"Failed to load dependencies for workflow {workflowId}: {depResult.Message}",
+                        string.Empty));
+                    return;
                 }
-                depsDict[taskId].AddRange(deps);
+                var depsDict = depResult.Value!.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.ToList());
+                workflowDeps[workflowId] = depsDict;
             }
 
             foreach (var workflowId in workflowTasks.Keys)
@@ -691,11 +708,24 @@ namespace Nova.Autopilot.Services.Scheduling
                         RetryCount = 0,
                         CreatedUtc = task.CreatedUtc
                     };
-                }
 
-                // State is restored; execution is not auto-resumed here because the
-                // persisted TaskRecord does not carry the full task definitions/plan
-                // required to safely re-run. Callers schedule explicitly when ready.
+                    // Persist a recovery record so the interrupted task is durably tracked across restarts.
+                    var recoveryRecord = new RecoveryRecord(
+                        Guid.NewGuid().ToString("N"),
+                        taskId,
+                        DateTimeOffset.UtcNow,
+                        $"Task {taskId} was in non-terminal status {task.Status} at shutdown.",
+                        RecoveryResolution.Restored,
+                        $"workflow={workflowId}");
+                    _ = _storage.CreateRecoveryRecordAsync(recoveryRecord, cancellationToken);
+                }
+            }
+
+            // Resume execution of recovered workflows so unfinished tasks
+            // continue automatically after a restart instead of staying frozen.
+            foreach (var workflowId in workflowTasks.Keys)
+            {
+                _ = ExecuteWorkflowAsync(workflowId, cancellationToken);
             }
 
             _logger.Log(new LogEvent(

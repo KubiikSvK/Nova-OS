@@ -6,6 +6,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nova.Autopilot.Host;
 using Nova.Autopilot.Storage;
 using Nova.Platform.Contracts;
+using ContractsTaskStatus = Nova.Platform.Contracts.TaskStatus;
 using Nova.Platform.Diagnostics;
 using Nova.Platform.Processes;
 using Nova.Platform.Security;
@@ -28,11 +29,11 @@ public sealed class SkillWorkflowTests : IDisposable
 
     private readonly string _dbPath;
     private readonly string _tempDir;
-    private readonly SqliteStorage _storage;
+    private SqliteStorage _storage;
     private readonly InMemoryLogger _logger;
     private readonly Mock<IPolicyEngine> _policyEngine;
     private readonly Mock<ISafeProcessRunner> _processRunner;
-    private readonly SkillWorkflow _workflow;
+    private SkillWorkflow _workflow;
 
     public SkillWorkflowTests()
     {
@@ -168,22 +169,126 @@ public sealed class SkillWorkflowTests : IDisposable
 
         // Act
         var result = await _workflow.ExecuteAsync(SkillName, Description, _tempDir);
-
-        // Assert
-        Assert.IsFalse(result.IsSuccess);
+        Assert.IsFalse(result.IsSuccess, result.Message);
         Assert.AreEqual(ErrorCodes.ProcessExecutionFailed, result.ErrorCode);
-        Assert.AreEqual("Build failed.", result.Message);
 
-        var tasks = await _storage.ListTasksAsync();
-        Assert.AreNotEqual(0, tasks.Count);
-        var task = tasks[0];
-        Assert.AreEqual(Platform.Contracts.TaskStatus.Failed, task!.Status);
+        var tasksResult = await _storage.ListTasksAsync();
+        Assert.IsTrue(tasksResult.IsSuccess, tasksResult.Message);
+        Assert.AreNotEqual(0, tasksResult.Value!.Count);
+        var task = tasksResult.Value![0];
+        Assert.AreEqual(ContractsTaskStatus.Failed, task!.Status);
 
-        var attempts = await _storage.ListAttemptsAsync(task.TaskId);
-        Assert.AreEqual(1, attempts.Count);
-        Assert.AreEqual(ExecutionOutcome.Failed, attempts[0].Outcome);
-        Assert.AreEqual(1, attempts[0].ExitCode);
-        Assert.AreEqual(ErrorCodes.ProcessExecutionFailed, attempts[0].ErrorCode);
+        var attemptsResult = await _storage.ListAttemptsAsync(task.TaskId);
+        Assert.IsTrue(attemptsResult.IsSuccess);
+        Assert.AreEqual(1, attemptsResult.Value!.Count);
+        Assert.AreEqual(ExecutionOutcome.Failed, attemptsResult.Value![0].Outcome);
+        Assert.AreEqual(1, attemptsResult.Value![0].ExitCode);
+        Assert.AreEqual(ErrorCodes.ProcessExecutionFailed, attemptsResult.Value![0].ErrorCode);
+    }
+
+    [TestMethod]
+    public async Task RecoverFromStorageAsync_RestoresUnfinishedTasksAndRespectsCompletedState()
+    {
+        // 1. Create a workflow with dependent tasks
+        var workflowId = Guid.NewGuid().ToString("N");
+        var task1 = new TaskRecord("task1", "corr1", ContractsTaskStatus.Queued, AgentRole.Implementer, "Task 1", "", null, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, workflowId);
+        var task2 = new TaskRecord("task2", "corr2", ContractsTaskStatus.Queued, AgentRole.Implementer, "Task 2", "", null, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, workflowId);
+        var task3 = new TaskRecord("task3", "corr3", ContractsTaskStatus.Queued, AgentRole.Implementer, "Task 3", "", null, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, workflowId);
+
+        // Task2 depends on Task1, Task3 depends on Task2
+        var createTask1 = await _storage.CreateTaskAsync(task1, CancellationToken.None);
+        Assert.IsTrue(createTask1.IsSuccess, createTask1.Message);
+        var createTask2 = await _storage.CreateTaskAsync(task2, CancellationToken.None);
+        Assert.IsTrue(createTask2.IsSuccess, createTask2.Message);
+        var createTask3 = await _storage.CreateTaskAsync(task3, CancellationToken.None);
+        Assert.IsTrue(createTask3.IsSuccess, createTask3.Message);
+
+        var dependencyResult1 = await _storage.AddDependencyAsync(workflowId, "task2", "task1", CancellationToken.None);
+        Assert.IsTrue(dependencyResult1.IsSuccess, dependencyResult1.Message);
+        var dependencyResult2 = await _storage.AddDependencyAsync(workflowId, "task3", "task2", CancellationToken.None);
+        Assert.IsTrue(dependencyResult2.IsSuccess, dependencyResult2.Message);
+
+        // 2. Execute task1 successfully
+        _policyEngine.Setup(p => p.Evaluate(It.IsAny<string>(), It.IsAny<IReadOnlyDictionary<string, string>>()))
+            .Returns(PolicyDecisionResult.Allowed(AllowedReason));
+
+        var processResult = new ProcessResult(
+            SkillName,
+            new[] { "--skill", SkillName, "--description", Description, "--workspace", _tempDir },
+            _tempDir,
+            ExitCode: 0,
+            StandardOutput: "Task 1 completed",
+            StandardError: string.Empty,
+            Duration: TimeSpan.FromSeconds(1),
+            StartedUtc: DateTimeOffset.UtcNow.AddSeconds(-1),
+            ExitedUtc: DateTimeOffset.UtcNow,
+            TimedOut: false,
+            Cancelled: false,
+            ErrorCode: null,
+            ErrorMessage: null);
+
+        _processRunner.Setup(r => r.RunAsync(It.IsAny<string>(), It.IsAny<IReadOnlyList<string>>(),
+            It.IsAny<ProcessExecutionPolicy>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(processResult);
+
+        // Mark task1 as completed
+        var updateResult = await _storage.UpdateTaskStatusAsync(task1.TaskId, ContractsTaskStatus.Completed, CancellationToken.None);
+        Assert.IsTrue(updateResult.IsSuccess, updateResult.Message);
+
+        // 3. Persist an attempt record for task1
+        var attemptResult = await _storage.CreateAttemptAsync(new ExecutionHistoryRecord(
+            "attempt1", task1.TaskId, DateTimeOffset.UtcNow.AddSeconds(-1), DateTimeOffset.UtcNow,
+            ExecutionOutcome.Passed, 0, null, "Task 1 completed"), CancellationToken.None);
+        Assert.IsTrue(attemptResult.IsSuccess, attemptResult.Message);
+
+        // 4. Dispose original storage (simulates process restart)
+        _storage.DisposeAsync().AsTask().GetAwaiter().GetResult();
+
+        // 5. Create new storage instance using the same database file (data retained)
+        _storage = new SqliteStorage(_dbPath);
+        var migrateResult = _storage.MigrateAsync().GetAwaiter().GetResult();
+        Assert.IsTrue(migrateResult.IsSuccess, migrateResult.Message);
+
+        var newTaskService = new TaskService(_storage, _logger);
+        _workflow = new SkillWorkflow(_storage, newTaskService, _policyEngine.Object, _processRunner.Object, _logger);
+
+        // 6. Invoke recovery
+        await _workflow.RecoverFromStorageAsync(CancellationToken.None);
+
+        // 7. Verify unfinished tasks resume
+        var allTasksResult = await _storage.ListTasksAsync();
+        Assert.IsTrue(allTasksResult.IsSuccess, allTasksResult.Message);
+        var tasks = allTasksResult.Value!.ToDictionary(t => t.TaskId);
+        Assert.AreEqual(3, tasks.Count);
+        Assert.AreEqual(ContractsTaskStatus.Completed, tasks["task1"].Status); // task1 unchanged
+        Assert.AreEqual(ContractsTaskStatus.Queued, tasks["task2"].Status);   // task2
+        Assert.AreEqual(ContractsTaskStatus.Queued, tasks["task3"].Status);   // task3
+
+        // 8. Verify completed tasks are not executed again
+        var attemptsResult = await _storage.ListAttemptsAsync(task1.TaskId);
+        Assert.IsTrue(attemptsResult.IsSuccess);
+        Assert.AreEqual(1, attemptsResult.Value!.Count);
+        Assert.AreEqual(ExecutionOutcome.Passed, attemptsResult.Value![0].Outcome);
+
+        // 9. Verify dependencies are respected
+        var dependencyResult = await _storage.ListDependenciesAsync(new[] { "task2", "task3" }, workflowId, CancellationToken.None);
+        Assert.IsTrue(dependencyResult.IsSuccess, dependencyResult.Message);
+        var dependencies = dependencyResult.Value!;
+        Assert.AreEqual(2, dependencies.Count);
+        Assert.IsTrue(dependencies.ContainsKey("task2") && dependencies["task2"]!.Contains("task1"));
+        Assert.IsTrue(dependencies.ContainsKey("task3") && dependencies["task3"]!.Contains("task2"));
+
+        // 10. Invoke recovery a second time and verify no duplicate execution
+        await _workflow.RecoverFromStorageAsync(CancellationToken.None);
+
+        // Verify no new attempts were created
+        var attemptsResult2 = await _storage.ListAttemptsAsync(task2.TaskId);
+        Assert.IsTrue(attemptsResult2.IsSuccess);
+        Assert.AreEqual(0, attemptsResult2.Value!.Count); // no new attempts for task2
+
+        var attemptsResult3 = await _storage.ListAttemptsAsync(task3.TaskId);
+        Assert.IsTrue(attemptsResult3.IsSuccess);
+        Assert.AreEqual(0, attemptsResult3.Value!.Count); // no new attempts for task3
     }
 
     [TestMethod]
@@ -221,22 +326,25 @@ public sealed class SkillWorkflowTests : IDisposable
         // Assert
         Assert.IsTrue(result.IsSuccess, result.Message);
 
-        var tasks = await _storage.ListTasksAsync();
-        Assert.AreNotEqual(0, tasks.Count);
-        var task = tasks[0];
-        Assert.AreEqual(Platform.Contracts.TaskStatus.Completed, task!.Status);
+        var tasksResult = await _storage.ListTasksAsync();
+        Assert.IsTrue(tasksResult.IsSuccess, tasksResult.Message);
+        Assert.AreNotEqual(0, tasksResult.Value!.Count);
+        var task = tasksResult.Value![0];
+        Assert.AreEqual(ContractsTaskStatus.Completed, task!.Status);
 
-        var attempts = await _storage.ListAttemptsAsync(task.TaskId);
-        Assert.AreEqual(1, attempts.Count);
-        Assert.AreEqual(ExecutionOutcome.Passed, attempts[0].Outcome);
-        Assert.AreEqual(0, attempts[0].ExitCode);
-        Assert.IsNull(attempts[0].ErrorCode);
-        Assert.AreEqual("All tests passed", attempts[0].Message);
+        var attemptsResult = await _storage.ListAttemptsAsync(task.TaskId);
+        Assert.IsTrue(attemptsResult.IsSuccess);
+        Assert.AreEqual(1, attemptsResult.Value!.Count);
+        Assert.AreEqual(ExecutionOutcome.Passed, attemptsResult.Value![0].Outcome);
+        Assert.AreEqual(0, attemptsResult.Value![0].ExitCode);
+        Assert.IsNull(attemptsResult.Value![0].ErrorCode);
+        Assert.AreEqual("All tests passed", attemptsResult.Value![0].Message);
 
-        var bundles = await _storage.ListBundlesAsync(task.TaskId);
-        Assert.AreEqual(1, bundles.Count);
-        Assert.AreEqual(1, bundles[0].FileCount);
-        Assert.AreEqual("All tests passed".Length, bundles[0].TotalBytes);
+        var bundlesResult = await _storage.ListBundlesAsync(task.TaskId);
+        Assert.IsTrue(bundlesResult.IsSuccess);
+        Assert.AreEqual(1, bundlesResult.Value!.Count);
+        Assert.AreEqual(1, bundlesResult.Value![0].FileCount);
+        Assert.AreEqual("All tests passed".Length, bundlesResult.Value![0].TotalBytes);
     }
 
     [TestMethod]

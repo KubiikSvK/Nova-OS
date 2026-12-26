@@ -132,8 +132,15 @@ public static class TasksController
             filter = parsed;
         }
 
-        var tasks = await taskService.ListTasksAsync(filter, cancellationToken);
-        return Results.Ok(tasks.Select(ToDto).ToList());
+        var tasksResult = await taskService.ListTasksAsync(filter, cancellationToken);
+        if (tasksResult.IsFailure)
+        {
+            return Results.Problem(
+                statusCode: StatusCodes.Status500InternalServerError,
+                title: "List tasks failed",
+                detail: tasksResult.Message);
+        }
+        return Results.Ok(tasksResult.Value!.Select(ToDto).ToList());
     }
 
     private static async Task<IResult> UpdateTaskStatus(

@@ -51,8 +51,12 @@ public static class SkillEndpoints
         InputValidator validator,
         CancellationToken cancellationToken)
     {
-        var records = await storage.ListAsync(cancellationToken);
-        return Results.Ok(records.Select(ToDto).ToList());
+        var recordsResult = await storage.ListAsync(cancellationToken);
+        if (recordsResult.IsFailure)
+        {
+            return ResultMapper.ToFailureResult(recordsResult.ErrorCode, recordsResult.Message);
+        }
+        return Results.Ok(recordsResult.Value.Select(ToDto).ToList());
     }
 
     private static async Task<IResult> CreateSkill(

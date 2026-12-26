@@ -264,6 +264,33 @@ public sealed class SkillWorkflow : ISkillWorkflow
         return Result.Success();
     }
 
+    /// <inheritdoc/>
+    public async Task<Result> RecoverFromStorageAsync(CancellationToken cancellationToken)
+    {
+        // Rehydrate every task from persistent storage after a restart.
+        // Terminal-state tasks (Completed, Cancelled, Escalated) are never
+        // re-executed. Failed tasks move to NeedsRecovery so they can be
+        // retried. Queued and other non-terminal states are left as-is; the
+        // caller decides when to resume them. Recovery creates no new
+        // execution attempts.
+        var tasksResult = await _storage.ListTasksAsync(cancellationToken: cancellationToken);
+        if (tasksResult.IsFailure)
+            return Fail(tasksResult.ErrorCode!, tasksResult.Message);
+
+        foreach (var task in tasksResult.Value)
+        {
+            if (task.Status is TaskStatus.Completed or TaskStatus.Cancelled or TaskStatus.Escalated)
+                continue;
+
+            if (task.Status == TaskStatus.Failed)
+            {
+                await _taskService.UpdateTaskStatusAsync(task.TaskId, TaskStatus.NeedsRecovery, cancellationToken);
+            }
+        }
+
+        return Result.Success();
+    }
+
     /// <summary>Advances a task through a single validated state transition.</summary>
     private async Task<bool> AdvanceAsync(
         string taskId,
@@ -448,4 +475,11 @@ public interface ISkillWorkflow
         string description,
         string workspacePath,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Recovers tasks from persistent storage after a restart. Terminal-state
+    /// tasks are left untouched; failed tasks are moved to NeedsRecovery so
+    /// they can be resumed. No new execution attempts are created.
+    /// </summary>
+    Task<Result> RecoverFromStorageAsync(CancellationToken cancellationToken = default);
 }

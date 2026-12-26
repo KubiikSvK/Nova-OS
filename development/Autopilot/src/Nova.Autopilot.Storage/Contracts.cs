@@ -15,14 +15,20 @@ public interface ITaskStore
     Task<Result> UpdateTaskStatusAsync(string taskId, TaskStatus status, CancellationToken cancellationToken = default);
 
     /// <summary>Lists tasks, optionally filtered by status.</summary>
-    Task<IReadOnlyList<TaskRecord>> ListTasksAsync(TaskStatus? status = null, CancellationToken cancellationToken = default);
+    Task<Result<IReadOnlyList<TaskRecord>>> ListTasksAsync(TaskStatus? status = null, CancellationToken cancellationToken = default);
 
     /// <summary>Adds a dependency between two tasks.</summary>
     Task<Result> AddDependencyAsync(string workflowId, string taskId, string dependsOnTaskId, CancellationToken cancellationToken = default);
 
-    /// <summary>Lists all dependencies for a set of tasks.</summary>
+    /// <summary>Lists all dependencies for a set of tasks within a workflow.</summary>
     /// <returns>A result wrapping a dictionary mapping task IDs to their dependencies.</returns>
-    Task<Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>> ListDependenciesAsync(IEnumerable<string> taskIds, CancellationToken cancellationToken = default);
+    Task<Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>> ListDependenciesAsync(IEnumerable<string> taskIds, string workflowId, CancellationToken cancellationToken = default);
+
+    /// <summary>Persists a recovery record for an interrupted task.</summary>
+    Task<Result> CreateRecoveryRecordAsync(RecoveryRecord record, CancellationToken cancellationToken = default);
+
+    /// <summary>Lists recovery records for interrupted tasks.</summary>
+    Task<Result<IReadOnlyList<RecoveryRecord>>> GetRecoveryRecordsAsync(CancellationToken cancellationToken = default);
 }
 
 /// <summary>
@@ -34,7 +40,7 @@ public interface ISkillRegistryStore
     Task<Result> CreateAsync(SkillRegistryRecord record, CancellationToken cancellationToken = default);
 
     /// <summary>Lists all skill registry records.</summary>
-    Task<IReadOnlyList<SkillRegistryRecord>> ListAsync(CancellationToken cancellationToken = default);
+    Task<Result<IReadOnlyList<SkillRegistryRecord>>> ListAsync(CancellationToken cancellationToken = default);
 
     /// <summary>Updates an existing skill registry record.</summary>
     Task<Result> UpdateAsync(SkillRegistryRecord record, CancellationToken cancellationToken = default);
@@ -56,7 +62,7 @@ public interface IExecutionHistoryStore
         string? errorCode = null, string? message = null, CancellationToken cancellationToken = default);
 
     /// <summary>Lists attempts for a task.</summary>
-    Task<IReadOnlyList<ExecutionHistoryRecord>> ListAttemptsAsync(string taskId, CancellationToken cancellationToken = default);
+    Task<Result<IReadOnlyList<ExecutionHistoryRecord>>> ListAttemptsAsync(string taskId, CancellationToken cancellationToken = default);
 }
 
 /// <summary>
@@ -68,7 +74,7 @@ public interface IEvidenceStore
     Task<Result> CreateBundleAsync(EvidenceBundle bundle, CancellationToken cancellationToken = default);
 
     /// <summary>Lists bundles for a task.</summary>
-    Task<IReadOnlyList<EvidenceBundle>> ListBundlesAsync(string taskId, CancellationToken cancellationToken = default);
+    Task<Result<IReadOnlyList<EvidenceBundle>>> ListBundlesAsync(string taskId, CancellationToken cancellationToken = default);
 }
 
 /// <summary>

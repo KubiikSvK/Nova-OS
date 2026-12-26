@@ -127,7 +127,7 @@ public sealed class SqliteStorage : IStorage
     }
 
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<TaskRecord>> ListTasksAsync(TaskStatus? status = null, CancellationToken cancellationToken = default)
+    public async Task<Result<IReadOnlyList<TaskRecord>>> ListTasksAsync(TaskStatus? status = null, CancellationToken cancellationToken = default)
     {
         var results = new List<TaskRecord>();
         try
@@ -160,11 +160,11 @@ public sealed class SqliteStorage : IStorage
                     reader.IsDBNull(9) ? string.Empty : reader.GetString(9)));
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // On failure, return whatever was collected (may be empty).
+            return Result<IReadOnlyList<TaskRecord>>.Failure(ErrorCodes.StorageFailed, $"Failed to list tasks: {ex.Message}");
         }
-        return results;
+        return Result<IReadOnlyList<TaskRecord>>.Success(results);
     }
 
     /// <inheritdoc/>
@@ -233,7 +233,7 @@ public sealed class SqliteStorage : IStorage
     }
 
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<ExecutionHistoryRecord>> ListAttemptsAsync(string taskId, CancellationToken cancellationToken = default)
+    public async Task<Result<IReadOnlyList<ExecutionHistoryRecord>>> ListAttemptsAsync(string taskId, CancellationToken cancellationToken = default)
     {
         var results = new List<ExecutionHistoryRecord>();
         try
@@ -262,11 +262,11 @@ public sealed class SqliteStorage : IStorage
                     reader.IsDBNull(7) ? null : reader.GetString(7)));
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // On failure, return whatever was collected (may be empty).
+            return Result<IReadOnlyList<ExecutionHistoryRecord>>.Failure(ErrorCodes.StorageFailed, $"Failed to list attempts: {ex.Message}");
         }
-        return results;
+        return Result<IReadOnlyList<ExecutionHistoryRecord>>.Success(results);
     }
 
     /// <inheritdoc/>
@@ -298,7 +298,7 @@ public sealed class SqliteStorage : IStorage
     }
 
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<EvidenceBundle>> ListBundlesAsync(string taskId, CancellationToken cancellationToken = default)
+    public async Task<Result<IReadOnlyList<EvidenceBundle>>> ListBundlesAsync(string taskId, CancellationToken cancellationToken = default)
     {
         var results = new List<EvidenceBundle>();
         try
@@ -324,11 +324,11 @@ public sealed class SqliteStorage : IStorage
                     reader.GetInt64(5)));
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // On failure, return whatever was collected (may be empty).
+            return Result<IReadOnlyList<EvidenceBundle>>.Failure(ErrorCodes.StorageFailed, $"Failed to list bundles: {ex.Message}");
         }
-        return results;
+        return Result<IReadOnlyList<EvidenceBundle>>.Success(results);
     }
 
     /// <inheritdoc/>
@@ -369,7 +369,7 @@ public sealed class SqliteStorage : IStorage
     }
 
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<SkillRegistryRecord>> ListAsync(CancellationToken cancellationToken = default)
+    public async Task<Result<IReadOnlyList<SkillRegistryRecord>>> ListAsync(CancellationToken cancellationToken = default)
     {
         var results = new List<SkillRegistryRecord>();
         try
@@ -399,11 +399,11 @@ public sealed class SqliteStorage : IStorage
                     DateTimeOffset.Parse(reader.GetString(10), null, System.Globalization.DateTimeStyles.RoundtripKind)));
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // On failure, return whatever was collected (may be empty).
+            return Result<IReadOnlyList<SkillRegistryRecord>>.Failure(ErrorCodes.StorageFailed, $"Failed to list skill registry: {ex.Message}");
         }
-        return results;
+        return Result<IReadOnlyList<SkillRegistryRecord>>.Success(results);
     }
 
     /// <inheritdoc/>
@@ -494,7 +494,7 @@ public sealed class SqliteStorage : IStorage
     }
 
     /// <inheritdoc/>
-    public async Task<Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>> ListDependenciesAsync(IEnumerable<string> taskIds, CancellationToken cancellationToken = default)
+    public async Task<Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>> ListDependenciesAsync(IEnumerable<string> taskIds, string workflowId, CancellationToken cancellationToken = default)
     {
         var result = new Dictionary<string, List<string>>();
         var ids = taskIds.ToList();
@@ -508,12 +508,13 @@ public sealed class SqliteStorage : IStorage
 
             var inClause = string.Join(",", ids.Select((_, i) => $"@id{i}"));
             using var cmd = connection.CreateCommand();
-            cmd.CommandText = $"SELECT task_id, depends_on_task_id FROM task_dependencies WHERE task_id IN ({inClause})";
+            cmd.CommandText = $"SELECT task_id, depends_on_task_id FROM task_dependencies WHERE task_id IN ({inClause}) AND workflow_id = @workflowId";
 
             for (int i = 0; i < ids.Count; i++)
             {
                 cmd.Parameters.AddWithValue($"@id{i}", ids[i]);
             }
+            cmd.Parameters.AddWithValue("@workflowId", workflowId ?? string.Empty);
 
             using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
             while (await reader.ReadAsync(cancellationToken))
@@ -535,6 +536,66 @@ public sealed class SqliteStorage : IStorage
         {
             return Result<IReadOnlyDictionary<string, IReadOnlyList<string>>>.Failure(ErrorCodes.StorageFailed, $"Failed to list dependencies: {ex.Message}");
         }
+    }
+
+    /// <inheritdoc/>
+    public async Task<Result> CreateRecoveryRecordAsync(RecoveryRecord record, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            using var connection = new Microsoft.Data.Sqlite.SqliteConnection(_connectionString);
+            await connection.OpenAsync(cancellationToken);
+
+            using var cmd = connection.CreateCommand();
+            cmd.CommandText = @"
+                INSERT INTO recovery_records (recovery_id, task_id, detected_utc, reason, resolution, details)
+                VALUES (@recoveryId, @taskId, @detectedUtc, @reason, @resolution, @details)";
+            cmd.Parameters.AddWithValue("@recoveryId", record.RecoveryId);
+            cmd.Parameters.AddWithValue("@taskId", record.TaskId);
+            cmd.Parameters.AddWithValue("@detectedUtc", record.DetectedUtc.ToString("O"));
+            cmd.Parameters.AddWithValue("@reason", record.Reason);
+            cmd.Parameters.AddWithValue("@resolution", record.Resolution);
+            cmd.Parameters.AddWithValue("@details", (object?)record.Details ?? DBNull.Value);
+
+            await cmd.ExecuteNonQueryAsync(cancellationToken);
+            return Result.Success();
+        }
+        catch (Exception ex)
+        {
+            return Result.Failure(ErrorCodes.StorageFailed, $"Failed to create recovery record: {ex.Message}");
+        }
+    }
+
+    /// <inheritdoc/>
+    public async Task<Result<IReadOnlyList<RecoveryRecord>>> GetRecoveryRecordsAsync(CancellationToken cancellationToken = default)
+    {
+        var results = new List<RecoveryRecord>();
+        try
+        {
+            using var connection = new Microsoft.Data.Sqlite.SqliteConnection(_connectionString);
+            await connection.OpenAsync(cancellationToken);
+
+            using var cmd = connection.CreateCommand();
+            cmd.CommandText = @"
+                SELECT recovery_id, task_id, detected_utc, reason, resolution, details
+                FROM recovery_records ORDER BY detected_utc ASC";
+            using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                results.Add(new RecoveryRecord(
+                    reader.GetString(0),
+                    reader.GetString(1),
+                    DateTimeOffset.Parse(reader.GetString(2), null, System.Globalization.DateTimeStyles.RoundtripKind),
+                    reader.GetString(3),
+                    reader.GetString(4),
+                    reader.IsDBNull(5) ? null : reader.GetString(5)));
+            }
+        }
+        catch (Exception ex)
+        {
+            return Result<IReadOnlyList<RecoveryRecord>>.Failure(ErrorCodes.StorageFailed, $"Failed to list recovery records: {ex.Message}");
+        }
+        return Result<IReadOnlyList<RecoveryRecord>>.Success(results);
     }
 
     /// <inheritdoc/>

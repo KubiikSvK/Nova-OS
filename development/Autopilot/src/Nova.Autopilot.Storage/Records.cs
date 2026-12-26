@@ -122,6 +122,18 @@ public readonly record struct RecoveryRecord(
     string Resolution,
     string? Details);
 
+/// <summary>
+/// Resolution values for <see cref="RecoveryRecord"/>. The <see cref="RecoveryRecord.Resolution"/>
+/// field is a string, so these constants keep callers consistent without introducing a new enum type.
+/// </summary>
+public static class RecoveryResolution
+{
+    public const string Restored = "Restored";
+    public const string Queued = "Queued";
+    public const string Cancelled = "Cancelled";
+    public const string Escalated = "Escalated";
+}
+
 /// <param name="AttemptId">Stable attempt identifier.</param>
 /// <param name="TaskId">Parent task identifier.</param>
 /// <param name="StartedUtc">Execution start timestamp UTC.</param>

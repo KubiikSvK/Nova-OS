@@ -135,10 +135,12 @@ public sealed class SkillRegistry
         try
         {
             var all = await _storage.ListAsync(cancellationToken);
+            if (all.IsFailure)
+                return Result<IReadOnlyList<SkillRegistryRecord>>.Failure(all.ErrorCode, all.Message);
 
             var query = approvedOnly
-                ? all.Where(r => r.Approved)
-                : all;
+                ? all.Value.Where(r => r.Approved)
+                : all.Value;
 
             return Result<IReadOnlyList<SkillRegistryRecord>>.Success(
                 query.OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase).ToList());
@@ -166,8 +168,10 @@ public sealed class SkillRegistry
                 return Result<SkillRegistryRecord?>.Failure(SkillErrorCodes.InvalidArgument, "Skill name cannot be empty.");
 
             var all = await _storage.ListAsync(cancellationToken);
+            if (all.IsFailure)
+                return Result<SkillRegistryRecord?>.Failure(all.ErrorCode, all.Message);
 
-            var match = all.FirstOrDefault(r => string.Equals(r.Name, name, StringComparison.Ordinal));
+            var match = all.Value.FirstOrDefault(r => string.Equals(r.Name, name, StringComparison.Ordinal));
 
             return Result<SkillRegistryRecord?>.Success(match);
         }
