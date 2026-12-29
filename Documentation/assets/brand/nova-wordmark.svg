@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180">
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#C7C7D1"/><stop offset=".48" stop-color="#A78BFA"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+<rect width="720" height="180" rx="24" fill="#101014"/>
+<path d="M66 126V54h17l48 47V54h19v72h-17L85 79v47z" fill="url(#g)"/>
+<text x="178" y="119" font-family="Exo 2, Arial, sans-serif" font-size="68" font-weight="600" letter-spacing="3" fill="#F4F2F8">NØVA</text>
+<text x="470" y="119" font-family="Exo 2, Arial, sans-serif" font-size="30" font-weight="500" letter-spacing="2" fill="#A78BFA">OS™</text>
+</svg>

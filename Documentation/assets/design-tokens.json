@@ -1,0 +1,57 @@
+{
+  "name": "NØVA Cosmic Graphite",
+  "version": 1,
+  "colors": {
+    "graphite": {
+      "950": "#101014",
+      "900": "#17171E",
+      "800": "#22222C",
+      "700": "#30303C"
+    },
+    "purple": {
+      "950": "#21152F",
+      "800": "#4B2D70"
+    },
+    "violet": {
+      "500": "#8B5CF6",
+      "400": "#A78BFA"
+    },
+    "silver": {
+      "300": "#C7C7D1"
+    },
+    "text": {
+      "primary": "#F4F2F8",
+      "secondary": "#B8B5C2"
+    },
+    "status": {
+      "success": "#42B883",
+      "warning": "#E5A94D",
+      "error": "#E16B75",
+      "info": "#67A8E8"
+    }
+  },
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radiiPx": {
+    "control": 6,
+    "card": 10,
+    "dialog": 14
+  },
+  "typography": {
+    "brand": "Exo 2",
+    "ui": "Exo 2 with system fallback",
+    "code": "monospace"
+  },
+  "motion": {
+    "standardMs": 180,
+    "reducedMotion": "respect platform preference"
+  }
+}
