@@ -1612,6 +1612,67 @@ impl NovaBuilderApp {
                     .child("Upozornění: samotná úprava ISO (WIM servicing, debloat, balení) zatím není implementována. Tato verze zobrazuje pouze připravený plán. Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE. Neslibuje hotový debloat ani vytvoření ISO.")
             )
 
+            // UAC panel
+            .child(
+                self.glass_card_accent(COLOR_BORDER_ACCENT)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("Pro dokončení sestavení média je potřeba oprávnění správce"))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Důvod: DISM mount a offline úpravy install.wim/boot.wim. Původní ISO zůstane nezměněné (pracujeme na kopii). Výsledek se uloží do pracovní složky."))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child(format!("Stav: {}", self.uac_helper_status.clone().unwrap_or_else(|| "Zatím nespuštěno.".to_string()))))
+                            .child(
+                                div().flex().flex_row().gap(px(SPACE_MD)).flex_wrap()
+                                    .child(self.btn_primary("Pokračovat s UAC", false).id("uac-continue-btn").on_click(cx.listener(|this, _, _, cx| {
+                                        // Write params JSON
+                                        let work = std::env::temp_dir().join("nova-builder-work");
+                                        let _ = std::fs::create_dir_all(&work);
+                                        let source = this.iso.path.clone().unwrap_or_default();
+                                        let output = work.join("NØVA-OS-output.iso");
+                                        let mut tweak_map = std::collections::HashMap::new();
+                                        for c in crate::tweaks::TweakCategory::all() {
+                                            tweak_map.insert(format!("{:?}", c), this.tweak_selection.is_enabled(*c));
+                                        }
+                                        let params = serde_json::json!({
+                                            "source_iso": source.display().to_string(),
+                                            "work_dir": work.display().to_string(),
+                                            "output_iso": output.display().to_string(),
+                                            "tweak_enabled": tweak_map,
+                                            "labconfig_opt_in": this.tpm_bypass_enabled,
+                                            "labconfig_disclaimer_ack": this.tpm_bypass_enabled,
+                                        });
+                                        let params_path = work.join("params.json");
+                                        let log_path = work.join("helper.log");
+                                        let _ = std::fs::write(&params_path, params.to_string());
+                                        match crate::servicing::launch_elevated_helper(&params_path, &log_path) {
+                                            Ok(()) => { this.uac_helper_status = Some("UAC dialog otevřen, čekám na dokončení…".to_string()); }
+                                            Err(e) => { this.uac_helper_status = Some(format!("UAC selhalo/odmítnuto: {} — zkuste znovu. Celá aplikace nebyla povýšena.", e)); }
+                                        }
+                                        let log_path2 = log_path.clone();
+                                        cx.spawn(async move |this, cx| {
+                                            for _ in 0..60 {
+                                                tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+                                                if let Ok(txt) = std::fs::read_to_string(&log_path2) {
+                                                    let t = txt.trim().to_string();
+                                                    if !t.is_empty() {
+                                                        this.update(cx, |this, cx| { this.uac_helper_status = Some(t.clone()); cx.notify(); });
+                                                        if t.starts_with("OK:") || t.starts_with("BLOKACE:") || t.starts_with("CHYBA:") { break; }
+                                                    }
+                                                }
+                                            }
+                                        }).detach();
+                                        cx.notify();
+                                    })))
+                                    .child(self.btn_secondary("Zrušit", false).id("uac-cancel-btn").on_click(cx.listener(|this, _, _, cx| {
+                                        this.uac_helper_status = Some("Zrušeno uživatelem.".to_string());
+                                        cx.notify();
+                                    })))
+                            )
+                    )
+            )
             // Action buttons
             .child(
                 div()
