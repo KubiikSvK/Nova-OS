@@ -2141,14 +2141,14 @@ impl Render for NovaBuilderApp {
             }
         }
 
-        // Handle DISM ISO inspection (triggered after ISO inspection completes)
+        // Handle DISM ISO inspection (triggered once after ISO inspection completes)
         if self.dism_inspection_loading
             && self.dism_iso_result.is_none()
             && self.dism_error.is_none()
+            && self.dism_receiver.is_none()
         {
             if self.iso.is_valid() {
                 if let Some(path) = &self.iso.path {
-                    self.dism_inspection_loading = true;
                     let path = path.clone();
                     let (tx, rx) = std_mpsc::channel();
                     self.dism_receiver = Some(rx);
@@ -2646,6 +2646,7 @@ fn main() {
         cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
+                is_resizable: false,
                 titlebar: Some(TitlebarOptions {
                     title: Some("NØVA OS™ Builder".into()),
                     appears_transparent: true,

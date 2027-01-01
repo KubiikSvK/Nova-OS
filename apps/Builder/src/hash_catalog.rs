@@ -193,9 +193,14 @@ fn find_hex64(window: &str) -> Option<&str> {
     let bytes = window.as_bytes();
     let mut i = 0;
     while i + 64 <= bytes.len() {
-        let chunk = &window[i..i + 64];
-        if chunk.chars().all(|c| c.is_ascii_hexdigit()) {
-            return Some(chunk);
+        // Work strictly on byte slices; never slice a &str at a non-char
+        // boundary, which would panic on multi-byte UTF-8 input.
+        let slice = &bytes[i..i + 64];
+        if slice.iter().all(|b| b.is_ascii_hexdigit()) {
+            // The slice consists only of ASCII hex digits, so it is valid UTF-8.
+            if let Ok(s) = std::str::from_utf8(slice) {
+                return Some(s);
+            }
         }
         i += 1;
     }
