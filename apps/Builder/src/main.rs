@@ -623,6 +623,7 @@ impl NovaBuilderApp {
 
     fn render_source_choice_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
         let iso = self.iso.clone();
+        let _ = cx;
         let catalog = self.catalog.clone();
         let hash_verification = self.hash_verification.clone();
         let language = self.language;
@@ -1061,7 +1062,50 @@ impl NovaBuilderApp {
             .w_full()
             .min_w_0()
             .child(self.section_header("Jazyk a stažení", Some("Vyber jazyk instalace a stáhni oficiální Windows 11 Pro x64 z Microsoftu.")))
-            .child(self.glass_card(true).p(px(SPACE_LG)).child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Tento krok je připraven pro rozdělení obsahu. Funkce stažení zůstává dostupná na předchozím kroku Zdroj.")))
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("Jazyk instalace", None::<String>))
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_row()
+                                    .gap(px(SPACE_SM))
+                                    .flex_wrap()
+                                    .children(
+                                        DownloadLanguage::all().iter().map(|lang| {
+                                            let active = self.download_lang == *lang;
+                                            let lang_code = lang.code();
+                                            let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
+                                            let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
+                                            let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
+                                            div()
+                                                .px(px(SPACE_LG))
+                                                .py(px(SPACE_MD))
+                                                .bg(bg)
+                                                .rounded_lg()
+                                                .border(px(1.0))
+                                                .border_color(border)
+                                                .text_color(text)
+                                                .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+                                                .cursor_pointer()
+                                                .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
+                                                .id(format!("lang-{}", lang_code))
+                                                .on_click(cx.listener(move |this, _, _, cx| {
+                                                    this.download_lang = *lang;
+                                                    cx.notify();
+                                                }))
+                                                .child(lang.label())
+                                        }).collect::<Vec<_>>()
+                                    ),
+                            ),
+                    ),
+            )
     }
 
     fn render_inspection_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
