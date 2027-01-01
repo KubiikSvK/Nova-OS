@@ -855,7 +855,7 @@ impl NovaBuilderApp {
             .gap(px(SPACE_LG))
             .w_full()
             .min_w_0()
-            .child(self.section_header("Výběr zdroje Windows 11", Some("Vyber existující Windows 11 ISO soubor nebo stáhněte oficiální build z Microsoftu. Inspekce a hash proběhne v samostatném kroku.")))
+            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Vyber existující Windows 11 ISO soubor nebo stáhněte oficiální build z Microsoftu. Inspekce a hash proběhne v samostatném kroku."))
             .child(
                 self.glass_card(true)
                     .p(px(SPACE_LG))
@@ -2672,7 +2672,14 @@ enum BadgeVariant {
 }
 
 fn main() {
+    let rt = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+        .expect("tokio runtime");
+    let _guard = rt.enter();
     application().run(|cx: &mut App| {
+        // keep runtime alive for the process lifetime
+        let _rt = rt;
         if let Err(error) = cx.text_system().add_fonts(vec![std::borrow::Cow::Borrowed(
             include_bytes!("../assets/Exo2[wght].ttf").as_slice(),
         )]) {
