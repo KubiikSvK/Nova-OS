@@ -19,6 +19,7 @@ mod hardware;
 mod hash_catalog;
 mod iso;
 mod iso_build;
+mod logger;
 mod manifest;
 mod operation;
 mod pipeline;
@@ -268,6 +269,7 @@ struct NovaBuilderApp {
 
 impl NovaBuilderApp {
     fn validate_iso_path(&mut self, path: PathBuf, _cx: &mut Context<Self>) {
+        logger::info("iso", "validate_iso_path", "start", None, None, None);
         self.hash_verification = None;
         self.iso_inspection_complete = false;
         self.dism_inspection_complete = false;
@@ -330,7 +332,16 @@ impl NovaBuilderApp {
                 self.sha_receiver = Some(rx);
                 let path_worker = path.clone();
                 thread::spawn(move || {
+                    let started = std::time::Instant::now();
                     let inspection = compute_inspection(&path_worker);
+                    logger::info(
+                        "iso",
+                        "compute_inspection",
+                        "ok",
+                        Some(started.elapsed().as_millis()),
+                        None,
+                        None,
+                    );
                     let _ = tx.send(inspection);
                 });
             }
@@ -354,10 +365,13 @@ impl NovaBuilderApp {
         }
         self.hw_requested = true;
         self.hw_loading = true;
+        logger::info("hw", "check_start", "started", None, None, None);
         let (tx, rx) = std_mpsc::channel();
         self.hw_receiver = Some(rx);
         thread::spawn(move || {
+            let started = std::time::Instant::now();
             let hw = HardwareInfo::gather();
+            logger::info("hw", "check_end", "ok", Some(started.elapsed().as_millis()), None, None);
             let _ = tx.send(hw);
         });
     }
@@ -827,6 +841,7 @@ impl NovaBuilderApp {
             self.esd_catalog_loading = true;
             let (tx, rx) = tokio::sync::oneshot::channel();
             std::thread::spawn(move || {
+                let started = std::time::Instant::now();
                 let result = (|| {
                     let rt = tokio::runtime::Runtime::new()
                         .map_err(|e| download::DownloadError::NetworkError(format!("Tokio runtime: {e}")))?;
@@ -837,6 +852,14 @@ impl NovaBuilderApp {
                         .map_err(|e| download::DownloadError::NetworkError(format!("HTTP klient se nepodařilo vytvořit: {e}")))?;
                     rt.block_on(download::fetch_esd_catalog(&client))
                 })();
+                logger::info(
+                    "esd",
+                    "fetch_catalog",
+                    "ok",
+                    Some(started.elapsed().as_millis()),
+                    None,
+                    None,
+                );
                 let _ = tx.send(result);
             });
             let task = cx.spawn(async move |this, cx| {

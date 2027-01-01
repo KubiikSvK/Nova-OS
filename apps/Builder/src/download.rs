@@ -13,6 +13,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 use tokio::sync::mpsc;
 
+use crate::logger;
+
 // Windows CAB extraction via expand.exe
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
@@ -853,19 +855,77 @@ pub async fn download_esd(
 ) -> Result<PathBuf, DownloadError> {
     // Verify URL is on Microsoft domain
     if !entry.esd_url.contains("microsoft.com") && !entry.esd_url.contains("windows.net") {
+        logger::error(
+            "download",
+            "download_esd",
+            "invalid_url",
+            None,
+            Some(&format!("ESD URL není na Microsoft doméně (první 50 znaků: {})", &entry.esd_url[..entry.esd_url.len().min(50)])),
+            None,
+        );
         return Err(DownloadError::InvalidUrl(format!(
             "ESD URL není na Microsoft doméně: {} (pouze první 50 znaků logováno)",
             &entry.esd_url[..entry.esd_url.len().min(50)]
         )));
     }
 
+    let start_time = std::time::Instant::now();
+    logger::info(
+        "download",
+        "download_esd",
+        "start",
+        None,
+        None,
+        None,
+    );
+
+    let result = download_http_body(
+        client,
+        &entry.esd_url,
+        &entry.filename,
+        &progress_tx,
+        &mut cancel_rx,
+        start_time,
+    )
+    .await;
+
+    match &result {
+        Ok(_) => logger::info(
+            "download",
+            "download_esd",
+            "complete",
+            Some(start_time.elapsed().as_millis()),
+            None,
+            Some(100.0),
+        ),
+        Err(e) => logger::error(
+            "download",
+            "download_esd",
+            "failed",
+            Some(start_time.elapsed().as_millis()),
+            Some(&e.to_string()),
+            None,
+        ),
+    }
+
+    result
+}
+
+async fn download_http_body(
+    client: Client,
+    url: &str,
+    filename: &str,
+    progress_tx: &mpsc::Sender<DownloadProgress>,
+    cancel_rx: &mut mpsc::Receiver<()>,
+    start_time: std::time::Instant,
+) -> Result<PathBuf, DownloadError> {
     let response = client
-        .get(&entry.esd_url)
+        .get(url)
         .header("User-Agent", "NVA-OS-Builder/0.1 (+offline build tool)")
         .send()
         .await
         .map_err(|e| {
-            DownloadError::NetworkError(format!("Stažení ESD se nepodařilo spustit: {}", e))
+            DownloadError::NetworkError(format!("Stažení se nepodařilo spustit: {}", e))
         })?;
 
     if !response.status().is_success() {
@@ -877,11 +937,27 @@ pub async fn download_esd(
             || text.to_lowercase().contains("blocked")
             || text.to_lowercase().contains("automated")
         {
+            logger::error(
+                "download",
+                "download_esd",
+                "blocked",
+                Some(start_time.elapsed().as_millis()),
+                Some("Microsoft blokuje automatizované stažení ESD"),
+                None,
+            );
             return Err(DownloadError::MicrosoftBlocked(
                 "Microsoft blokuje automatizované stažení ESD. Otevřete prosím stránku Microsoftu pro ruční stažení.".to_string()
             ));
         }
 
+        logger::error(
+            "download",
+            "download_esd",
+            "http_error",
+            Some(start_time.elapsed().as_millis()),
+            Some(&format!("HTTP {}: {}", status, &text[..text.len().min(200)])),
+            None,
+        );
         return Err(DownloadError::HttpError(status, text));
     }
 
@@ -891,14 +967,13 @@ pub async fn download_esd(
 
     // Determine download directory (Downloads folder)
     let download_dir = dirs::download_dir().unwrap_or_else(|| PathBuf::from("."));
-    let file_path = download_dir.join(&entry.filename);
+    let file_path = download_dir.join(filename);
 
     // Create file
     let file = File::create(&file_path)
         .map_err(|e| DownloadError::IoError(format!("Nelze vytvořit soubor: {}", e)))?;
     let mut writer = BufWriter::new(file);
 
-    let start_time = std::time::Instant::now();
     let mut last_report = start_time;
 
     while let Some(chunk_result) = stream.next().await {
@@ -915,6 +990,14 @@ pub async fn download_esd(
                 finished: false,
                 file_path: None,
             });
+            logger::warn(
+                "download",
+                "download_esd",
+                "cancelled",
+                Some(start_time.elapsed().as_millis()),
+                None,
+                None,
+            );
             return Err(DownloadError::Cancelled);
         }
 
