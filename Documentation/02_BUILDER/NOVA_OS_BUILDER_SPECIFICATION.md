@@ -334,3 +334,13 @@ Requirements:
 A Builder capability is complete only when its real behavior matches this blueprint, its supported/unsupported scope is explicit, failure and cancellation paths are tested, outputs are independently validated, and the user interface reports truthful state. A successful compilation or a planning report alone is not completion.
 
 **NØVA OS Builder prepares the Windows installation. NØVA Welcome configures the installed system and owns the Classic/Modern Desktop Experience choice.**
+
+
+## Builder runtime status (2027-01-01)
+
+- Servicing pipeline runs via elevated helper (UAC), original ISO preserved.
+- Settings persist to %LOCALAPPDATA%\NØVA OS\settings.json (debug toggle).
+- Structured logging to %LOCALAPPDATA%\NØVA OS\builder.log with duration_ms.
+- Debug overlay toggled via F12 / Ctrl+Shift+D.
+- HW check async; DISM read-only with explicit consent; SHA comparison.
+- Remaining for retest: dropdown scroll wheel, download progress/cancel/retry/hash/log UI, Home layout 1400x900.

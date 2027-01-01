@@ -2497,6 +2497,18 @@ impl Render for NovaBuilderApp {
             .flex()
             .flex_col()
             .size_full()
+            .on_key_down(cx.listener(|this, e: &gpui::KeyDownEvent, _window, cx| {
+                let ks = e.keystroke.key.to_lowercase();
+                let ctrl = e.keystroke.modifiers.control;
+                let shift = e.keystroke.modifiers.shift;
+                if ks == "f12" || (ctrl && shift && ks == "d") {
+                    this.debug_mode = !this.debug_mode;
+                    let ss = AppSettings { debug_mode: this.debug_mode, work_dir: std::env::temp_dir().join("NØVA OS").display().to_string(), prep_language: "cs-CZ".to_string() };
+                    ss.save();
+                    logger::info("debug", "toggle", if this.debug_mode { "on" } else { "off" }, None, None, None);
+                    cx.notify();
+                }
+            }))
             .bg(linear_gradient(
                 135.0,
                 linear_color_stop(rgb(COLOR_BG_DEEPEST), 0.0),
