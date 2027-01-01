@@ -624,17 +624,7 @@ impl NovaBuilderApp {
     fn render_source_choice_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
         let iso = self.iso.clone();
         let _ = cx;
-        let catalog = self.catalog.clone();
-        let hash_verification = self.hash_verification.clone();
-        let language = self.language;
-        let download_lang = self.download_lang;
-        let downloading = self.iso_loading;
-
-        let download_progress = self.download_progress.clone();
-        let download_active = download_progress.as_ref().map_or(false, |p| !p.finished && !p.cancelled);
-        let download_finished = download_progress.as_ref().map_or(false, |p| p.finished);
-        let download_cancelled = download_progress.as_ref().map_or(false, |p| p.cancelled);
-        let download_error = download_progress.as_ref().and_then(|p| p.error.clone());
+        let has_iso = iso.name.is_some();
 
         div()
             .flex()
@@ -642,9 +632,7 @@ impl NovaBuilderApp {
             .gap(px(SPACE_LG))
             .w_full()
             .min_w_0()
-            .child(self.section_header("Výběr zdrojového Windows 11", Some("Vyber existující Windows 11 ISO soubor nebo stáhněte ho z oficiální infrastruktury Microsoftu. Aplikace provede read-only inspekci: identifikátor média a SHA-256 (běží asynchronně, UI zůstane odpovědná). Hash se porovná s aktuálním katalogem Microsoftu. Špatná hodnota u lokálního ISO neznamená automaticky poškozený soubor.")))
-
-            // Local ISO selection
+            .child(self.section_header("Výběr zdroje Windows 11", Some("Vyber existující Windows 11 ISO soubor nebo stáhněte oficiální build z Microsoftu. Inspekce a hash proběhne v samostatném kroku.")))
             .child(
                 self.glass_card(true)
                     .p(px(SPACE_LG))
@@ -683,17 +671,15 @@ impl NovaBuilderApp {
                                                 .text_color(rgb(COLOR_GLASS_GREEN))
                                                 .font_weight(FontWeight::BOLD)
                                                 .text_size(px(TEXT_BASE))
-                                                .child(format!("Vybrano: {} ({})", name, NovaBuilderApp::format_size(size)))
+                                                .child(format!("Vybráno: {} ({})", name, NovaBuilderApp::format_size(size)))
                                                 .into_any_element()
                                         } else {
-                                            div().into_any_element()
+                                            div().child("Žádné ISO není vybráno.").text_color(rgb(COLOR_TEXT_MUTED)).into_any_element()
                                         }
                                     ),
                             )
                     )
             )
-
-            // Download from Microsoft — simplified: language choice only, ESD first, Fido fallback
             .child(
                 self.glass_card(true)
                     .p(px(SPACE_LG))
@@ -703,350 +689,25 @@ impl NovaBuilderApp {
                             .flex_col()
                             .gap(px(SPACE_MD))
                             .child(self.section_header("Stáhnout oficiální build z Microsoftu", None::<String>))
+                            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Stáhneme Windows 11 Pro x64 v zvoleném jazyce. Zdroj je vždy oficiální Microsoft; hash zkontrolujeme automaticky. Soubor se uloží do složky Stažené soubory."))
                             .child(
-                                div()
-                                    .text_size(px(TEXT_BASE))
-                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
-                                    .whitespace_normal()
-                                    .child("Stáhneme Windows 11 Pro x64 v zvoleném jazyce. Zdroj je vždy oficiální Microsoft; hash zkontrolujeme automaticky. Soubor se uloží do složky Stažené soubory.")
-                                    .into_any_element()
+                                self.btn_primary("Přejít na výběr jazyka a stažení →", false)
+                                    .id("go-language-download-btn")
+                                    .on_click(cx.listener(|this, _, _, cx| {
+                                        this.current_step = WizardStep::LanguageDownload;
+                                        cx.notify();
+                                    }))
                             )
-                            // Language selector
-                            .child(
-                                div()
-                                    .flex()
-                                    .flex_col()
-                                    .gap(px(SPACE_MD))
-                                    .child(self.section_header("Jazyk instalace", None::<String>))
-                                    .child(
-                                        div()
-                                            .flex()
-                                            .flex_row()
-                                            .gap(px(SPACE_SM))
-                                            .flex_wrap()
-                                            .children(
-                                                DownloadLanguage::all().iter().map(|lang| {
-                                                    let active = download_lang == *lang;
-                                                    let lang_code = lang.code();
-                                                    let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
-                                                    let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
-                                                    let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
-                                                    div()
-                                                        .px(px(SPACE_LG))
-                                                        .py(px(SPACE_MD))
-                                                        .bg(bg)
-                                                        .rounded_lg()
-                                                        .border(px(1.0))
-                                                        .border_color(border)
-                                                        .text_color(text)
-                                                        .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
-                                                        .cursor_pointer()
-                                                        .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
-                                                        .id(format!("download-lang-{}", lang_code))
-                                                        .on_click(cx.listener(move |this, _, _, cx| {
-                                                            this.download_lang = *lang;
-                                                            this.download_blocked = false;
-                                                            this.download_blocked_reason = None;
-                                                            this.download_url = None;
-                                                            this.esd_selected_entry = None;
-                                                            cx.notify();
-                                                        }))
-                                                        .child(lang.label())
-                                                        .into_any_element()
-                                                }).collect::<Vec<_>>()
-                                            ),
-                                    ),
-                            )
-                            // Download state
-                            .child(
-                                if downloading {
-                                    div()
-                                        .flex()
-                                        .flex_col()
-                                        .gap(px(SPACE_MD))
-                                        .child(
-                                            div()
-                                                .flex()
-                                                .flex_row()
-                                                .items_center()
-                                                .justify_between()
-                                                .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("Stahování: {:.1}%", download_progress.as_ref().map_or(0.0, |p| p.percent))))
-                                                .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).child(format!("{} / {} B", download_progress.as_ref().map_or(0, |p| p.downloaded_bytes), download_progress.as_ref().and_then(|p| p.total_bytes).unwrap_or(0))))
-                                        )
-                                        .child(self.progress_bar(download_progress.as_ref().map_or(0.0, |p| p.percent), GRADIENT_COSMIC_START))
-                                        .child(
-                                            self.btn_secondary("Zrušit stažení", false)
-                                                .id("cancel-download-btn")
-                                                .on_click(cx.listener(|this, _, _, cx| {
-                                                    if let Some(tx) = this.download_cancel_tx.take() {
-                                                        let _ = tx.send(());
-                                                    }
-                                                    cx.notify();
-                                                }))
-                                        )
-                                        .into_any_element()
-                                } else if download_finished {
-                                    if let Some(progress) = download_progress.clone() {
-                                        div()
-                                            .flex()
-                                            .flex_col()
-                                            .gap(px(SPACE_MD))
-                                            .child(
-                                                div()
-                                                    .flex()
-                                                    .flex_row()
-                                                    .items_center()
-                                                    .gap(px(SPACE_MD))
-                                                    .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("✅ Stažení dokončeno"))
-                                                    .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Uloženo: {}", progress.file_path.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| "—".to_string())))),
-                                            )
-                                            .child(self.progress_bar(100.0, GRADIENT_GREEN_START))
-                                            .child(
-                                                self.btn_primary("Ověřit hash a vybrat jako zdroj", false)
-                                                    .id("verify-hash-btn")
-                                                    .on_click(cx.listener(move |this, _, _, cx| {
-                                                        if let Some(path) = &progress.file_path {
-                                                            this.iso_loading = true;
-                                                            this.operation = OperationState::running();
-                                                            this.download_state = DownloadState::Downloaded;
-                                                            let (tx, rx) = std_mpsc::channel();
-                                                            this.sha_receiver = Some(rx);
-                                                            let path_clone = path.clone();
-                                                            thread::spawn(move || {
-                                                                let inspection = compute_inspection(&path_clone);
-                                                                let _ = tx.send(inspection);
-                                                            });
-                                                        }
-                                                        cx.notify();
-                                                    }))
-                                            )
-                                            .into_any_element()
-                                    } else {
-                                        div().into_any_element()
-                                    }
-                                } else if download_cancelled {
-                                    div()
-                                        .p(px(SPACE_LG))
-                                        .bg(rgb_a(COLOR_GLASS_VIOLET, 0.1))
-                                        .rounded_lg()
-                                        .border(px(1.0))
-                                        .border_color(rgb_a(COLOR_BORDER_ACCENT, 0.5))
-                                        .text_color(rgb(COLOR_TEXT_PRIMARY))
-                                        .whitespace_normal()
-                                        .child("Stažení bylo zrušeno uživatelem.")
-                                        .into_any_element()
-                                } else if let Some(err) = &download_error {
-                                    div()
-                                        .p(px(SPACE_LG))
-                                        .bg(rgb_a(COLOR_GLASS_RED, 0.1))
-                                        .rounded_lg()
-                                        .border(px(1.0))
-                                        .border_color(rgb_a(COLOR_BORDER_ERROR, 0.5))
-                                        .text_color(rgb(COLOR_GLASS_RED))
-                                        .whitespace_normal()
-                                        .child(format!("Chyba stažení: {}", err))
-                                        .into_any_element()
-                                } else if self.download_blocked {
-                                    div()
-                                        .flex()
-                                        .flex_col()
-                                        .gap(px(SPACE_MD))
-                                        .child(
-                                            div()
-                                                .p(px(SPACE_LG))
-                                                .bg(rgb_a(COLOR_GLASS_VIOLET, 0.1))
-                                                .rounded_lg()
-                                                .border(px(1.0))
-                                                .border_color(rgb_a(COLOR_BORDER_ACCENT, 0.5))
-                                                .text_color(rgb(COLOR_TEXT_PRIMARY))
-                                                .whitespace_normal()
-                                                .child(format!("Microsoft blokuje automatizované stažení: {}", self.download_blocked_reason.clone().unwrap_or_else(|| "Nelze získat odkaz ke stažení.".to_string())))
-                                        )
-                                        .child(
-                                            self.btn_secondary("Otevřít oficiální stránku Microsoftu", false)
-                                                .id("open-ms-page-btn")
-                                                .on_click(cx.listener(|_this, _, _, cx| {
-                                                    #[cfg(windows)]
-                                                    {
-                                                        let mut cmd = std::process::Command::new("cmd");
-                                                        cmd.args(["/C", "start", "https://www.microsoft.com/software-download/windows11"]);
-                                                        cmd.creation_flags(CREATE_NO_WINDOW);
-                                                        let _ = cmd.spawn();
-                                                    }
-                                                    #[cfg(not(windows))]
-                                                    {
-                                                        let _ = std::process::Command::new("cmd").args(["/C", "start", "https://www.microsoft.com/software-download/windows11"]).spawn();
-                                                    }
-                                                    cx.notify();
-                                                }))
-                                        )
-                                        .child(
-                                            self.btn_primary("Zkusit znovu", false)
-                                                .id("retry-download-btn")
-                                                .on_click(cx.listener(|this, _, _, cx| {
-                                                    this.download_blocked = false;
-                                                    this.download_blocked_reason = None;
-                                                    this.start_download_esd(cx);
-                                                    cx.notify();
-                                                }))
-                                        )
-                                        .into_any_element()
-                                } else {
-                                    self.btn_primary("Stáhnout Windows 11 z Microsoftu", false)
-                                        .id("start-download-btn")
-                                        .on_click(cx.listener(|this, _, _, cx| {
-                                            this.start_download_esd(cx);
-                                            cx.notify();
-                                        }))
-                                        .into_any_element()
-                                }
-                            ),
                     )
             )
-
-            // Selected ISO display / inspection (shared for local and downloaded)
             .child(
-                if downloading {
-                    self.glass_card(false)
-                        .p(px(SPACE_LG))
-                        .text_color(rgb(COLOR_TEXT_SECONDARY))
-                        .whitespace_normal()
-                        .child("⟳ Stažení probíhá na pozadí.")
-                        .into_any_element()
-                } else if let Some(err) = &iso.error {
-                    self.glass_card_accent(COLOR_BORDER_ACCENT)
-                        .p(px(SPACE_LG))
-                        .text_color(rgb(COLOR_TEXT_PRIMARY))
-                        .whitespace_normal()
-                        .child(format!("Chyba: {}", err))
-                        .into_any_element()
-                } else if let (Some(name), Some(size)) = (&iso.name, iso.size_bytes) {
-                    let insp = iso.inspection.as_ref();
-                    let lang_label = language.label();
-                    let hv_panel: Option<AnyElement> = hash_verification.as_ref().map(|hv| {
-                        let (status_text, color, bg, border) = match hv.status {
-                            HashStatus::Verified => ("OVĚŘENO proti aktuálnímu katalogu", rgb(COLOR_GLASS_GREEN), rgb_a(COLOR_GLASS_GREEN, 0.1), rgb_a(COLOR_BORDER_SUCCESS, 0.5)),
-                            HashStatus::NotVerified if hv.downloaded => ("NESHODA — chyba integrity stažení, pokračovat nelze", rgb(COLOR_GLASS_RED), rgb_a(COLOR_GLASS_RED, 0.1), rgb_a(COLOR_BORDER_ERROR, 0.5)),
-                            HashStatus::NotVerified => ("NEOVĚŘENO proti aktuálnímu katalogu", rgb(COLOR_GLASS_VIOLET), rgb_a(COLOR_GLASS_VIOLET, 0.1), rgb_a(COLOR_BORDER_ACCENT, 0.5)),
-                            HashStatus::OutdatedCatalog => ("Katalog je zastaralý", rgb(COLOR_GLASS_AMBER), rgb_a(COLOR_GLASS_AMBER, 0.1), rgb_a(COLOR_BORDER_WARNING, 0.5)),
-                        };
-                        div()
-                            .p(px(SPACE_MD))
-                            .bg(bg)
-                            .rounded_lg()
-                            .border(px(1.0))
-                            .border_color(border)
-                            .text_size(px(TEXT_SM))
-                            .text_color(color)
-                            .whitespace_normal()
-                            .child(format!(
-                                "Hash: {} — {} (katalog: {}, jazyk: {}, datum: {}, stáří: {:.1} h.)",
-                                status_text,
-                                hv.sha256.clone().unwrap_or_default(),
-                                hv.catalog_hash.clone().unwrap_or_else(|| "—".to_string()),
-                                lang_label,
-                                hv.catalog_date,
-                                hv.catalog_age_hours
-                            ))
-                            .into_any_element()
-                    });
-                    div()
-                        .flex()
-                        .flex_col()
-                        .gap(px(SPACE_MD))
-                        .children([
-                            self.glass_card_accent(COLOR_BORDER_SUCCESS)
-                                .p(px(SPACE_LG))
-                                .child(
-                                    div()
-                                        .flex()
-                                        .flex_col()
-                                        .gap(px(SPACE_SM))
-                                        .child(div().font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child(format!("✅ ISO: {}", name)))
-                                        .child(self.info_row("Velikost", &NovaBuilderApp::format_size(size)))
-                                        .child(self.info_row("Cesta", &iso.path.as_ref().map(|p| p.display().to_string()).unwrap_or_default()))
-                                        .child(self.info_row("SHA-256", &insp.and_then(|i| i.sha256.clone()).unwrap_or_else(|| "—".to_string())))
-                                        .child(
-                                            div()
-                                                .text_size(px(TEXT_SM))
-                                                .text_color(rgb(COLOR_TEXT_SECONDARY))
-                                                .whitespace_normal()
-                                                .child(if insp.map_or(false, |i| i.is_windows_media) {
-                                                    "Detekováno: vypadá jako Windows instalační médium (ISO9660)."
-                                                } else {
-                                                    "Detekováno: Windows médium nebylo potvrzeno (viz upozornění níže)."
-                                                }),
-                                        )
-                                        .child(
-                                            div()
-                                                .text_size(px(TEXT_SM))
-                                                .text_color(rgb(COLOR_TEXT_MUTED))
-                                                .whitespace_normal()
-                                                .child(insp.and_then(|i| i.content_note.clone()).unwrap_or_else(|| "Soubory setup.exe / boot.wim / install.wim/esd nebyly zjištěny (parser nestačí nebo médium je neznámé).".to_string())),
-                                        )
-                                        .child(
-                                            self.btn_primary("Spustit DISM inspekci (Get-WimInfo)", false)
-                                                .id("dism-inspect-iso-btn")
-                                                .on_click(cx.listener(|this, _, _, cx| {
-                                                    if let Some(path) = &this.iso.path {
-                                                        this.dism_inspection_loading = true;
-                                                        let path = path.clone();
-                                                        let (tx, rx) = std_mpsc::channel();
-                                                        this.dism_receiver = Some(rx);
-                                                        thread::spawn(move || {
-                                                            let result = inspect_iso_install_wim(&path);
-                                                            let _ = tx.send(result);
-                                                        });
-                                                    }
-                                                    cx.notify();
-                                                }))
-                                        )
-                                )
-                                .into_any_element(),
-                            hv_panel.unwrap_or_else(|| div().into_any_element()),
-                        ])
-                        .into_any_element()
-                } else {
-                    self.glass_card(false)
-                        .p(px(SPACE_LG))
-                        .text_color(rgb(COLOR_TEXT_MUTED))
-                        .child("Žádné ISO není vybráno.")
-                        .into_any_element()
-                },
-            )
-
-            // DISM Inspection Results
-            .child(
-                if self.dism_inspection_loading {
-                    self.glass_card_accent(COLOR_BORDER_ACCENT)
-                        .p(px(SPACE_LG))
-                        .text_color(rgb(COLOR_TEXT_PRIMARY))
-                        .whitespace_normal()
-                        .child("⟳ Spouštím DISM inspekci (Get-WimInfo)…")
-                        .into_any_element()
-                } else if let Some(result) = &self.dism_esd_result {
-                    self.glass_card_accent(if result.error.is_some() { COLOR_BORDER_ERROR } else { COLOR_BORDER_SUCCESS })
-                        .p(px(SPACE_LG))
-                        .child(
-                            div()
-                                .flex()
-                                .flex_col()
-                                .gap(px(SPACE_MD))
-                                .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("DISM Inspekce: Stažený soubor"))
-                                .children(Self::render_dism_inspection_result_static(result))
-                        )
-                        .into_any_element()
-                } else if let Some(result) = &self.dism_iso_result {
-                    self.glass_card_accent(if result.error.is_some() { COLOR_BORDER_ERROR } else { COLOR_BORDER_SUCCESS })
-                        .p(px(SPACE_LG))
-                        .child(
-                            div()
-                                .flex()
-                                .flex_col()
-                                .gap(px(SPACE_MD))
-                                .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("DISM Inspekce: Lokální ISO (install.wim/esd)"))
-                                .children(Self::render_dism_inspection_result_static(result))
-                        )
+                if has_iso {
+                    self.btn_primary("Pokračovat k inspekci →", false)
+                        .id("source-to-inspection-btn")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.current_step = WizardStep::Inspection;
+                            cx.notify();
+                        }))
                         .into_any_element()
                 } else {
                     div().into_any_element()
@@ -1055,13 +716,30 @@ impl NovaBuilderApp {
     }
 
     fn render_language_download_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+        let esd_catalog = self.esd_catalog.clone();
+        let languages: Vec<String> = esd_catalog
+            .as_ref()
+            .map(|c| {
+                let mut langs: Vec<String> = c.iter().map(|e| e.language.clone()).collect();
+                langs.sort();
+                langs.dedup();
+                langs
+            })
+            .unwrap_or_default();
+        let selected_language = self.esd_selected_entry.as_ref().map(|e| e.language.clone());
+        let downloading = self.iso_loading;
+        let download_progress = self.download_progress.clone();
+        let download_finished = download_progress.as_ref().map_or(false, |p| p.finished);
+        let download_cancelled = download_progress.as_ref().map_or(false, |p| p.cancelled);
+        let download_error = download_progress.as_ref().and_then(|p| p.error.clone());
+
         div()
             .flex()
             .flex_col()
             .gap(px(SPACE_LG))
             .w_full()
             .min_w_0()
-            .child(self.section_header("Jazyk a stažení", Some("Vyber jazyk instalace a stáhni oficiální Windows 11 Pro x64 z Microsoftu.")))
+            .child(self.section_header("Jazyk a stažení", Some("Načti ESD katalog z Microsoftu; jazyky jsou z katalogu, ne hardcoded. Vyber jazyk a stáhni oficiální build.")))
             .child(
                 self.glass_card(true)
                     .p(px(SPACE_LG))
@@ -1070,41 +748,119 @@ impl NovaBuilderApp {
                             .flex()
                             .flex_col()
                             .gap(px(SPACE_MD))
-                            .child(self.section_header("Jazyk instalace", None::<String>))
+                            .child(self.section_header("Načíst katalog", None::<String>))
                             .child(
-                                div()
-                                    .flex()
-                                    .flex_row()
-                                    .gap(px(SPACE_SM))
-                                    .flex_wrap()
-                                    .children(
-                                        DownloadLanguage::all().iter().map(|lang| {
-                                            let active = self.download_lang == *lang;
-                                            let lang_code = lang.code();
-                                            let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
-                                            let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
-                                            let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
-                                            div()
-                                                .px(px(SPACE_LG))
-                                                .py(px(SPACE_MD))
-                                                .bg(bg)
-                                                .rounded_lg()
-                                                .border(px(1.0))
-                                                .border_color(border)
-                                                .text_color(text)
-                                                .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
-                                                .cursor_pointer()
-                                                .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
-                                                .id(format!("lang-{}", lang_code))
-                                                .on_click(cx.listener(move |this, _, _, cx| {
-                                                    this.download_lang = *lang;
+                                if self.esd_catalog_loading {
+                                    div().text_color(rgb(COLOR_TEXT_SECONDARY)).child("Načítání ESD katalogu z Microsoftu…").into_any_element()
+                                } else if esd_catalog.is_some() {
+                                    div().text_color(rgb(COLOR_GLASS_GREEN)).child(format!("Katalog načten ({} položek).", esd_catalog.as_ref().unwrap().len())).into_any_element()
+                                } else {
+                                    self.btn_primary("Načíst ESD katalog", false)
+                                        .id("fetch-catalog-btn")
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            this.esd_catalog_loading = true;
+                                            cx.spawn(|this: gpui::WeakEntity<NovaBuilderApp>, cx| async move {
+                                                let client = reqwest::Client::builder()
+                                                    .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
+                                                    .timeout(std::time::Duration::from_secs(30))
+                                                    .build()
+                                                    .expect("HTTP client");
+                                                let result = download::fetch_esd_catalog(&client).await;
+                                                this.update(cx, |this, cx| {
+                                                    this.esd_catalog_loading = false;
+                                                    match result {
+                                                        Ok(catalog) => this.esd_catalog = Some(catalog),
+                                                        Err(e) => this.download_blocked_reason = Some(e.to_string()),
+                                                    }
                                                     cx.notify();
-                                                }))
-                                                .child(lang.label())
-                                        }).collect::<Vec<_>>()
-                                    ),
+                                                });
+                                            }).detach();
+                                            cx.notify();
+                                        }))
+                                        .into_any_element()
+                                }
                             ),
-                    ),
+                    )
+            )
+            .child(
+                if !languages.is_empty() {
+                    self.glass_card(true)
+                        .p(px(SPACE_LG))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(SPACE_MD))
+                                .child(self.section_header("Jazyk instalace", None::<String>))
+                                .child(
+                                    div()
+                                        .flex()
+                                        .flex_row()
+                                        .gap(px(SPACE_SM))
+                                        .flex_wrap()
+                                        .children(
+                                            languages.iter().map(|lang| {
+                                                let active = selected_language.as_deref() == Some(lang.as_str());
+                                                let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
+                                                let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
+                                                let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
+                                                let lang_clone = lang.clone();
+                                                div()
+                                                    .px(px(SPACE_LG))
+                                                    .py(px(SPACE_MD))
+                                                    .bg(bg)
+                                                    .rounded_lg()
+                                                    .border(px(1.0))
+                                                    .border_color(border)
+                                                    .text_color(text)
+                                                    .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+                                                    .cursor_pointer()
+                                                    .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
+                                                    .id(format!("lang-{}", lang))
+                                                    .on_click(cx.listener(move |this, _, _, cx| {
+                                                        if let Some(catalog) = &this.esd_catalog {
+                                                            if let Some(entry) = catalog.iter().find(|e| e.language == lang_clone) {
+                                                                this.esd_selected_entry = Some(entry.clone());
+                                                                this.download_url = Some(entry.esd_url.clone());
+                                                            }
+                                                        }
+                                                        cx.notify();
+                                                    }))
+                                                    .child(lang.clone())
+                                                    .into_any_element()
+                                            }).collect::<Vec<_>>()
+                                        ),
+                                )
+                                .child(
+                                    if self.esd_selected_entry.is_some() {
+                                        self.btn_primary("Stáhnout Windows 11 z Microsoftu", false)
+                                            .id("start-download-btn")
+                                            .on_click(cx.listener(|this, _, _, cx| {
+                                                this.start_download_esd(cx);
+                                                cx.notify();
+                                            }))
+                                            .into_any_element()
+                                    } else {
+                                        div().into_any_element()
+                                    }
+                                )
+                        )
+                } else {
+                    div()
+                }
+            )
+            .child(
+                if downloading {
+                    div().text_color(rgb(COLOR_TEXT_SECONDARY)).child("Stahování probíhá…").into_any_element()
+                } else if download_finished {
+                    div().text_color(rgb(COLOR_GLASS_GREEN)).child("Stažení dokončeno.").into_any_element()
+                } else if download_cancelled {
+                    div().text_color(rgb(COLOR_TEXT_SECONDARY)).child("Stažení zrušeno.").into_any_element()
+                } else if let Some(err) = &download_error {
+                    div().text_color(rgb(COLOR_GLASS_RED)).child(format!("Chyba: {}", err)).into_any_element()
+                } else {
+                    div().into_any_element()
+                }
             )
     }
 
