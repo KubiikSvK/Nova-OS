@@ -3000,12 +3000,6 @@ fn main() {
             },
         )
         .detach_and_log_err(cx);
-        // Debug overlay (class/id/krok/text/souřadnice)
-        if self.debug_mode {
-            let last = self.debug_last.clone().unwrap_or_else(|| "—".to_string());
-            let mouse = self.debug_mouse.map(|(x,y)| format!("{:.0}, {:.0}", x, y)).unwrap_or_else(|| "—".to_string());
-            let _ = (last, mouse);
-        }
         cx.activate(true);
     });
 }
