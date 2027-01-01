@@ -972,18 +972,20 @@ impl NovaBuilderApp {
                                                     this.esd_lang_menu_open = !this.esd_lang_menu_open;
                                                     cx.notify();
                                                 }))
-                                                .child(format!("{} ▾", selected_language))
+                                                .child(format!("{} ▾", language_display(&selected_language)))
                                                 .into_any_element()
                                         )
                                         // Dropdown menu list
                                         .child(
                                             if open {
                                                 div()
+                                                    .id("esd-lang-menu")
                                                     .flex()
                                                     .flex_col()
-                                                    .max_h(px(240.0))
                                                     .gap(px(SPACE_XS))
                                                     .p(px(SPACE_SM))
+                                                    .max_h(px(300.0))
+                                                    .overflow_hidden()
                                                     .bg(rgb(COLOR_BG_ELEVATED))
                                                     .rounded_lg()
                                                     .border(px(1.0))
@@ -1012,7 +1014,7 @@ impl NovaBuilderApp {
                                                                     this.esd_lang_menu_open = false;
                                                                     cx.notify();
                                                                 }))
-                                                                .child(lang.clone())
+                                                                .child(language_display(lang))
                                                                 .into_any_element()
                                                         }).collect::<Vec<_>>()
                                                     )
@@ -2702,6 +2704,45 @@ fn render_language_option(
             target.label(),
             if active { "vybrán" } else { "vyber" }
         ))
+}
+
+/// Zobrazený název jazyka pro dropdown ESD katalogu. Kód jen interně
+/// ("cs-cz"), uživateli se zobrazuje název jazyka ("Čeština").
+fn language_display(language: &str) -> String {
+    match language.to_ascii_lowercase().as_str() {
+        "cs-cz" | "cs" | "cs-cz-x" | "cz" => "Čeština (cs-cz)".to_string(),
+        "sk-sk" | "sk" | "sl-sk" => "Slovenský (sk-sk)".to_string(),
+        "en-us" | "en" => "English (en-us)".to_string(),
+        "en-gb" => "English (UK) (en-gb)".to_string(),
+        "de-de" | "de" => "Deutsch (de-de)".to_string(),
+        "fr-fr" | "fr" => "Français (fr-fr)".to_string(),
+        "es-es" | "es" => "Español (es-es)".to_string(),
+        "it-it" | "it" => "Italiano (it-it)".to_string(),
+        "pt-pt" | "pt-br" | "pt" => format!("Português ({language})"),
+        "nl-nl" | "nl" => "Nederlands (nl-nl)".to_string(),
+        "pl-pl" | "pl" => "Polski (pl-pl)".to_string(),
+        "ru-ru" | "ru" => "Русский (ru-ru)".to_string(),
+        "uk-ua" | "uk" => "Українська (uk-ua)".to_string(),
+        "ja-jp" | "ja" => "日本語 (ja-jp)".to_string(),
+        "ko-kr" | "ko" => "한국어 (ko-kr)".to_string(),
+        "zh-cn" | "zh" => "中文 (zh-cn)".to_string(),
+        "tr-tr" | "tr" => "Türkçe (tr-tr)".to_string(),
+        "he-il" | "he" => "עברית (he-il)".to_string(),
+        "ar-sa" | "ar" => "العربية (ar-sa)".to_string(),
+        "hi-in" | "hi" => "हिन्दी (hi-in)".to_string(),
+        "id-id" | "id" => "Bahasa Indonesia (id-id)".to_string(),
+        "vi-vn" | "vi" => "Tiếng Việt (vi-vn)".to_string(),
+        "th-th" | "th" => "ไทย (th-th)".to_string(),
+        other => format!("{} ({other})", capitalize(language)),
+    }
+}
+
+fn capitalize(s: &str) -> String {
+    let mut chars = s.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+        None => String::new(),
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
