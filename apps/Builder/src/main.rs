@@ -2211,8 +2211,9 @@ impl Render for NovaBuilderApp {
                             .child(
                                 div()
                                     .text_size(px(TEXT_SM))
-                                    .text_color(rgb(COLOR_TEXT_MUTED))
-                                    
+                                    .font_weight(FontWeight::BOLD)
+                                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                    .child("NØVA OS Builder")
                             ),
                     )
                     .child(
@@ -2311,13 +2312,6 @@ impl Render for NovaBuilderApp {
                                         true,
                                     ))
                                     .child(self.render_nav_item(
-                                        "Jazyk/Stazeni",
-                                        WizardStep::LanguageDownload,
-                                        step,
-                                        cx,
-                                        true,
-                                    ))
-                                    .child(self.render_nav_item(
                                         "Inspekce",
                                         WizardStep::Inspection,
                                         step,
@@ -2385,40 +2379,6 @@ impl Render for NovaBuilderApp {
                                             .flex_col()
                                             .gap(px(SPACE_XS))
                                             .min_w_0()
-                                            .child(
-                                                div()
-                                                    .text_size(px(TEXT_SM))
-                                                    .text_color(rgb(COLOR_TEXT_MUTED))
-                                                    .child(match step {
-                                                        WizardStep::Home => {
-                                                            "Domů / Přehled".to_string()
-                                                        }
-                                                        WizardStep::SourceChoice => {
-                                                            "Zdroj Windows / Krok 2".to_string()
-                                                        }
-                                                        WizardStep::LanguageDownload => {
-                                                            "Jazyk a stazeni / Krok 3".to_string()
-                                                        }
-                                                        WizardStep::Inspection => {
-                                                            "Inspekce a hash / Krok 4".to_string()
-                                                        }
-                                                        WizardStep::Tweaks => {
-                                                            "Zakladni tweaky / Krok 5".to_string()
-                                                        }
-                                                        WizardStep::Build => {
-                                                            "Sestaveni / Krok 6".to_string()
-                                                        }
-                                                        WizardStep::Completion => {
-                                                            "Dokončení".to_string()
-                                                        }
-                                                        WizardStep::Settings => {
-                                                            "Nastavení".to_string()
-                                                        }
-                                                        WizardStep::About => {
-                                                            "Informace".to_string()
-                                                        }
-                                                    }),
-                                            )
                                             .child(
                                                 div()
                                                     .text_size(px(TEXT_3XL))
