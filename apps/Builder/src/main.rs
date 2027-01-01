@@ -822,23 +822,31 @@ impl NovaBuilderApp {
         // Auto-load ESD catalog on first render if not loaded
         if self.esd_catalog.is_none() && !self.esd_catalog_loading {
             self.esd_catalog_loading = true;
+            let (tx, rx) = tokio::sync::oneshot::channel();
+            std::thread::spawn(move || {
+                let result = (|| {
+                    let rt = tokio::runtime::Runtime::new()
+                        .map_err(|e| download::DownloadError::NetworkError(format!("Tokio runtime: {e}")))?;
+                    let client = reqwest::Client::builder()
+                        .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
+                        .timeout(std::time::Duration::from_secs(30))
+                        .build()
+                        .map_err(|e| download::DownloadError::NetworkError(format!("HTTP klient se nepodařilo vytvořit: {e}")))?;
+                    rt.block_on(download::fetch_esd_catalog(&client))
+                })();
+                let _ = tx.send(result);
+            });
             let task = cx.spawn(async move |this, cx| {
-                let client = reqwest::Client::builder()
-                    .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
-                    .timeout(std::time::Duration::from_secs(30))
-                    .build();
-                let result = match client {
-                    Ok(client) => download::fetch_esd_catalog(&client).await,
-                    Err(error) => Err(download::DownloadError::NetworkError(format!("HTTP klient se nepodařilo vytvořit: {error}"))),
-                };
+                let result = rx.await;
                 this.update(cx, |this, cx| {
                     this.esd_catalog_loading = false;
                     match result {
-                        Ok(catalog) => {
+                        Ok(Ok(catalog)) => {
                             this.esd_catalog = Some(catalog);
                             this.esd_catalog_error = None;
                         }
-                        Err(e) => this.esd_catalog_error = Some(e.to_string()),
+                        Ok(Err(e)) => this.esd_catalog_error = Some(e.to_string()),
+                        Err(_) => this.esd_catalog_error = Some("Katalog se nepodařilo načíst.".to_string()),
                     }
                     cx.notify();
                 });
