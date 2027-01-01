@@ -703,7 +703,8 @@ impl NovaBuilderApp {
                     .flex_col()
                     .gap(px(SPACE_XS))
                     
-                    .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Offline nástroj pro úpravu instalačních ISO operačního systému Windows 11 Pro x64. Your setup. Your experience."))
+                    .child(div().text_size(px(TEXT_2XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("Domů"))
+                            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Offline nástroj pro úpravu instalačních ISO operačního systému Windows 11 Pro x64. Your setup. Your experience."))
                     .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Poznámka: samotná úprava ISO (WIM servicing, debloat) zatím není implementována — tato verze je funkční maketa s výběrem zdroje a základními tweaky."))
             )
             .child(
@@ -1905,6 +1906,8 @@ impl NovaBuilderApp {
             .build()
             .expect("HTTP client");
 
+        logger::info("download", "esd_start", "started", None, None, Some(0.0));
+
         cx.spawn(async move |this, cx| {
             // 1. První pokus: ESD katalog z Microsoftu
             let esd_result = (async {
@@ -1929,8 +1932,9 @@ impl NovaBuilderApp {
                     let download_result =
                         download::download_esd(client, &entry, progress_tx, cancel_rx).await;
                     match download_result {
-                        Ok(_path) => {}
+                        Ok(_path) => { logger::info("download", "esd_end", "ok", None, None, Some(100.0)); }
                         Err(e) => {
+                            logger::error("download", "esd_error", "error", None, Some(&e.to_string()), None);
                             this.update(cx, |this, _cx| {
                                 this.download_progress = Some(DownloadProgress {
                                     downloaded_bytes: 0,
@@ -1971,8 +1975,9 @@ impl NovaBuilderApp {
                             let download_result =
                                 download::download_iso(client, info, progress_tx, cancel_rx).await;
                             match download_result {
-                                Ok(_path) => {}
+                                Ok(_path) => { logger::info("download", "fido_end", "ok", None, None, Some(100.0)); }
                                 Err(e) => {
+                                    logger::error("download", "fido_error", "error", None, Some(&e.to_string()), None);
                                     this.update(cx, |this, _cx| {
                                         this.download_progress = Some(DownloadProgress {
                                             downloaded_bytes: 0,
@@ -2881,6 +2886,16 @@ fn language_display(language: &str) -> String {
         "id-id" | "id" => "Bahasa Indonesia (id-id)".to_string(),
         "vi-vn" | "vi" => "Tiếng Việt (vi-vn)".to_string(),
         "th-th" | "th" => "ไทย (th-th)".to_string(),
+        "fi-fi" | "fi" => "Suomi (fi-fi)".to_string(),
+        "sv-se" | "sv" => "Svenska (sv-se)".to_string(),
+        "nb-no" | "no" | "nn-no" => "Norsk (nb-no)".to_string(),
+        "da-dk" | "da" => "Dansk (da-dk)".to_string(),
+        "hu-hu" | "hu" => "Magyar (hu-hu)".to_string(),
+        "ro-ro" | "ro" => "Română (ro-ro)".to_string(),
+        "hr-hr" | "hr" => "Hrvatski (hr-hr)".to_string(),
+        "sl-si" | "sl" => "Slovenščina (sl-si)".to_string(),
+        "bg-bg" | "bg" => "Български (bg-bg)".to_string(),
+        "el-gr" | "el" => "Ελληνικά (el-gr)".to_string(),
         other => format!("{} ({other})", capitalize(language)),
     }
 }
