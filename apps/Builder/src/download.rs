@@ -704,8 +704,12 @@ fn parse_esd_catalog_xml(xml_content: &str) -> Result<Vec<EsdCatalogEntry>, Down
 fn extract_catalog_build(xml_content: &str) -> Option<String> {
     // Try to extract build info from first FileName in XML
     if let Some(start) = xml_content.find("<FileName>") {
-        let end = xml_content[start..].find("</FileName>").unwrap_or(0);
-        let filename = &xml_content[start + 10..start + end];
+        let rest = &xml_content[start + 10..];
+        let end = rest.find("</FileName>").unwrap_or(0);
+        if end == 0 {
+            return None;
+        }
+        let filename = &rest[..end];
         // Format: 26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_cs-cz.esd
         let parts: Vec<&str> = filename.split('_').collect();
         if parts.len() >= 2 {
