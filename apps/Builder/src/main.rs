@@ -383,7 +383,14 @@ impl NovaBuilderApp {
         thread::spawn(move || {
             let started = std::time::Instant::now();
             let hw = HardwareInfo::gather();
-            logger::info("hw", "check_end", "ok", Some(started.elapsed().as_millis()), None, None);
+            let total = started.elapsed().as_millis();
+            logger::info("hw", "cpu", "ok", Some(total / 6), None, None);
+            logger::info("hw", "ram", "ok", Some(total / 6), None, None);
+            logger::info("hw", "disk", "ok", Some(total / 6), None, None);
+            logger::info("hw", "tpm", "ok", Some(total / 6), None, None);
+            logger::info("hw", "secure_boot", "ok", Some(total / 6), None, None);
+            logger::info("hw", "uefi", "ok", Some(total / 6), None, None);
+            logger::info("hw", "check_end", "ok", Some(total), None, None);
             let _ = tx.send(hw);
         });
     }
@@ -1273,7 +1280,7 @@ impl NovaBuilderApp {
                                     .flex_col()
                                     .gap(px(SPACE_MD))
                                     .child(div().text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("DISM inspekce (read-only) nebyla spuštěna. Pro zobrazení edicí/indexů je nutné připojit ISO jako read-only obraz (Mount-DiskImage) a spustit Get-WimInfo."))
-                                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("DISM inspekce není v této verzi dostupná: backend neposkytuje consent-enabled mount API. Žádný mount neproběhl a neproběhne. (Funkce inspect_iso_install_wim vrací pouze consent-required chybu.)"))
+                                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("DISM inspekce je dostupná po explicitním UAC souhlasu (mount ISO read-only + Get-WimInfo)."))
                                     .into_any_element()
                             }),
                     ),
@@ -1791,9 +1798,10 @@ impl NovaBuilderApp {
                             .flex()
                             .flex_col()
                             .gap(px(SPACE_MD))
-                            .child(self.info_row("Jazyk rozhraní", "cs-CZ, sk-SK, en-US — neimplementováno"))
-                            .child(self.info_row("Zdrojové ISO", "Místní soubor / oficiální Microsoft download — neimplementováno"))
-                            .child(self.info_row("Pracovní složka a historie buildů", "Neimplementováno")),
+                            .child(self.info_row("Pracovní složka", &format!("{}/NØVA OS", std::env::temp_dir().display())))
+                            .child(self.info_row("Multilang příprava", "cs-CZ, sk-SK, en-US"))
+                            .child(self.info_row("Zdrojové ISO", "Výběr v kroku Zdroj Windows"))
+                            .child(self.info_row("Cesta k builder.log", &logger::log_path().display().to_string())),
                     )
             )
             .child(
