@@ -45,14 +45,10 @@ public sealed partial class MainWindow : Window
             _ => _step.ToString()
         };
         StepSubtitle.Text = _subtitles[_step];
+        var idx = Array.IndexOf(_steps, _step) + 1;
+        StepIndicator.Text = $"Krok {idx} z {_steps.Length}.";
+        StepProgress.Value = idx;
         ContentPanel.Children.Clear();
-        var info = new TextBlock
-        {
-            Text = $"Krok {_steps.ToList().IndexOf(_step) + 1} z {_steps.Length}.",
-            FontSize = 12,
-            Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"]
-        };
-        ContentPanel.Children.Add(info);
         BackBtn.IsEnabled = _step != Step.Welcome;
         SkipBtn.IsEnabled = _step != Step.Completion;
         NextBtn.IsEnabled = _step != Step.Completion;
