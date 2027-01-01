@@ -248,6 +248,7 @@ struct NovaBuilderApp {
     esd_catalog_error: Option<String>,
     esd_selected_entry: Option<EsdCatalogEntry>,
     esd_catalog_loading: bool,
+    esd_lang_menu_open: bool,
     // DISM inspection state
     dism_inspection_loading: bool,
     dism_esd_result: Option<WimInspectionResult>,
@@ -842,8 +843,14 @@ impl NovaBuilderApp {
                     this.esd_catalog_loading = false;
                     match result {
                         Ok(Ok(catalog)) => {
-                            this.esd_catalog = Some(catalog);
+                            this.esd_catalog = Some(catalog.clone());
                             this.esd_catalog_error = None;
+                            if this.esd_selected_entry.is_none() {
+                                if let Some(entry) = catalog.iter().find(|e| e.language.eq_ignore_ascii_case("cs-cz")) {
+                                    this.esd_selected_entry = Some(entry.clone());
+                                    this.download_url = Some(entry.esd_url.clone());
+                                }
+                            }
                         }
                         Ok(Err(e)) => this.esd_catalog_error = Some(e.to_string()),
                         Err(_) => this.esd_catalog_error = Some("Katalog se nepodařilo načíst.".to_string()),
@@ -941,53 +948,82 @@ impl NovaBuilderApp {
                                     let mut langs: Vec<String> = catalog.iter().map(|e| e.language.clone()).collect();
                                     langs.sort();
                                     langs.dedup();
-                                    let selected_language = self.esd_selected_entry.as_ref().map(|e| e.language.clone());
+                                    let selected_language = self.esd_selected_entry.as_ref().map(|e| e.language.clone()).unwrap_or_else(|| "cs-cz".to_string());
+                                    let open = self.esd_lang_menu_open;
                                     div()
                                         .flex()
                                         .flex_col()
                                         .gap(px(SPACE_MD))
+                                        // Dropdown trigger
                                         .child(
                                             div()
-                                                .flex()
-                                                .flex_row()
-                                                .gap(px(SPACE_SM))
-                                                .flex_wrap()
-                                                .children(
-                                                    langs.iter().map(|lang| {
-                                                        let active = selected_language.as_deref() == Some(lang.as_str());
-                                                        let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
-                                                        let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
-                                                        let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
-                                                        let lang_clone = lang.clone();
-                                                        div()
-                                                            .px(px(SPACE_LG))
-                                                            .py(px(SPACE_MD))
-                                                            .bg(bg)
-                                                            .rounded_lg()
-                                                            .border(px(1.0))
-                                                            .border_color(border)
-                                                            .text_color(text)
-                                                            .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
-                                                            .cursor_pointer()
-                                                            .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
-                                                            .id(format!("lang-{}", lang))
-                                                            .on_click(cx.listener(move |this, _, _, cx| {
-                                                                if let Some(catalog) = &this.esd_catalog {
-                                                                    if let Some(entry) = catalog.iter().find(|e| e.language == lang_clone) {
-                                                                        this.esd_selected_entry = Some(entry.clone());
-                                                                        this.download_url = Some(entry.esd_url.clone());
+                                                .id("lang-dropdown-trigger")
+                                                .px(px(SPACE_LG))
+                                                .py(px(SPACE_MD))
+                                                .bg(rgb(COLOR_BG_ELEVATED))
+                                                .rounded_lg()
+                                                .border(px(1.0))
+                                                .border_color(rgb(COLOR_BORDER_DEFAULT))
+                                                .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                                .font_weight(FontWeight::BOLD)
+                                                .cursor_pointer()
+                                                .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
+                                                .on_click(cx.listener(|this, _, _, cx| {
+                                                    this.esd_lang_menu_open = !this.esd_lang_menu_open;
+                                                    cx.notify();
+                                                }))
+                                                .child(format!("{} ▾", selected_language))
+                                                .into_any_element()
+                                        )
+                                        // Dropdown menu list
+                                        .child(
+                                            if open {
+                                                div()
+                                                    .flex()
+                                                    .flex_col()
+                                                    .max_h(px(240.0))
+                                                    .gap(px(SPACE_XS))
+                                                    .p(px(SPACE_SM))
+                                                    .bg(rgb(COLOR_BG_ELEVATED))
+                                                    .rounded_lg()
+                                                    .border(px(1.0))
+                                                    .border_color(rgb(COLOR_BORDER_DEFAULT))
+                                                    .children(
+                                                        langs.iter().map(|lang| {
+                                                            let active = selected_language.as_str() == lang.as_str();
+                                                            let lang_clone = lang.clone();
+                                                            div()
+                                                                .px(px(SPACE_MD))
+                                                                .py(px(SPACE_SM))
+                                                                .rounded_md()
+                                                                .text_color(if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) })
+                                                                .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+                                                                .bg(if active { rgb_a(COLOR_GLASS_VIOLET, 0.15) } else { rgb(COLOR_BG_ELEVATED) })
+                                                                .cursor_pointer()
+                                                                .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
+                                                                .id(format!("lang-{}", lang))
+                                                                .on_click(cx.listener(move |this, _, _, cx| {
+                                                                    if let Some(catalog) = &this.esd_catalog {
+                                                                        if let Some(entry) = catalog.iter().find(|e| e.language == lang_clone) {
+                                                                            this.esd_selected_entry = Some(entry.clone());
+                                                                            this.download_url = Some(entry.esd_url.clone());
+                                                                        }
                                                                     }
-                                                                }
-                                                                cx.notify();
-                                                            }))
-                                                            .child(lang.clone())
-                                                            .into_any_element()
-                                                    }).collect::<Vec<_>>()
-                                                )
+                                                                    this.esd_lang_menu_open = false;
+                                                                    cx.notify();
+                                                                }))
+                                                                .child(lang.clone())
+                                                                .into_any_element()
+                                                        }).collect::<Vec<_>>()
+                                                    )
+                                                    .into_any_element()
+                                            } else {
+                                                div().into_any_element()
+                                            }
                                         )
                                         .child(
                                             if self.esd_selected_entry.is_some() {
-                                                self.btn_primary("Stáhnout Windows 11 z Microsoftu", false)
+                                                self.btn_primary("Stáhnout Windows 11", false)
                                                     .id("start-download-btn")
                                                     .on_click(cx.listener(|this, _, _, cx| {
                                                         this.start_download_esd(cx);
@@ -2735,6 +2771,7 @@ fn main() {
                     esd_catalog_error: None,
                     esd_selected_entry: None,
                     esd_catalog_loading: false,
+                    esd_lang_menu_open: false,
                     dism_inspection_loading: false,
                     dism_esd_result: None,
                     dism_iso_result: None,
