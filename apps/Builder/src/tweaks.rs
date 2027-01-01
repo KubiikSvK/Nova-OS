@@ -155,6 +155,98 @@ pub fn generate_autounattend_xml(tweaks: &TweakSelection) -> String {
     xml
 }
 
+
+/// Provisioned AppX balicky, ktere lze bezpecne odstranit (opt-in seznam).
+pub const DEBLOAT_SAFE_APPS: &[&str] = &[
+    "Microsoft.BingNews",
+    "Microsoft.BingWeather",
+    "Microsoft.BingSearch",
+    "Microsoft.MicrosoftSolitaireCollection",
+    "Clipchamp.Clipchamp",
+    "Microsoft.GetHelp",
+    "Microsoft.WindowsFeedbackHub",
+    "Microsoft.Getstarted",
+    "Microsoft.WindowsMaps",
+    "Microsoft.OfficeHub",
+    "Microsoft.People",
+    "Microsoft.SkypeApp",
+    "Microsoft.Todos",
+    "Microsoft.PowerAutomateDesktop",
+    "Microsoft.QuickAssist",
+];
+
+pub const DEBLOAT_OPTIONAL_APPS: &[&str] = &[
+    "Microsoft.XboxApp",
+    "Microsoft.YourPhone",
+    "MicrosoftTeams",
+    "Microsoft.OneDrive",
+    "Microsoft.Windows.Copilot",
+];
+
+pub const DEBLOAT_NEVER_REMOVE: &[&str] = &[
+    "Microsoft.WindowsStore",
+    "Microsoft.DesktopAppInstaller",
+    "Microsoft.Winget.Source",
+    "Microsoft.VCLibs",
+    "Microsoft.UI.Xaml",
+    "Microsoft.WindowsTerminal",
+    "Microsoft.WindowsNotepad",
+    "Microsoft.Paint",
+    "Microsoft.Windows.Photos",
+    "Microsoft.WindowsCalculator",
+    "Microsoft.EdgeWebView2Runtime",
+    "Microsoft.Windows.Security",
+];
+
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+pub struct RegistryPolicyProposal {
+    pub hive: &'static str,
+    pub path: &'static str,
+    pub value_name: &'static str,
+    pub value: i32,
+    pub note: &'static str,
+}
+
+pub fn policy_proposals() -> Vec<RegistryPolicyProposal> {
+    vec![
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", path: "AllowTelemetry", value_name: "AllowTelemetry", value: 1, note: "Pro minimum; nevztahovat 0." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", path: "DisableWindowsConsumerFeatures", value_name: "DisableWindowsConsumerFeatures", value: 1, note: "Cloud content." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo", path: "DisabledByGroupPolicy", value_name: "DisabledByGroupPolicy", value: 1, note: "Advertising info." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", path: "DisableSoftLanding", value_name: "DisableSoftLanding", value: 1, note: "Suggestions." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", path: "EnableActivityFeed", value_name: "EnableActivityFeed", value: 0, note: "Activity feed off." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot", path: "TurnOffWindowsCopilot", value_name: "TurnOffWindowsCopilot", value: 1, note: "Copilot off (supported where available)." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", path: "DisableWebSearch", value_name: "DisableWebSearch", value: 1, note: "Bing search off." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds", path: "EnableFeeds", value_name: "EnableFeeds", value: 0, note: "Widgets news/interests off." },
+        RegistryPolicyProposal { hive: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR", path: "AllowGameDVR", value_name: "AllowGameDVR", value: 0, note: "Game DVR off." },
+        RegistryPolicyProposal { hive: "HKCU\\Software\\Policies\\Microsoft\\MicrosoftEdge\\Main", path: "AllowPrelaunch", value_name: "AllowPrelaunch", value: 0, note: "Edge background off (user scope where applicable)." },
+        RegistryPolicyProposal { hive: "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", path: "HideFileExt", value_name: "HideFileExt", value: 0, note: "Show file extensions." },
+        RegistryPolicyProposal { hive: "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem", path: "LongPathsEnabled", value_name: "LongPathsEnabled", value: 1, note: "Long paths enabled." },
+    ]
+}
+
+pub const BYPASS_LABCONFIG_KEYS: &[(&str, i32)] = &[
+    ("BypassTPMCheck", 1),
+    ("BypassSecureBootCheck", 1),
+    ("BypassCPUCheck", 1),
+];
+
+pub fn bypass_disclaimer() -> &'static str {
+    "KRITICKE RIZIKO: cilovy hardware je nepodporovany Microsoftem. Riziko nefunkcnosti aktualizaci, servisovani, anti-cheat, BitLocker. Pouze explicitni opt-in. Vyzaduje admin/DISM mount souhlas - bez mountu se neprovadi."
+}
+
+pub const OOBE_UNATTEND_UNSUPPORTED: &str =
+    "Unattend OOBE lokalni ucet a BypassNRO nejsou implementovany ani pridany automaticky - oznaceno jako nepodporovane/neoverene. Bezpecne vynechano, dokud specifikace/overena kompatibilita neumozni.";
+
+pub const PROTECTED_SECURITY_FEATURES: &[&str] = &[
+    "Windows Defender",
+    "Windows Firewall",
+    "Windows Update",
+    "UAC",
+    "SmartScreen",
+    "WinSxS",
+];
+
+
 #[cfg(test)]
 mod tests {
     use super::*;

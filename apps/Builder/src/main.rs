@@ -496,11 +496,7 @@ impl NovaBuilderApp {
                 .px(px(SPACE_LG))
                 .py(px(SPACE_MD))
                 .rounded_lg()
-                .bg(linear_gradient(
-                    90.0,
-                    linear_color_stop(rgba(GRADIENT_COSMIC_START), 0.0),
-                    linear_color_stop(rgba(GRADIENT_COSMIC_END), 1.0),
-                ))
+                .bg(rgb(COLOR_GLASS_VIOLET))
                 .shadow(shadow_glow_violet())
                 .text_color(rgb(COLOR_TEXT_PRIMARY))
                 .font_weight(FontWeight::BOLD)
@@ -1015,14 +1011,188 @@ impl NovaBuilderApp {
     }
 
     fn render_inspection_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+        let iso = self.iso.clone();
+        let sha_loading = self.sha_receiver.is_some() || self.iso_loading;
+        let dism_loading = self.dism_inspection_loading || self.dism_receiver.is_some();
+
         div()
             .flex()
             .flex_col()
             .gap(px(SPACE_LG))
             .w_full()
             .min_w_0()
-            .child(self.section_header("Inspekce a ověření", Some("Read-only inspekce ISO: identifikátor média, SHA-256, porovnání s katalogem Microsoftu.")))
-            .child(self.glass_card(true).p(px(SPACE_LG)).child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Tento krok je připraven pro rozdělení obsahu. Inspekce probíhá automaticky po výběru ISO.")))
+            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Read-only inspekce ISO: SHA-256, porovnání s katalogem Microsoftu. DISM metadata (edice, build, architektura, jazyk) vyžaduje explicitní souhlas s read-only mountem (není v této verzi dostupné)."))
+            // ISO inspection (SHA-256 + structure)
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("ISO inspekce (SHA-256)", None::<String>))
+                            .child(if sha_loading {
+                                div()
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .child("Počítám SHA-256 a analyzuji ISO strukturu…")
+                                    .into_any_element()
+                            } else if let Some(insp) = &iso.inspection {
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(px(SPACE_SM))
+                                    .child(self.info_row("SHA-256", &insp.sha256.clone().unwrap_or_else(|| "—".to_string())))
+                                    .child(self.info_row("Windows médium", if insp.is_windows_media { "Ano" } else { "Ne (nebylo potvrzeno)" }))
+                                    .child(self.info_row("setup.exe", if insp.has_setup_exe { "Nalezen" } else { "Nenalezen" }))
+                                    .child(self.info_row("boot.wim", if insp.has_boot_wim { "Nalezen" } else { "Nenalezen" }))
+                                    .child(self.info_row("install.wim", if insp.has_install_wim { "Nalezen" } else { "Nenalezen" }))
+                                    .child(self.info_row("install.esd", if insp.has_install_esd { "Nalezen" } else { "Nenalezen" }))
+                                    .child(if let Some(note) = &insp.content_note {
+                                        div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(note.clone()).into_any_element()
+                                    } else {
+                                        div().into_any_element()
+                                    })
+                                    .child(if let Some(note) = &insp.parse_note {
+                                        div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_GLASS_AMBER)).whitespace_normal().child(note.clone()).into_any_element()
+                                    } else {
+                                        div().into_any_element()
+                                    })
+                                    .into_any_element()
+                            } else {
+                                div()
+                                    .text_color(rgb(COLOR_TEXT_MUTED))
+                                    .child("Inspekce nebyla provedena.")
+                                    .into_any_element()
+                            }),
+                    ),
+            )
+            // Hash verification
+            .child(if let Some(hv) = &self.hash_verification {
+                let (bg, border, title_color, title) = match hv.status {
+                    HashStatus::Verified => (rgb_a(COLOR_GLASS_GREEN, 0.1), rgb_a(COLOR_BORDER_SUCCESS, 0.5), rgb(COLOR_GLASS_GREEN), "Ověřeno proti aktuálnímu katalogu"),
+                    HashStatus::NotVerified if hv.downloaded => (rgb_a(COLOR_GLASS_RED, 0.1), rgb_a(COLOR_BORDER_ERROR, 0.5), rgb(COLOR_GLASS_RED), "Neshoda s oficiálním hashem"),
+                    HashStatus::NotVerified => (rgb_a(COLOR_GLASS_VIOLET, 0.1), rgb_a(COLOR_BORDER_ACCENT, 0.5), rgb(COLOR_GLASS_VIOLET), "Neověřeno proti aktuálnímu katalogu"),
+                    HashStatus::OutdatedCatalog => (rgb_a(COLOR_GLASS_AMBER, 0.1), rgb_a(COLOR_BORDER_WARNING, 0.5), rgb(COLOR_GLASS_AMBER), "Katalog je zastaralý"),
+                };
+                self.glass_card(false)
+                    .bg(bg)
+                    .border_color(border)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_SM))
+                            .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(title_color).child(title))
+                            .child(self.info_row("SHA-256 souboru", &hv.sha256.clone().unwrap_or_else(|| "—".to_string())))
+                            .child(self.info_row("SHA-256 katalogu", &hv.catalog_hash.clone().unwrap_or_else(|| "—".to_string())))
+                            .child(self.info_row("Jazyk / Datum", &format!("{} | {}", hv.language.label(), hv.catalog_date)))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child(hv.message.clone().unwrap_or_default())),
+                    )
+                    .into_any_element()
+            } else {
+                self.glass_card(false)
+                    .p(px(SPACE_LG))
+                    .text_size(px(TEXT_BASE))
+                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                    .whitespace_normal()
+                    .child("SHA-256 ještě nebyl porovnán s katalogem.")
+                    .into_any_element()
+            })
+            // DISM inspection (read-only, mount ISO)
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("DISM inspekce (read-only)", None::<String>))
+                            .child(if dism_loading {
+                                div()
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .child("Spouštím read-only DISM inspekci (mount ISO, Get-WimInfo)…")
+                                    .into_any_element()
+                            } else if let Some(result) = &self.dism_iso_result {
+                                if let Some(err) = &result.error {
+                                    div()
+                                        .text_color(rgb(COLOR_GLASS_RED))
+                                        .whitespace_normal()
+                                        .child(format!("Chyba DISM inspekce: {}", err))
+                                        .into_any_element()
+                                } else {
+                                    div()
+                                        .flex()
+                                        .flex_col()
+                                        .gap(px(SPACE_SM))
+                                        .child(self.info_row("Soubor", &result.wim_path))
+                                        .child(self.info_row("Počet edic (indexů)", &result.image_count.to_string()))
+                                        .children(
+                                            result
+                                                .images
+                                                .iter()
+                                                .map(|img| {
+                                                    div()
+                                                        .p(px(SPACE_MD))
+                                                        .bg(rgb(COLOR_BG_ELEVATED))
+                                                        .rounded_lg()
+                                                        .border(px(1.0))
+                                                        .border_color(rgb(COLOR_BORDER_DEFAULT))
+                                                        .child(
+                                                            div()
+                                                                .flex()
+                                                                .flex_col()
+                                                                .gap(px(SPACE_XS))
+                                                                .child(div().font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("Index {}: {}", img.index, img.name)))
+                                                                .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Edice: {} | Arch: {} | Build: {} | Jazyk: {}", img.edition, img.architecture, img.build, img.language)))
+                                                                .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).child(format!("Velikost: {}", NovaBuilderApp::format_size(img.size_bytes)))),
+                                                        )
+                                                        .into_any_element()
+                                                })
+                                                .collect::<Vec<_>>(),
+                                        )
+                                        .child(if let Some(pro) = result.images.iter().find(|i| i.is_pro) {
+                                            div()
+                                                .p(px(SPACE_MD))
+                                                .bg(rgb_a(COLOR_GLASS_GREEN, 0.15))
+                                                .rounded_lg()
+                                                .border(px(1.0))
+                                                .border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5))
+                                                .text_size(px(TEXT_BASE))
+                                                .font_weight(FontWeight::BOLD)
+                                                .text_color(rgb(COLOR_GLASS_GREEN))
+                                                .whitespace_normal()
+                                                .child(format!("Windows 11 Pro x64 nalezen na indexu {} (Build {}, Jazyk {}, Architektura {})", pro.index, pro.build, pro.language, pro.architecture))
+                                                .into_any_element()
+                                        } else {
+                                            div()
+                                                .p(px(SPACE_MD))
+                                                .bg(rgb_a(COLOR_GLASS_RED, 0.1))
+                                                .rounded_lg()
+                                                .border(px(1.0))
+                                                .border_color(rgb_a(COLOR_BORDER_ERROR, 0.5))
+                                                .text_size(px(TEXT_BASE))
+                                                .font_weight(FontWeight::BOLD)
+                                                .text_color(rgb(COLOR_GLASS_RED))
+                                                .whitespace_normal()
+                                                .child("Windows 11 Pro x64 NEBYL nalezen v ISO. Zdroj není vhodný.")
+                                                .into_any_element()
+                                        })
+                                        .into_any_element()
+                                }
+                            } else {
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(px(SPACE_MD))
+                                    .child(div().text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("DISM inspekce (read-only) nebyla spuštěna. Pro zobrazení edicí/indexů je nutné připojit ISO jako read-only obraz (Mount-DiskImage) a spustit Get-WimInfo."))
+                                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("DISM inspekce není v této verzi dostupná: backend neposkytuje consent-enabled mount API. Žádný mount neproběhl a neproběhne. (Funkce inspect_iso_install_wim vrací pouze consent-required chybu.)"))
+                                    .into_any_element()
+                            }),
+                    ),
+            )
     }
 
     fn render_tweaks_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
@@ -2038,19 +2208,7 @@ impl Render for NovaBuilderApp {
                         matches!(self.download_state, DownloadState::Downloaded),
                         self.language,
                     ));
-                    // Automatically trigger DISM inspection for ISO
-                    if self.iso.is_valid() {
-                        if let Some(path) = &self.iso.path {
-                            self.dism_inspection_loading = true;
-                            let path = path.clone();
-                            let (tx, rx) = std_mpsc::channel();
-                            self.dism_receiver = Some(rx);
-                            thread::spawn(move || {
-                                let result = inspect_iso_install_wim(&path);
-                                let _ = tx.send(result);
-                            });
-                        }
-                    }
+                    // DISM inspection is NOT started automatically; requires explicit consent (no mount without user approval).
                 }
             }
         }
@@ -2078,25 +2236,6 @@ impl Render for NovaBuilderApp {
                             let _ = tx.send(result);
                         });
                     }
-                }
-            }
-        }
-
-        // Handle DISM ISO inspection (triggered once after ISO inspection completes)
-        if self.dism_inspection_loading
-            && self.dism_iso_result.is_none()
-            && self.dism_error.is_none()
-            && self.dism_receiver.is_none()
-        {
-            if self.iso.is_valid() {
-                if let Some(path) = &self.iso.path {
-                    let path = path.clone();
-                    let (tx, rx) = std_mpsc::channel();
-                    self.dism_receiver = Some(rx);
-                    thread::spawn(move || {
-                        let result = inspect_iso_install_wim(&path);
-                        let _ = tx.send(result);
-                    });
                 }
             }
         }

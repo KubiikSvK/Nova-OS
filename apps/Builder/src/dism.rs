@@ -251,51 +251,17 @@ pub fn dismount_iso(drive_letter: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Inspect install.wim or install.esd inside a mounted ISO
+/// Inspect install.wim or install.esd inside an ISO.
+/// SAFETY: This function NO LONGER mounts the ISO automatically.
+/// Mounting requires explicit Kuba approval (admin/DISM consent).
+/// Returns an explicit unsupported status; no mount is performed.
 pub fn inspect_iso_install_wim(iso_path: &PathBuf) -> WimInspectionResult {
     let mut result = WimInspectionResult::default();
-
-    // Mount ISO read-only
-    let mount_result = mount_iso_readonly(iso_path);
-
-    let drive_letter = match mount_result.drive_letter {
-        Some(d) => d,
-        None => {
-            result.error = mount_result
-                .error
-                .or(Some("Failed to mount ISO".to_string()));
-            return result;
-        }
-    };
-
-    // Try to find install.wim or install.esd
-    let sources_dir = format!("{}:\\sources", drive_letter);
-    let install_wim = PathBuf::from(&sources_dir).join("install.wim");
-    let install_esd = PathBuf::from(&sources_dir).join("install.esd");
-
-    let wim_path = if install_wim.exists() {
-        install_wim
-    } else if install_esd.exists() {
-        install_esd
-    } else {
-        let _ = dismount_iso(&drive_letter);
-        result.error = Some(format!(
-            "Neither install.wim nor install.esd found in {}:\\sources",
-            drive_letter
-        ));
-        return result;
-    };
-
-    // Run Get-WimInfo on the found file
-    result = get_wim_info(&wim_path);
-
-    // Always dismount ISO
-    if let Err(e) = dismount_iso(&drive_letter) {
-        if result.error.is_none() {
-            result.error = Some(format!("Warning: Failed to dismount ISO: {}", e));
-        }
-    }
-
+    result.error = Some(
+        "ISO mount/inspection requires explicit Kuba approval (admin/DISM consent).          No mount performed. Provide a pre-extracted install.wim/install.esd path          and use inspect_esd_file/get_wim_info instead."
+            .to_string(),
+    );
+    result.wim_path = iso_path.display().to_string();
     result
 }
 
