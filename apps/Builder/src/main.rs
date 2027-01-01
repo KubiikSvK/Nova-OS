@@ -262,6 +262,8 @@ struct NovaBuilderApp {
     tpm_ok: bool,
     tpm_bypass_enabled: bool,
     tpm_bypass_popup: bool,
+    uac_helper_status: Option<String>,
+    uac_helper_rx: Option<std_mpsc::Receiver<String>>,
 }
 
 impl NovaBuilderApp {
@@ -2836,6 +2838,8 @@ fn main() {
                     tpm_ok: false,
                     tpm_bypass_enabled: false,
                     tpm_bypass_popup: false,
+                    uac_helper_status: None,
+                    uac_helper_rx: None,
                 })
             },
         )
@@ -2845,7 +2849,10 @@ fn main() {
 }
 
 fn run_elevated_helper(args: &[String]) {
-    // Narrow elevated helper: performs DISM servicing only, no UI, no app elevation.
+    use crate::servicing::{run_servicing_pipeline, ServicingProgress};
+    use crate::tweaks::{TweakCategory, TweakSelection};
+    use std::collections::HashMap;
+    use std::fs;
     let mut params_file: Option<String> = None;
     let mut out_log: Option<String> = None;
     let mut i = 0;
@@ -2854,7 +2861,28 @@ fn run_elevated_helper(args: &[String]) {
         if args[i] == "--log" && i + 1 < args.len() { out_log = Some(args[i+1].clone()); }
         i += 1;
     }
-    let msg = format!("Helper spuštěn (UAC). params={:?} log={:?}", params_file, out_log);
-    if let Some(l) = out_log { let _ = std::fs::write(l, msg); }
-    std::process::exit(0);
+    let log_path = out_log.unwrap_or_else(|| "helper.log".to_string());
+    let mut write_log = |line: &str| { let _ = fs::write(&log_path, line); };
+    let params_path = match params_file { Some(p) => p, None => { write_log("CHYBA: chybí --params"); std::process::exit(2); } };
+    let raw = match fs::read_to_string(&params_path) { Ok(r) => r, Err(e) => { write_log(&format!("CHYBA: nelze číst params: {}", e)); std::process::exit(2); } };
+    #[derive(serde::Deserialize)]
+    struct Params { source_iso: String, work_dir: String, output_iso: String, tweak_enabled: HashMap<String,bool>, labconfig_opt_in: bool, labconfig_disclaimer_ack: bool }
+    let params: Params = match serde_json::from_str(&raw) { Ok(p) => p, Err(e) => { write_log(&format!("CHYBA: neplatný JSON: {}", e)); std::process::exit(2); } };
+    let mut sel = TweakSelection::default();
+    for (k,v) in &params.tweak_enabled {
+        if let Some(cat) = TweakCategory::all().iter().find(|c| format!("{:?}", c) == *k) { sel.set_enabled(*cat, *v); }
+    }
+    let source = std::path::PathBuf::from(&params.source_iso);
+    let work = std::path::PathBuf::from(&params.work_dir);
+    let output = std::path::PathBuf::from(&params.output_iso);
+    let _ = fs::create_dir_all(&work);
+    let mut progress: Vec<ServicingProgress> = Vec::new();
+    let res = run_servicing_pipeline(&source, &work, &output, &sel, params.labconfig_opt_in, params.labconfig_disclaimer_ack, &mut progress, &mut |p| {
+        let line = format!("[{}] {}% - {}", p.stage, p.percent, p.message);
+        let _ = fs::write(&log_path, line);
+    });
+    if res.success { write_log("OK: servicing dokončeno"); std::process::exit(0); }
+    else if let Some(b) = res.blocker { write_log(&format!("BLOKACE: {}", b)); std::process::exit(3); }
+    else if let Some(e) = res.error { write_log(&format!("CHYBA: {}", e)); std::process::exit(1); }
+    else { write_log("CHYBA: neznámý výsledek"); std::process::exit(1); }
 }

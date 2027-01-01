@@ -302,7 +302,12 @@ pub fn run_servicing_pipeline(
     labconfig_opt_in: bool,
     labconfig_disclaimer_ack: bool,
     progress: &mut Vec<ServicingProgress>,
+    log: &mut dyn FnMut(ServicingProgress),
 ) -> ServicingResult {
+    let mut emit = |p: ServicingProgress| {
+        progress.push(p.clone());
+        log(p);
+    };
     let mut completed = Vec::new();
     let mut skipped = Vec::new();
     let mut error: Option<String> = None;
@@ -332,7 +337,7 @@ pub fn run_servicing_pipeline(
     }
 
     // Create working copy
-    progress.push(ServicingProgress { stage: "copy".into(), percent: 5, message: "Creating working copy".into(), done: false, error: None });
+    emit(ServicingProgress { stage: "copy".into(), percent: 5, message: "Creating working copy".into(), done: false, error: None });
     let working_iso = match create_working_copy(source_iso, work_dir) {
         Ok(p) => p,
         Err(e) => {
@@ -364,7 +369,7 @@ pub fn run_servicing_pipeline(
     let _ = fs::create_dir_all(&boot_mount);
 
     // Mount install.wim index 1 (or Pro). We'll use index 1 default; caller can refine.
-    progress.push(ServicingProgress { stage: "mount_install".into(), percent: 20, message: "Mounting install.wim".into(), done: false, error: None });
+    emit(ServicingProgress { stage: "mount_install".into(), percent: 20, message: "Mounting install.wim".into(), done: false, error: None });
     if let Err(e) = mount_wim(&install_wim, 1, &wim_mount) {
         let _ = unmount_wim(&wim_mount, false);
         return ServicingResult { success: false, output_iso: None, steps_completed: completed, steps_skipped: skipped, error: Some(e), blocker: None };
@@ -373,7 +378,7 @@ pub fn run_servicing_pipeline(
 
     // AppX removal (safe allowlist only)
     if tweak_selection.is_enabled(TweakCategory::EditionReduction) || true {
-        progress.push(ServicingProgress { stage: "debloat".into(), percent: 40, message: "Removing provisioned AppX (safe allowlist)".into(), done: false, error: None });
+        emit(ServicingProgress { stage: "debloat".into(), percent: 40, message: "Removing provisioned AppX (safe allowlist)".into(), done: false, error: None });
         if let Ok(pkgs) = get_provisioned_appx_list(&wim_mount) {
             let (safe, _blocked) = filter_safe_appx(&pkgs);
             for pkg in safe {
@@ -385,7 +390,7 @@ pub fn run_servicing_pipeline(
 
     // Offline registry tweaks (privacy baseline)
     if tweak_selection.is_enabled(TweakCategory::PrivacyBaseline) {
-        progress.push(ServicingProgress { stage: "registry".into(), percent: 55, message: "Applying offline registry tweaks".into(), done: false, error: None });
+        emit(ServicingProgress { stage: "registry".into(), percent: 55, message: "Applying offline registry tweaks".into(), done: false, error: None });
         // SYSTEM hive
         let _ = apply_offline_registry_tweak(&wim_mount, "Windows\\System32\\config\\SYSTEM", "Policies\\Microsoft\\Windows\\DataCollection", "AllowTelemetry", 1);
         // Default user hive
@@ -395,7 +400,7 @@ pub fn run_servicing_pipeline(
 
     // Compatibility bypass (opt-in only)
     if tweak_selection.is_enabled(TweakCategory::CompatibilityBypass) && labconfig_allowed(labconfig_opt_in, labconfig_disclaimer_ack) {
-        progress.push(ServicingProgress { stage: "labconfig".into(), percent: 65, message: "Applying LabConfig (opt-in)".into(), done: false, error: None });
+        emit(ServicingProgress { stage: "labconfig".into(), percent: 65, message: "Applying LabConfig (opt-in)".into(), done: false, error: None });
         // boot.wim mount
         if mount_wim(&boot_wim, 1, &boot_mount).is_ok() {
             let _ = apply_offline_registry_tweak(&boot_mount, "Windows\\System32\\config\\SYSTEM", "LabConfig", "BypassTPMCheck", 1);
@@ -409,7 +414,7 @@ pub fn run_servicing_pipeline(
     }
 
     // Commit unmount install.wim
-    progress.push(ServicingProgress { stage: "unmount".into(), percent: 75, message: "Committing and unmounting install.wim".into(), done: false, error: None });
+    emit(ServicingProgress { stage: "unmount".into(), percent: 75, message: "Committing and unmounting install.wim".into(), done: false, error: None });
     if let Err(e) = unmount_wim(&wim_mount, true) {
         // discard on failure
         let _ = unmount_wim(&wim_mount, false);
@@ -425,7 +430,7 @@ pub fn run_servicing_pipeline(
     let _ = export_wim(&install_wim, &new_wim, 1);
 
     // ISO rebuild: try oscdimg then mkisofs
-    progress.push(ServicingProgress { stage: "iso".into(), percent: 90, message: "Rebuilding ISO".into(), done: false, error: None });
+    emit(ServicingProgress { stage: "iso".into(), percent: 90, message: "Rebuilding ISO".into(), done: false, error: None });
     let rebuild_ok = rebuild_iso_file(&working_iso, output_iso);
     if !rebuild_ok {
         return ServicingResult {
@@ -444,7 +449,7 @@ pub fn run_servicing_pipeline(
         return ServicingResult { success: false, output_iso: None, steps_completed: completed, steps_skipped: skipped, error: Some("output ISO not created".to_string()), blocker: None };
     }
 
-    progress.push(ServicingProgress { stage: "done".into(), percent: 100, message: "Done".into(), done: true, error: None });
+    emit(ServicingProgress { stage: "done".into(), percent: 100, message: "Done".into(), done: true, error: None });
     ServicingResult {
         success: true,
         output_iso: Some(output_iso.to_path_buf()),
@@ -532,7 +537,7 @@ pub fn run_pipeline_non_elevated(
     }
     // Elevated: delegate to full pipeline
     let output_iso = work_dir.join("NØVA-OS-output.iso");
-    run_servicing_pipeline(source_iso, work_dir, &output_iso, tweak_selection, labconfig_opt_in, labconfig_disclaimer_ack, progress)
+    run_servicing_pipeline(source_iso, work_dir, &output_iso, tweak_selection, labconfig_opt_in, labconfig_disclaimer_ack, progress, &mut |_| {})
 }
 
 #[cfg(test)]
