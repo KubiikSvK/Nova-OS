@@ -3,59 +3,74 @@
     x:Class="nova_welcome.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="NØVA Welcome">
-    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    xmlns:local="using:nova_welcome"
+    Title="NØVA Welcome"
+    Width="1400"
+    Height="900"
+    MinWidth="1400"
+    MinHeight="900"
+    MaxWidth="1400"
+    MaxHeight="900" >
+    <Window.Resources>
+        <!-- Window background using NØVA tokens -->
+        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource ColorBgDeepest}" />
+    </Window.Resources>
+    
+    <Grid Background="{StaticResource WindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Centred OOBE-style content, following the system light/dark theme -->
+        <!-- Centred OOBE-style content -->
         <Grid Grid.Row="0" VerticalAlignment="Center">
-            <StackPanel Spacing="0">
+            <StackPanel Spacing="0" MaxWidth="600">
+                <!-- NØVA Logo/Title -->
                 <TextBlock x:Name="StepTitle"
-                           Text="Vítejte"
-                           FontSize="32"
-                           FontWeight="SemiBold"
+                           Text="Vítejte v NØVA OS"
+                           Style="{StaticResource NovaTextBlockTitle}"
                            HorizontalAlignment="Center"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap" />
+                           TextAlignment="Center" />
+                
                 <TextBlock x:Name="StepSubtitle"
                            Text="Klidný průvodce prvním spuštěním. Nic se neinstaluje automaticky — vše je volitelné."
-                           FontSize="14"
+                           Style="{StaticResource NovaTextBlockSubtitle}"
                            Margin="0,8,0,0"
                            HorizontalAlignment="Center"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <TextBlock x:Name="StepIndicator"
-                           Text="Krok 1 z 8"
-                           FontSize="12"
-                           Margin="0,12,0,0"
-                           HorizontalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                           TextAlignment="Center" />
+                
+                <!-- Step indicator -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,12,0,0">
+                    <TextBlock x:Name="StepIndicator"
+                               Text="Krok 1 z 8"
+                               Style="{StaticResource NovaTextBlockCaption}" />
+                </StackPanel>
+                
+                <!-- Progress bar -->
                 <ProgressBar x:Name="StepProgress"
                              Value="1"
                              Maximum="8"
-                             Height="4"
+                             Style="{StaticResource NovaProgressBar}"
                              Margin="0,12,0,0"
                              HorizontalAlignment="Stretch" />
+                
+                <!-- Dynamic content panel -->
                 <StackPanel x:Name="ContentPanel"
                             Spacing="12"
                             Margin="0,24,0,0" />
+                
+                <!-- Status text -->
                 <TextBlock x:Name="StatusText"
                            Text=""
-                           FontSize="12"
+                           Style="{StaticResource NovaTextBlockCaption}"
                            Margin="0,16,0,0"
                            HorizontalAlignment="Center"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                           TextAlignment="Center" />
             </StackPanel>
         </Grid>
 
         <!-- OOBE footer: skip left, back/next right -->
-        <Grid Grid.Row="1" Margin="0,0,0,24">
+        <Grid Grid.Row="1" Margin="24,0,24,24">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -63,13 +78,28 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0"
-                       Text="NØVA"
-                       FontSize="11"
-                       VerticalAlignment="Center"
-                       Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-            <Button x:Name="SkipBtn" Grid.Column="1" Content="Přeskočit" Margin="8,0,0,0" Click="SkipBtn_Click" />
-            <Button x:Name="BackBtn" Grid.Column="2" Content="Zpět" Margin="8,0,0,0" Click="BackBtn_Click" IsEnabled="False" />
-            <Button x:Name="NextBtn" Grid.Column="3" Content="Další" Margin="8,0,0,0" Click="NextBtn_Click" />
+                       Text="NØVA OS Reborn™ — Your setup. Your experience."
+                       Style="{StaticResource NovaTextBlockCaption}"
+                       VerticalAlignment="Center" />
+            <Button x:Name="SkipBtn" 
+                    Grid.Column="1" 
+                    Content="Přeskočit" 
+                    Style="{StaticResource NovaButtonGhost}"
+                    Margin="8,0,0,0" 
+                    Click="SkipBtn_Click" />
+            <Button x:Name="BackBtn" 
+                    Grid.Column="2" 
+                    Content="Zpět" 
+                    Style="{StaticResource NovaButtonSecondary}"
+                    Margin="8,0,0,0" 
+                    Click="BackBtn_Click" 
+                    IsEnabled="False" />
+            <Button x:Name="NextBtn" 
+                    Grid.Column="3" 
+                    Content="Další" 
+                    Style="{StaticResource NovaButtonPrimary}"
+                    Margin="8,0,0,0" 
+                    Click="NextBtn_Click" />
         </Grid>
     </Grid>
 </Window>

@@ -26,6 +26,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(1400,900));
         AppWindow.SetIcon("Assets/AppIcon.ico");
         UpdateUI();
     }
