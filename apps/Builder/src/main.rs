@@ -669,7 +669,7 @@ impl NovaBuilderApp {
                     .flex()
                     .flex_col()
                     .gap(px(SPACE_XS))
-                    .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("NØVA OS™ Builder"))
+                    
                     .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Offline nástroj pro úpravu instalačních ISO operačního systému Windows 11 Pro x64. Your setup. Your experience."))
                     .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Poznámka: samotná úprava ISO (WIM servicing, debloat) zatím není implementována — tato verze je funkční maketa s výběrem zdroje a základními tweaky."))
             )
@@ -2212,7 +2212,7 @@ impl Render for NovaBuilderApp {
                                 div()
                                     .text_size(px(TEXT_SM))
                                     .text_color(rgb(COLOR_TEXT_MUTED))
-                                    .child("NØVA OS™ Builder"),
+                                    
                             ),
                     )
                     .child(
