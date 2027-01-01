@@ -1774,7 +1774,7 @@ impl NovaBuilderApp {
             .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().text_center().child("Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE."))
     }
 
-    fn render_settings_step(&self) -> impl IntoElement {
+    fn render_settings_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
         div()
             .flex()
             .flex_col()
@@ -1825,6 +1825,12 @@ impl NovaBuilderApp {
                                     .text_color(rgb(COLOR_TEXT_PRIMARY))
                                     .font_weight(FontWeight::BOLD)
                                     .cursor_pointer()
+                                    .id("debug-toggle-btn")
+                                    .on_click(cx.listener(|this, _, _, cx| {
+                                        this.debug_mode = !this.debug_mode;
+                                        logger::info("debug", "toggle", if this.debug_mode { "on" } else { "off" }, None, None, None);
+                                        cx.notify();
+                                    }))
                                     .child(if self.debug_mode { "Debug: ZAPNUTO" } else { "Debug: VYPNUTO" })
                             )
                     )
@@ -2706,7 +2712,7 @@ impl Render for NovaBuilderApp {
                                             self.render_completion_step().into_any_element()
                                         }
                                         WizardStep::Settings => {
-                                            self.render_settings_step().into_any_element()
+                                            self.render_settings_step(cx).into_any_element()
                                         }
                                         WizardStep::About => {
                                             self.render_about_step().into_any_element()
@@ -2841,6 +2847,9 @@ fn render_language_option(
 /// ("cs-cz"), uživateli se zobrazuje název jazyka ("Čeština").
 fn language_display(language: &str) -> String {
     match language.to_ascii_lowercase().as_str() {
+        "bg-bg" | "bg" => "Български (bg-bg)".to_string(),
+        "da-dk" | "da" => "Dansk (da-dk)".to_string(),
+        "el-gr" | "el" => "Ελληνικά (el-gr)".to_string(),
         "cs-cz" | "cs" | "cs-cz-x" | "cz" => "Čeština (cs-cz)".to_string(),
         "sk-sk" | "sk" | "sl-sk" => "Slovenský (sk-sk)".to_string(),
         "en-us" | "en" => "English (en-us)".to_string(),
