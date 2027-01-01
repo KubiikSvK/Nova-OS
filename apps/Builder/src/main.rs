@@ -226,6 +226,38 @@ impl IsoSelection {
     }
 }
 
+#[derive(Clone, serde::Serialize, serde::Deserialize, Default)]
+struct AppSettings {
+    #[serde(default)]
+    debug_mode: bool,
+    #[serde(default)]
+    work_dir: String,
+    #[serde(default = "default_prep_lang")]
+    prep_language: String,
+}
+
+fn default_prep_lang() -> String { "cs-CZ".to_string() }
+
+impl AppSettings {
+    fn path() -> std::path::PathBuf {
+        let base = dirs::data_local_dir().unwrap_or_else(|| std::path::PathBuf::from("."));
+        base.join("NØVA OS").join("settings.json")
+    }
+    fn load() -> Self {
+        let p = Self::path();
+        if let Ok(data) = std::fs::read_to_string(&p) {
+            serde_json::from_str(&data).unwrap_or_default()
+        } else {
+            Self::default()
+        }
+    }
+    fn save(&self) {
+        let p = Self::path();
+        if let Some(parent) = p.parent() { let _ = std::fs::create_dir_all(parent); }
+        if let Ok(json) = serde_json::to_string_pretty(self) { let _ = std::fs::write(&p, json); }
+    }
+}
+
 struct NovaBuilderApp {
     current_step: WizardStep,
     iso: IsoSelection,
@@ -1837,6 +1869,9 @@ impl NovaBuilderApp {
                                     .id("debug-toggle-btn")
                                     .on_click(cx.listener(|this, _, _, cx| {
                                         this.debug_mode = !this.debug_mode;
+                                        let s = AppSettings { debug_mode: this.debug_mode, work_dir: std::env::temp_dir().join("NØVA OS").display().to_string(), prep_language: "cs-CZ".to_string() };
+                                        s.save();
+                                        logger::info("settings", "save", "ok", None, None, None);
                                         logger::info("debug", "toggle", if this.debug_mode { "on" } else { "off" }, None, None, None);
                                         cx.notify();
                                     }))
@@ -2930,7 +2965,10 @@ fn main() {
         .build()
         .expect("tokio runtime");
     let _guard = rt.enter();
-    application().run(|cx: &mut App| {
+    let settings = AppSettings::load();
+    let debug_mode_init = settings.debug_mode;
+    logger::info("settings", "load", "ok", None, None, None);
+    application().run(move |cx: &mut App| {
         // keep runtime alive for the process lifetime
         let _rt = rt;
         if let Err(error) = cx.text_system().add_fonts(vec![std::borrow::Cow::Borrowed(
@@ -2951,7 +2989,7 @@ fn main() {
                 ..Default::default()
             },
             |_, cx| {
-                cx.new(|_| NovaBuilderApp {
+                cx.new(move |_| NovaBuilderApp {
                     current_step: WizardStep::Home,
                     iso: IsoSelection::empty(),
                     tweak_selection: TweakSelection::default(),
@@ -2993,7 +3031,7 @@ fn main() {
                     tpm_bypass_popup: false,
                     uac_helper_status: None,
                     uac_helper_rx: None,
-                    debug_mode: false,
+                    debug_mode: AppSettings::load().debug_mode,
                     debug_mouse: None,
                     debug_last: None,
                 })
