@@ -759,7 +759,7 @@ impl NovaBuilderApp {
                                         .id("fetch-catalog-btn")
                                         .on_click(cx.listener(|this, _, _, cx| {
                                             this.esd_catalog_loading = true;
-                                            cx.spawn(|this: gpui::WeakEntity<NovaBuilderApp>, cx| async move {
+                                            let task = cx.spawn(async move |this, cx| {
                                                 let client = reqwest::Client::builder()
                                                     .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
                                                     .timeout(std::time::Duration::from_secs(30))
@@ -774,7 +774,8 @@ impl NovaBuilderApp {
                                                     }
                                                     cx.notify();
                                                 });
-                                            }).detach();
+                                            });
+                                            task.detach();
                                             cx.notify();
                                         }))
                                         .into_any_element()
