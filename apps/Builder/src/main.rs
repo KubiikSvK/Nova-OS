@@ -1,0 +1,2330 @@
+#![windows_subsystem = "windows"]
+
+use gpui::App;
+use gpui::*;
+use gpui_platform::application;
+use std::path::PathBuf;
+use std::thread;
+use std::sync::mpsc as std_mpsc;
+use tokio::sync::mpsc as tokio_mpsc;
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
+
+const CREATE_NO_WINDOW: u32 = 0x08000000;
+
+pub mod download;
+mod fido;
+mod dism;
+mod hardware;
+mod hash_catalog;
+mod iso;
+mod manifest;
+mod operation;
+mod pipeline;
+mod tweaks;
+
+use download::{DownloadLanguage, DownloadProgress, DownloadSource, EsdCatalogEntry, fetch_esd_catalog, find_esd_entry, download_esd, verify_esd_hash, HashAlgorithm, DownloadError};
+use dism::{WimImageInfo, WimInspectionResult, inspect_esd_file, inspect_iso_install_wim};
+use hardware::HardwareInfo;
+use hash_catalog::{DownloadState, HashCatalog, HashLanguage, HashStatus, HashVerification, verify_hash};
+use iso::{IsoInspection, compute_inspection};
+use operation::OperationState;
+use pipeline::{PipelinePlan, StepStatus};
+use tweaks::{generate_autounattend_xml, TweakCategory, TweakSelection};
+
+fn cat_label_str(cat: TweakCategory) -> &'static str {
+    cat.label()
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DESIGN TOKENS — Premium Luxury Czech Cosmic Theme
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Base palette
+const COLOR_BG_DEEPEST: u32        = 0x0A0A0F;   // Near-black base
+const COLOR_BG_DEEP: u32           = 0x11111A;   // Card/surface base
+const COLOR_BG_ELEVATED: u32       = 0x181824;   // Elevated surfaces
+const COLOR_BG_HOVER: u32          = 0x1E1E2E;   // Hover state
+const COLOR_BG_ACTIVE: u32         = 0x242438;   // Active/selected state
+
+// Glassmorphism
+const COLOR_GLASS_WHITE: u32       = 0xFFFFFF;
+const COLOR_GLASS_VIOLET: u32      = 0x9257E8;
+const COLOR_GLASS_CYAN: u32        = 0x00D4FF;
+const COLOR_GLASS_GREEN: u32       = 0x42B883;
+const COLOR_GLASS_AMBER: u32       = 0xF6AD55;
+const COLOR_GLASS_RED: u32         = 0xE53E3E;
+
+// Text
+const COLOR_TEXT_PRIMARY: u32      = 0xF5F3FA;   // Pure white with warmth
+const COLOR_TEXT_SECONDARY: u32    = 0xA8A8C0;   // Muted silver
+const COLOR_TEXT_MUTED: u32        = 0x7A7A9A;   // Subtle
+const COLOR_TEXT_DISABLED: u32     = 0x5A5A72;   // Disabled
+
+// Borders
+const COLOR_BORDER_SUBTLE: u32     = 0x2A2A3A;   // Hairline borders
+const COLOR_BORDER_DEFAULT: u32    = 0x3A3A4E;   // Standard borders
+const COLOR_BORDER_ACCENT: u32     = 0x9257E8;   // Accent borders (violet)
+const COLOR_BORDER_SUCCESS: u32    = 0x42B883;   // Success borders (green)
+const COLOR_BORDER_WARNING: u32    = 0xF6AD55;   // Warning borders (amber)
+const COLOR_BORDER_ERROR: u32      = 0xE53E3E;   // Error borders (red)
+
+// Gradients
+const GRADIENT_COSMIC_START: u32   = 0x9257E8;   // Deep violet
+const GRADIENT_COSMIC_MID: u32     = 0x6D28D9;   // Mid violet
+const GRADIENT_COSMIC_END: u32     = 0x4C1D95;   // Deep purple
+const GRADIENT_CYAN_START: u32     = 0x00D4FF;   // Bright cyan
+const GRADIENT_CYAN_END: u32       = 0x0099CC;   // Deep cyan
+const GRADIENT_GREEN_START: u32    = 0x42B883;   // Emerald
+const GRADIENT_GREEN_END: u32      = 0x2E7D32;   // Deep emerald
+const GRADIENT_AMBER_START: u32    = 0xF6AD55;   // Amber
+const GRADIENT_AMBER_END: u32      = 0xD97706;   // Deep amber
+
+// Spacing scale (8px base)
+const SPACE_XS: f32  = 4.0;
+const SPACE_SM: f32  = 8.0;
+const SPACE_MD: f32  = 16.0;
+const SPACE_LG: f32  = 24.0;
+const SPACE_XL: f32  = 32.0;
+const SPACE_2XL: f32 = 48.0;
+
+// Border radius
+const RADIUS_SM: f32  = 6.0;
+const RADIUS_MD: f32  = 10.0;
+const RADIUS_LG: f32  = 16.0;
+const RADIUS_XL: f32  = 24.0;
+const RADIUS_FULL: f32 = 9999.0;
+
+// Typography
+const TEXT_XS: f32   = 10.0;
+const TEXT_SM: f32   = 12.0;
+const TEXT_BASE: f32 = 13.0;
+const TEXT_LG: f32   = 14.0;
+const TEXT_XL: f32   = 16.0;
+const TEXT_2XL: f32  = 20.0;
+const TEXT_3XL: f32  = 24.0;
+const TEXT_4XL: f32  = 32.0;
+
+// Shadow layers
+fn shadow_subtle() -> Vec<BoxShadow> {
+    vec![
+        BoxShadow { color: rgba(0x00000033).into(), offset: point(px(0.0), px(1.0)), blur_radius: px(2.0), spread_radius: px(0.0), inset: false },
+    ]
+}
+fn shadow_soft() -> Vec<BoxShadow> {
+    vec![
+        BoxShadow { color: rgba(0x00000044).into(), offset: point(px(0.0), px(4.0)), blur_radius: px(12.0), spread_radius: px(-2.0), inset: false },
+    ]
+}
+fn shadow_medium() -> Vec<BoxShadow> {
+    vec![
+        BoxShadow { color: rgba(0x00000055).into(), offset: point(px(0.0), px(8.0)), blur_radius: px(24.0), spread_radius: px(-4.0), inset: false },
+    ]
+}
+fn shadow_glow_violet() -> Vec<BoxShadow> {
+    vec![
+        BoxShadow { color: rgba(0x9257E844).into(), offset: point(px(0.0), px(0.0)), blur_radius: px(24.0), spread_radius: px(0.0), inset: false },
+    ]
+}
+fn shadow_glow_cyan() -> Vec<BoxShadow> {
+    vec![
+        BoxShadow { color: rgba(0x00D4FF44).into(), offset: point(px(0.0), px(0.0)), blur_radius: px(24.0), spread_radius: px(0.0), inset: false },
+    ]
+}
+
+/// Convert 0xRRGGBB or 0xRRGGBBAA to Rgba
+fn rgba(hex: u32) -> Rgba {
+    let r = ((hex >> 24) & 0xFF) as f32 / 255.0;
+    let g = ((hex >> 16) & 0xFF) as f32 / 255.0;
+    let b = ((hex >> 8) & 0xFF) as f32 / 255.0;
+    let a = (hex & 0xFF) as f32 / 255.0;
+    Rgba { r, g, b, a }
+}
+
+/// Convert 0xRRGGBB to opaque Rgba (alpha = 1.0)
+fn rgb(hex: u32) -> Rgba {
+    rgba((hex << 8) | 0xFF)
+}
+
+/// Convert 0xRRGGBB to Rgba with custom alpha
+fn rgb_a(hex: u32, alpha: f32) -> Rgba {
+    let r = ((hex >> 16) & 0xFF) as f32 / 255.0;
+    let g = ((hex >> 8) & 0xFF) as f32 / 255.0;
+    let b = (hex & 0xFF) as f32 / 255.0;
+    Rgba { r, g, b, a: alpha }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum WizardStep {
+    Home, Source, Tweaks, Build, Completion, Settings, About,
+}
+
+#[derive(Clone)]
+struct IsoSelection {
+    path: Option<PathBuf>,
+    name: Option<String>,
+    size_bytes: Option<u64>,
+    error: Option<String>,
+    inspection: Option<IsoInspection>,
+}
+
+impl IsoSelection {
+    fn empty() -> Self {
+        Self { path: None, name: None, size_bytes: None, error: None, inspection: None }
+    }
+    fn is_valid(&self) -> bool { self.path.is_some() && self.error.is_none() }
+}
+
+struct NovaBuilderApp {
+    current_step: WizardStep,
+    iso: IsoSelection,
+    tweak_selection: TweakSelection,
+    plan_message: Option<String>,
+    hw: Option<HardwareInfo>,
+    hw_loading: bool,
+    hw_requested: bool,
+    iso_loading: bool,
+    hw_receiver: Option<std_mpsc::Receiver<HardwareInfo>>,
+    sha_receiver: Option<std_mpsc::Receiver<IsoInspection>>,
+    dism_receiver: Option<std_mpsc::Receiver<WimInspectionResult>>,
+    catalog: Option<HashCatalog>,
+    hash_verification: Option<HashVerification>,
+    download_state: DownloadState,
+    language: HashLanguage,
+    operation: OperationState,
+    // Download state
+    download_progress: Option<DownloadProgress>,
+    download_progress_rx: Option<tokio_mpsc::Receiver<DownloadProgress>>,
+    download_cancel_tx: Option<tokio_mpsc::Sender<()>>,
+    download_lang: DownloadLanguage,
+    download_blocked: bool,
+    download_blocked_reason: Option<String>,
+    download_url: Option<String>,
+    download_source: DownloadSource,
+    // ESD state
+    esd_catalog: Option<Vec<EsdCatalogEntry>>,
+    esd_selected_entry: Option<EsdCatalogEntry>,
+    esd_catalog_loading: bool,
+    // DISM inspection state
+    dism_inspection_loading: bool,
+    dism_esd_result: Option<WimInspectionResult>,
+    dism_iso_result: Option<WimInspectionResult>,
+    dism_error: Option<String>,
+    // Auto-inspection state
+    iso_inspection_complete: bool,
+    dism_inspection_complete: bool,
+    source_ready: bool,
+    // TPM bypass
+    tpm_ok: bool,
+    tpm_bypass_enabled: bool,
+    tpm_bypass_popup: bool,
+}
+
+impl NovaBuilderApp {
+    fn validate_iso_path(&mut self, path: PathBuf, _cx: &mut Context<Self>) {
+        self.hash_verification = None;
+        self.iso_inspection_complete = false;
+        self.dism_inspection_complete = false;
+        self.source_ready = false;
+        self.dism_iso_result = None;
+        self.dism_error = None;
+
+        if !path.exists() {
+            self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some("Soubor neexistuje.".to_string()), inspection: None };
+            return;
+        }
+        if !path.is_file() {
+            self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some("Vybraná cesta není soubor.".to_string()), inspection: None };
+            return;
+        }
+        let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
+        if ext != "iso" {
+            self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some("Soubor nemá příponu .iso.".to_string()), inspection: None };
+            return;
+        }
+        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("unknown.iso").to_string();
+        match std::fs::metadata(&path) {
+            Ok(m) => {
+                self.iso = IsoSelection { path: Some(path.clone()), name: Some(name), size_bytes: Some(m.len()), error: None, inspection: None };
+                self.iso_loading = true;
+                self.operation = OperationState::running();
+                let (tx, rx) = std_mpsc::channel();
+                self.sha_receiver = Some(rx);
+                let path_worker = path.clone();
+                thread::spawn(move || {
+                    let inspection = compute_inspection(&path_worker);
+                    let _ = tx.send(inspection);
+                });
+            }
+            Err(e) => {
+                self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some(format!("Nelze přečíst soubor: {}", e)), inspection: None };
+                self.operation = OperationState::fail(operation::OperationError::new("io_error", e.to_string()));
+            }
+        }
+    }
+
+    fn begin_hw_check(&mut self) {
+        if self.hw_requested { return; }
+        self.hw_requested = true;
+        self.hw_loading = true;
+        let (tx, rx) = std_mpsc::channel();
+        self.hw_receiver = Some(rx);
+        thread::spawn(move || {
+            let hw = HardwareInfo::gather();
+            let _ = tx.send(hw);
+        });
+    }
+
+    fn format_size(bytes: u64) -> String {
+        if bytes >= 1024 * 1024 * 1024 {
+            format!("{:.2} GB", bytes as f64 / (1024.0 * 1024.0 * 1024.0))
+        } else if bytes >= 1024 * 1024 {
+            format!("{:.1} MB", bytes as f64 / (1024.0 * 1024.0))
+        } else {
+            format!("{} B", bytes)
+        }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // COMPONENT BUILDERS — Reusable UI primitives
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    fn glass_card(&self, elevated: bool) -> Div {
+        let bg = if elevated { rgb(COLOR_BG_ELEVATED) } else { rgb(COLOR_BG_DEEP) };
+        div()
+            .bg(bg)
+            .rounded_md() // Subtle roundness
+            .border(px(1.0))
+            .border_color(rgb(COLOR_BORDER_SUBTLE)) // Jemnější okraje
+            .shadow(shadow_subtle()) // Jemnější stíny
+    }
+
+    fn glass_card_accent(&self, accent_color: u32) -> Div {
+        div()
+            .bg(rgb(COLOR_BG_DEEP))
+            .rounded_md()
+            .border(px(1.0))
+            .border_color(rgba(accent_color))
+            .shadow(shadow_subtle())
+    }
+
+    fn section_header(&self, title: impl Into<String>, subtitle: Option<impl Into<String>>) -> impl IntoElement {
+        let title = title.into();
+        let subtitle = subtitle.map(|s| s.into());
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_XS))
+            .child(div()
+                .text_size(px(TEXT_2XL))
+                .font_weight(FontWeight::BOLD)
+                .text_color(rgb(COLOR_TEXT_PRIMARY))
+                .child(title))
+            .child(
+                if let Some(sub) = subtitle {
+                    div()
+                        .text_size(px(TEXT_BASE))
+                        .text_color(rgb(COLOR_TEXT_SECONDARY))
+                        .whitespace_normal()
+                        .child(sub)
+                        .into_any_element()
+                } else {
+                    div().into_any_element()
+                }
+            )
+    }
+
+    fn badge(&self, text: impl Into<String>, variant: BadgeVariant) -> impl IntoElement {
+        let text = text.into();
+        let (bg, border, text_color) = match variant {
+            BadgeVariant::Success => (rgb_a(COLOR_GLASS_GREEN, 0.15), rgb_a(COLOR_BORDER_SUCCESS, 0.5), rgb(COLOR_GLASS_GREEN)),
+            BadgeVariant::Warning => (rgb_a(COLOR_GLASS_AMBER, 0.15), rgb_a(COLOR_BORDER_WARNING, 0.5), rgb(COLOR_GLASS_AMBER)),
+            BadgeVariant::Error => (rgb_a(COLOR_GLASS_RED, 0.15), rgb_a(COLOR_BORDER_ERROR, 0.5), rgb(COLOR_GLASS_RED)),
+            BadgeVariant::Info => (rgb_a(COLOR_GLASS_CYAN, 0.15), rgb_a(COLOR_GLASS_CYAN, 0.5), rgb(COLOR_GLASS_CYAN)),
+            BadgeVariant::Violet => (rgb_a(COLOR_GLASS_VIOLET, 0.15), rgb_a(COLOR_BORDER_ACCENT, 0.5), rgb(COLOR_GLASS_VIOLET)),
+            BadgeVariant::Neutral => (rgb(COLOR_BG_HOVER), rgb(COLOR_BORDER_DEFAULT), rgb(COLOR_TEXT_SECONDARY)),
+            BadgeVariant::Primary => (rgb_a(COLOR_GLASS_VIOLET, 0.2), rgb(COLOR_BORDER_ACCENT), rgb(COLOR_TEXT_PRIMARY)),
+        };
+        div()
+            .px(px(SPACE_MD))
+            .py(px(SPACE_XS))
+            .bg(bg)
+            .rounded_full()
+            .border(px(1.0))
+            .border_color(border)
+            .text_size(px(TEXT_XS))
+            .font_weight(FontWeight::BOLD)
+            .text_color(text_color)
+            .child(text)
+    }
+
+    fn btn_primary(&self, label: impl Into<String>, disabled: bool) -> Div {
+        let label = label.into();
+        if disabled {
+            div()
+                .px(px(SPACE_LG))
+                .py(px(SPACE_MD))
+                .rounded_lg()
+                .bg(rgb(COLOR_BG_HOVER))
+                .border(px(1.0))
+                .border_color(rgb(COLOR_BORDER_DEFAULT))
+                .text_color(rgb(COLOR_TEXT_DISABLED))
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(TEXT_BASE))
+                .cursor_pointer()
+                .child(label)
+        } else {
+            div()
+                .px(px(SPACE_LG))
+                .py(px(SPACE_MD))
+                .rounded_lg()
+                .bg(linear_gradient(90.0,
+                    linear_color_stop(rgba(GRADIENT_COSMIC_START), 0.0),
+                    linear_color_stop(rgba(GRADIENT_COSMIC_END), 1.0)
+                ))
+                .shadow(shadow_glow_violet())
+                .text_color(rgb(COLOR_TEXT_PRIMARY))
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(TEXT_BASE))
+                .cursor_pointer()
+                .hover(|s| s.opacity(0.92))
+                .child(label)
+        }
+    }
+
+    fn btn_secondary(&self, label: impl Into<String>, disabled: bool) -> Div {
+        let label = label.into();
+        if disabled {
+            div()
+                .px(px(SPACE_LG))
+                .py(px(SPACE_MD))
+                .rounded_lg()
+                .bg(rgb(COLOR_BG_HOVER))
+                .border(px(1.0))
+                .border_color(rgb(COLOR_BORDER_DEFAULT))
+                .text_color(rgb(COLOR_TEXT_DISABLED))
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(TEXT_BASE))
+                .cursor_pointer()
+                .child(label)
+        } else {
+            div()
+                .px(px(SPACE_LG))
+                .py(px(SPACE_MD))
+                .rounded_lg()
+                .bg(rgb(COLOR_BG_ELEVATED))
+                .border(px(1.0))
+                .border_color(rgb(COLOR_BORDER_DEFAULT))
+                .text_color(rgb(COLOR_TEXT_PRIMARY))
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(TEXT_BASE))
+                .cursor_pointer()
+                .hover(|s| s.bg(rgb(COLOR_BG_HOVER)).border_color(rgb(COLOR_BORDER_ACCENT)))
+                .child(label)
+        }
+    }
+
+    fn btn_ghost(&self, label: impl Into<String>, disabled: bool) -> Div {
+        let label = label.into();
+        if disabled {
+            div()
+                .px(px(SPACE_MD))
+                .py(px(SPACE_SM))
+                .rounded_md()
+                .font_weight(FontWeight::MEDIUM)
+                .text_size(px(TEXT_SM))
+                .cursor_pointer()
+                .text_color(rgb(COLOR_TEXT_DISABLED))
+                .child(label)
+        } else {
+            div()
+                .px(px(SPACE_MD))
+                .py(px(SPACE_SM))
+                .rounded_md()
+                .font_weight(FontWeight::MEDIUM)
+                .text_size(px(TEXT_SM))
+                .cursor_pointer()
+                .text_color(rgb(COLOR_TEXT_SECONDARY))
+                .hover(|s| s.bg(rgb(COLOR_BG_HOVER)).text_color(rgb(COLOR_TEXT_PRIMARY)))
+                .child(label)
+        }
+    }
+
+    fn progress_bar(&self, percent: f64, accent_color: u32) -> impl IntoElement {
+        let pct = percent.min(100.0).max(0.0) as f32;
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_XS))
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .justify_between()
+                    .child(div().text_size(px(TEXT_XS)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("{:.1}%", percent)))
+                    .child(div().text_size(px(TEXT_XS)).text_color(rgb(COLOR_TEXT_MUTED)).child("PROGRES"))
+            )
+            .child(
+                div()
+                    .h(px(6.0))
+                    .bg(rgb(COLOR_BG_DEEPEST))
+                    .rounded_full()
+                    .overflow_hidden()
+                    .child(
+                        div()
+                            .h_full()
+                            .w(px((pct / 100.0) * 100.0))
+                            .bg(linear_gradient(90.0,
+                                linear_color_stop(rgba(accent_color), 0.0),
+                                linear_color_stop(rgba(accent_color).alpha(0.7), 1.0)
+                            ))
+                            .rounded_full()
+                    )
+            )
+    }
+
+    fn info_row(&self, label: impl Into<String>, value: impl Into<String>) -> impl IntoElement {
+        let label = label.into();
+        let value = value.into();
+        div()
+            .flex()
+            .flex_row()
+            .items_center()
+            .justify_between()
+            .py(px(SPACE_SM))
+            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child(label))
+            .child(div().text_size(px(TEXT_SM)).font_weight(FontWeight::MEDIUM).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child(value))
+    }
+
+    fn divider(&self) -> impl IntoElement {
+        div()
+            .h(px(1.0))
+            .bg(rgb(COLOR_BORDER_SUBTLE))
+            .my(px(SPACE_SM))
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP RENDERERS
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    fn render_home_step(&self) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(SPACE_XS))
+                    .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("NØVA OS™ Builder"))
+                    .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Offline nástroj pro úpravu instalačních ISO operačního systému Windows 11 Pro x64. Your setup. Your experience."))
+                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Poznámka: samotná úprava ISO (WIM servicing, debloat) zatím není implementována — tato verze je funkční maketa s výběrem zdroje a základními tweaky."))
+            )
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_SM))
+                            .child(self.section_header("Kontrola hardwaru (HW check)", None::<String>))
+                            .child(self.divider())
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(px(SPACE_SM))
+                                    .children([
+                                        self.render_hw_row("CPU", &self.format_hw_cpu(), self.hw_cpu_ok()),
+                                        self.render_hw_row("RAM", &self.format_hw_ram(), self.hw_ram_ok()),
+                                        self.render_hw_row("Disk", &self.format_hw_disk(), self.hw_disk_ok()),
+                                        self.render_hw_row("TPM 2.0", &self.format_hw_tpm(), self.hw_tpm_ok()),
+                                        self.render_hw_row("Secure Boot", &self.format_hw_secure_boot(), self.hw_secure_boot_ok()),
+                                        self.render_hw_row("UEFI", &self.format_hw_uefi(), self.hw_uefi_ok()),
+                                    ])
+                            )
+                    )
+            )
+            .child(
+                self.glass_card(false)
+                    .p(px(SPACE_LG))
+                    .text_size(px(TEXT_SM))
+                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                    .whitespace_normal()
+                    .child(
+                        if self.hw_loading {
+                            "Spouštím HW check… (CPU, RAM, disk, TPM, Secure Boot, UEFI — asynchronně, obrazovka zůstane odpovědná).".to_string()
+                        } else if !self.hw_requested {
+                            "HW check dosud nebyl spuštěn. Spustí se při dalším zobrazení této obrazovky.".to_string()
+                        } else if let Some(note) = &self.hw.as_ref().and_then(|h| h.note.clone()) {
+                            format!("HW check: {}", note)
+                        } else {
+                            "HW check dokončen — hodnoty jsou z vašeho systému, ne statické údaje.".to_string()
+                        }
+                    )
+            )
+    }
+
+    fn format_hw_cpu(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_cpu()) }
+    fn format_hw_ram(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_ram()) }
+    fn format_hw_disk(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_disk()) }
+    fn format_hw_tpm(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_tpm()) }
+    fn format_hw_secure_boot(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_secure_boot()) }
+    fn format_hw_uefi(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_uefi()) }
+    fn hw_cpu_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.cpu_ok()) }
+    fn hw_ram_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.ram_ok()) }
+    fn hw_disk_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.disk_ok()) }
+    fn hw_tpm_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.tpm_ok()) }
+    fn hw_secure_boot_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.secure_boot_ok()) }
+    fn hw_uefi_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.uefi_ok()) }
+
+    fn render_hw_row(&self, label: impl Into<String>, value: impl Into<String>, ok: bool) -> impl IntoElement {
+        let label = label.into();
+        let value = value.into();
+        div()
+            .flex()
+            .flex_row()
+            .items_center()
+            .justify_between()
+            .px(px(SPACE_MD))
+            .py(px(SPACE_SM))
+            .bg(rgb(COLOR_BG_DEEP))
+            .rounded_md()
+            .border(px(1.0))
+            .border_color(rgb(COLOR_BORDER_SUBTLE))
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .items_center()
+                    .gap(px(SPACE_MD))
+                    .min_w_0()
+                    .child(
+                        // Status tečka
+                        div()
+                            .size(px(8.0))
+                            .rounded_full()
+                            .bg(if ok { rgb(COLOR_GLASS_GREEN) } else { rgb(COLOR_TEXT_MUTED) })
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .min_w_0()
+                            .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(label))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_nowrap().overflow_hidden().text_ellipsis().child(value)),
+                    ),
+            )
+    }
+
+    fn render_source_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+        let iso = self.iso.clone();
+        let catalog = self.catalog.clone();
+        let hash_verification = self.hash_verification.clone();
+        let language = self.language;
+        let download_lang = self.download_lang;
+        let downloading = self.iso_loading;
+
+        let download_progress = self.download_progress.clone();
+        let download_active = download_progress.as_ref().map_or(false, |p| !p.finished && !p.cancelled);
+        let download_finished = download_progress.as_ref().map_or(false, |p| p.finished);
+        let download_cancelled = download_progress.as_ref().map_or(false, |p| p.cancelled);
+        let download_error = download_progress.as_ref().and_then(|p| p.error.clone());
+
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(self.section_header("Výběr zdrojového Windows 11", Some("Vyber existující Windows 11 ISO soubor nebo stáhněte ho z oficiální infrastruktury Microsoftu. Aplikace provede read-only inspekci: identifikátor média a SHA-256 (běží asynchronně, UI zůstane odpovědná). Hash se porovná s aktuálním katalogem Microsoftu. Špatná hodnota u lokálního ISO neznamená automaticky poškozený soubor.")))
+
+            // Local ISO selection
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("Lokální ISO soubor", None::<String>))
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_row()
+                                    .gap(px(SPACE_MD))
+                                    .flex_wrap()
+                                    .child(
+                                        self.btn_primary("Vybrat ISO soubor…", false)
+                                            .id("pick-iso-btn")
+                                            .on_click(cx.listener(move |this, _, _, cx| { open_iso_dialog(this, cx); cx.notify(); }))
+                                    )
+                                    .child(
+                                        if let (Some(name), Some(size)) = (&iso.name, iso.size_bytes) {
+                                            div()
+                                                .flex()
+                                                .flex_row()
+                                                .items_center()
+                                                .gap(px(SPACE_MD))
+                                                .flex_1()
+                                                .min_w_0()
+                                                .px(px(SPACE_MD))
+                                                .py(px(SPACE_SM))
+                                                .bg(rgb_a(COLOR_GLASS_GREEN, 0.1))
+                                                .rounded_lg()
+                                                .border(px(1.0))
+                                                .border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5))
+                                                .text_color(rgb(COLOR_GLASS_GREEN))
+                                                .font_weight(FontWeight::BOLD)
+                                                .text_size(px(TEXT_BASE))
+                                                .child(format!("Vybrano: {} ({})", name, NovaBuilderApp::format_size(size)))
+                                                .into_any_element()
+                                        } else {
+                                            div().into_any_element()
+                                        }
+                                    ),
+                            )
+                    )
+            )
+
+            // Download from Microsoft — simplified: language choice only, ESD first, Fido fallback
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("Stáhnout oficiální build z Microsoftu", None::<String>))
+                            .child(
+                                div()
+                                    .text_size(px(TEXT_BASE))
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .whitespace_normal()
+                                    .child("Stáhneme Windows 11 Pro x64 v zvoleném jazyce. Zdroj je vždy oficiální Microsoft; hash zkontrolujeme automaticky. Soubor se uloží do složky Stažené soubory.")
+                                    .into_any_element()
+                            )
+                            // Language selector
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(px(SPACE_MD))
+                                    .child(self.section_header("Jazyk instalace", None::<String>))
+                                    .child(
+                                        div()
+                                            .flex()
+                                            .flex_row()
+                                            .gap(px(SPACE_SM))
+                                            .flex_wrap()
+                                            .children(
+                                                DownloadLanguage::all().iter().map(|lang| {
+                                                    let active = download_lang == *lang;
+                                                    let lang_code = lang.code();
+                                                    let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
+                                                    let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
+                                                    let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
+                                                    div()
+                                                        .px(px(SPACE_LG))
+                                                        .py(px(SPACE_MD))
+                                                        .bg(bg)
+                                                        .rounded_lg()
+                                                        .border(px(1.0))
+                                                        .border_color(border)
+                                                        .text_color(text)
+                                                        .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+                                                        .cursor_pointer()
+                                                        .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
+                                                        .id(format!("download-lang-{}", lang_code))
+                                                        .on_click(cx.listener(move |this, _, _, cx| {
+                                                            this.download_lang = *lang;
+                                                            this.download_blocked = false;
+                                                            this.download_blocked_reason = None;
+                                                            this.download_url = None;
+                                                            this.esd_selected_entry = None;
+                                                            cx.notify();
+                                                        }))
+                                                        .child(lang.label())
+                                                        .into_any_element()
+                                                }).collect::<Vec<_>>()
+                                            ),
+                                    ),
+                            )
+                            // Download state
+                            .child(
+                                if downloading {
+                                    div()
+                                        .flex()
+                                        .flex_col()
+                                        .gap(px(SPACE_MD))
+                                        .child(
+                                            div()
+                                                .flex()
+                                                .flex_row()
+                                                .items_center()
+                                                .justify_between()
+                                                .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("Stahování: {:.1}%", download_progress.as_ref().map_or(0.0, |p| p.percent))))
+                                                .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).child(format!("{} / {} B", download_progress.as_ref().map_or(0, |p| p.downloaded_bytes), download_progress.as_ref().and_then(|p| p.total_bytes).unwrap_or(0))))
+                                        )
+                                        .child(self.progress_bar(download_progress.as_ref().map_or(0.0, |p| p.percent), GRADIENT_COSMIC_START))
+                                        .child(
+                                            self.btn_secondary("Zrušit stažení", false)
+                                                .id("cancel-download-btn")
+                                                .on_click(cx.listener(|this, _, _, cx| {
+                                                    if let Some(tx) = this.download_cancel_tx.take() {
+                                                        let _ = tx.send(());
+                                                    }
+                                                    cx.notify();
+                                                }))
+                                        )
+                                        .into_any_element()
+                                } else if download_finished {
+                                    if let Some(progress) = download_progress.clone() {
+                                        div()
+                                            .flex()
+                                            .flex_col()
+                                            .gap(px(SPACE_MD))
+                                            .child(
+                                                div()
+                                                    .flex()
+                                                    .flex_row()
+                                                    .items_center()
+                                                    .gap(px(SPACE_MD))
+                                                    .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("✅ Stažení dokončeno"))
+                                                    .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Uloženo: {}", progress.file_path.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| "—".to_string())))),
+                                            )
+                                            .child(self.progress_bar(100.0, GRADIENT_GREEN_START))
+                                            .child(
+                                                self.btn_primary("Ověřit hash a vybrat jako zdroj", false)
+                                                    .id("verify-hash-btn")
+                                                    .on_click(cx.listener(move |this, _, _, cx| {
+                                                        if let Some(path) = &progress.file_path {
+                                                            this.iso_loading = true;
+                                                            this.operation = OperationState::running();
+                                                            this.download_state = DownloadState::Downloaded;
+                                                            let (tx, rx) = std_mpsc::channel();
+                                                            this.sha_receiver = Some(rx);
+                                                            let path_clone = path.clone();
+                                                            thread::spawn(move || {
+                                                                let inspection = compute_inspection(&path_clone);
+                                                                let _ = tx.send(inspection);
+                                                            });
+                                                        }
+                                                        cx.notify();
+                                                    }))
+                                            )
+                                            .into_any_element()
+                                    } else {
+                                        div().into_any_element()
+                                    }
+                                } else if download_cancelled {
+                                    div()
+                                        .p(px(SPACE_LG))
+                                        .bg(rgb_a(COLOR_GLASS_VIOLET, 0.1))
+                                        .rounded_lg()
+                                        .border(px(1.0))
+                                        .border_color(rgb_a(COLOR_BORDER_ACCENT, 0.5))
+                                        .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                        .whitespace_normal()
+                                        .child("Stažení bylo zrušeno uživatelem.")
+                                        .into_any_element()
+                                } else if let Some(err) = &download_error {
+                                    div()
+                                        .p(px(SPACE_LG))
+                                        .bg(rgb_a(COLOR_GLASS_RED, 0.1))
+                                        .rounded_lg()
+                                        .border(px(1.0))
+                                        .border_color(rgb_a(COLOR_BORDER_ERROR, 0.5))
+                                        .text_color(rgb(COLOR_GLASS_RED))
+                                        .whitespace_normal()
+                                        .child(format!("Chyba stažení: {}", err))
+                                        .into_any_element()
+                                } else if self.download_blocked {
+                                    div()
+                                        .flex()
+                                        .flex_col()
+                                        .gap(px(SPACE_MD))
+                                        .child(
+                                            div()
+                                                .p(px(SPACE_LG))
+                                                .bg(rgb_a(COLOR_GLASS_VIOLET, 0.1))
+                                                .rounded_lg()
+                                                .border(px(1.0))
+                                                .border_color(rgb_a(COLOR_BORDER_ACCENT, 0.5))
+                                                .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                                .whitespace_normal()
+                                                .child(format!("Microsoft blokuje automatizované stažení: {}", self.download_blocked_reason.clone().unwrap_or_else(|| "Nelze získat odkaz ke stažení.".to_string())))
+                                        )
+                                        .child(
+                                            self.btn_secondary("Otevřít oficiální stránku Microsoftu", false)
+                                                .id("open-ms-page-btn")
+                                                .on_click(cx.listener(|_this, _, _, cx| {
+                                                    #[cfg(windows)]
+                                                    {
+                                                        let mut cmd = std::process::Command::new("cmd");
+                                                        cmd.args(["/C", "start", "https://www.microsoft.com/software-download/windows11"]);
+                                                        cmd.creation_flags(CREATE_NO_WINDOW);
+                                                        let _ = cmd.spawn();
+                                                    }
+                                                    #[cfg(not(windows))]
+                                                    {
+                                                        let _ = std::process::Command::new("cmd").args(["/C", "start", "https://www.microsoft.com/software-download/windows11"]).spawn();
+                                                    }
+                                                    cx.notify();
+                                                }))
+                                        )
+                                        .child(
+                                            self.btn_primary("Zkusit znovu", false)
+                                                .id("retry-download-btn")
+                                                .on_click(cx.listener(|this, _, _, cx| {
+                                                    this.download_blocked = false;
+                                                    this.download_blocked_reason = None;
+                                                    this.start_download_esd(cx);
+                                                    cx.notify();
+                                                }))
+                                        )
+                                        .into_any_element()
+                                } else {
+                                    self.btn_primary("Stáhnout Windows 11 z Microsoftu", false)
+                                        .id("start-download-btn")
+                                        .on_click(cx.listener(|this, _, _, cx| {
+                                            this.start_download_esd(cx);
+                                            cx.notify();
+                                        }))
+                                        .into_any_element()
+                                }
+                            ),
+                    )
+            )
+
+            // Selected ISO display / inspection (shared for local and downloaded)
+            .child(
+                if downloading {
+                    self.glass_card(false)
+                        .p(px(SPACE_LG))
+                        .text_color(rgb(COLOR_TEXT_SECONDARY))
+                        .whitespace_normal()
+                        .child("⟳ Stažení probíhá na pozadí.")
+                        .into_any_element()
+                } else if let Some(err) = &iso.error {
+                    self.glass_card_accent(COLOR_BORDER_ACCENT)
+                        .p(px(SPACE_LG))
+                        .text_color(rgb(COLOR_TEXT_PRIMARY))
+                        .whitespace_normal()
+                        .child(format!("Chyba: {}", err))
+                        .into_any_element()
+                } else if let (Some(name), Some(size)) = (&iso.name, iso.size_bytes) {
+                    let insp = iso.inspection.as_ref();
+                    let lang_label = language.label();
+                    let hv_panel: Option<AnyElement> = hash_verification.as_ref().map(|hv| {
+                        let (status_text, color, bg, border) = match hv.status {
+                            HashStatus::Verified => ("OVĚŘENO proti aktuálnímu katalogu", rgb(COLOR_GLASS_GREEN), rgb_a(COLOR_GLASS_GREEN, 0.1), rgb_a(COLOR_BORDER_SUCCESS, 0.5)),
+                            HashStatus::NotVerified if hv.downloaded => ("NESHODA — chyba integrity stažení, pokračovat nelze", rgb(COLOR_GLASS_RED), rgb_a(COLOR_GLASS_RED, 0.1), rgb_a(COLOR_BORDER_ERROR, 0.5)),
+                            HashStatus::NotVerified => ("NEOVĚŘENO proti aktuálnímu katalogu", rgb(COLOR_GLASS_VIOLET), rgb_a(COLOR_GLASS_VIOLET, 0.1), rgb_a(COLOR_BORDER_ACCENT, 0.5)),
+                            HashStatus::OutdatedCatalog => ("Katalog je zastaralý", rgb(COLOR_GLASS_AMBER), rgb_a(COLOR_GLASS_AMBER, 0.1), rgb_a(COLOR_BORDER_WARNING, 0.5)),
+                        };
+                        div()
+                            .p(px(SPACE_MD))
+                            .bg(bg)
+                            .rounded_lg()
+                            .border(px(1.0))
+                            .border_color(border)
+                            .text_size(px(TEXT_SM))
+                            .text_color(color)
+                            .whitespace_normal()
+                            .child(format!(
+                                "Hash: {} — {} (katalog: {}, jazyk: {}, datum: {}, stáří: {:.1} h.)",
+                                status_text,
+                                hv.sha256.clone().unwrap_or_default(),
+                                hv.catalog_hash.clone().unwrap_or_else(|| "—".to_string()),
+                                lang_label,
+                                hv.catalog_date,
+                                hv.catalog_age_hours
+                            ))
+                            .into_any_element()
+                    });
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(SPACE_MD))
+                        .children([
+                            self.glass_card_accent(COLOR_BORDER_SUCCESS)
+                                .p(px(SPACE_LG))
+                                .child(
+                                    div()
+                                        .flex()
+                                        .flex_col()
+                                        .gap(px(SPACE_SM))
+                                        .child(div().font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child(format!("✅ ISO: {}", name)))
+                                        .child(self.info_row("Velikost", &NovaBuilderApp::format_size(size)))
+                                        .child(self.info_row("Cesta", &iso.path.as_ref().map(|p| p.display().to_string()).unwrap_or_default()))
+                                        .child(self.info_row("SHA-256", &insp.and_then(|i| i.sha256.clone()).unwrap_or_else(|| "—".to_string())))
+                                        .child(
+                                            div()
+                                                .text_size(px(TEXT_SM))
+                                                .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                                .whitespace_normal()
+                                                .child(if insp.map_or(false, |i| i.is_windows_media) {
+                                                    "Detekováno: vypadá jako Windows instalační médium (ISO9660)."
+                                                } else {
+                                                    "Detekováno: Windows médium nebylo potvrzeno (viz upozornění níže)."
+                                                }),
+                                        )
+                                        .child(
+                                            div()
+                                                .text_size(px(TEXT_SM))
+                                                .text_color(rgb(COLOR_TEXT_MUTED))
+                                                .whitespace_normal()
+                                                .child(insp.and_then(|i| i.content_note.clone()).unwrap_or_else(|| "Soubory setup.exe / boot.wim / install.wim/esd nebyly zjištěny (parser nestačí nebo médium je neznámé).".to_string())),
+                                        )
+                                        .child(
+                                            self.btn_primary("Spustit DISM inspekci (Get-WimInfo)", false)
+                                                .id("dism-inspect-iso-btn")
+                                                .on_click(cx.listener(|this, _, _, cx| {
+                                                    if let Some(path) = &this.iso.path {
+                                                        this.dism_inspection_loading = true;
+                                                        let path = path.clone();
+                                                        let (tx, rx) = std_mpsc::channel();
+                                                        this.dism_receiver = Some(rx);
+                                                        thread::spawn(move || {
+                                                            let result = inspect_iso_install_wim(&path);
+                                                            let _ = tx.send(result);
+                                                        });
+                                                    }
+                                                    cx.notify();
+                                                }))
+                                        )
+                                )
+                                .into_any_element(),
+                            hv_panel.unwrap_or_else(|| div().into_any_element()),
+                        ])
+                        .into_any_element()
+                } else {
+                    self.glass_card(false)
+                        .p(px(SPACE_LG))
+                        .text_color(rgb(COLOR_TEXT_MUTED))
+                        .child("Žádné ISO není vybráno.")
+                        .into_any_element()
+                },
+            )
+
+            // DISM Inspection Results
+            .child(
+                if self.dism_inspection_loading {
+                    self.glass_card_accent(COLOR_BORDER_ACCENT)
+                        .p(px(SPACE_LG))
+                        .text_color(rgb(COLOR_TEXT_PRIMARY))
+                        .whitespace_normal()
+                        .child("⟳ Spouštím DISM inspekci (Get-WimInfo)…")
+                        .into_any_element()
+                } else if let Some(result) = &self.dism_esd_result {
+                    self.glass_card_accent(if result.error.is_some() { COLOR_BORDER_ERROR } else { COLOR_BORDER_SUCCESS })
+                        .p(px(SPACE_LG))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(SPACE_MD))
+                                .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("DISM Inspekce: Stažený soubor"))
+                                .children(Self::render_dism_inspection_result_static(result))
+                        )
+                        .into_any_element()
+                } else if let Some(result) = &self.dism_iso_result {
+                    self.glass_card_accent(if result.error.is_some() { COLOR_BORDER_ERROR } else { COLOR_BORDER_SUCCESS })
+                        .p(px(SPACE_LG))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(SPACE_MD))
+                                .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("DISM Inspekce: Lokální ISO (install.wim/esd)"))
+                                .children(Self::render_dism_inspection_result_static(result))
+                        )
+                        .into_any_element()
+                } else {
+                    div().into_any_element()
+                }
+            )
+    }
+
+    fn render_tweaks_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(self.section_header("Windows Configuration — Základní tweaky", Some("Základní offline úpravy pro Windows 11 Pro x64. Každá položka má popisek účinku, výchozí stav a fázi aplikace. Compatibility bypass je samostatná opt-in kategorie. Samotná aplikace do ISO zatím není implementována — toto je plán do manifestu.")))
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(SPACE_MD))
+                    .children(
+                        TweakCategory::all().iter().map(|cat| {
+                            let is_sel = self.tweak_selection.is_enabled(*cat);
+                            let cat_key = *cat;
+                            let bg = if is_sel { rgb_a(COLOR_GLASS_GREEN, 0.1) } else { rgb(COLOR_BG_ELEVATED) };
+                            let border = if is_sel { rgb_a(COLOR_BORDER_SUCCESS, 0.5) } else { rgb(COLOR_BORDER_DEFAULT) };
+                            let cat_label = cat_label_str(*cat);
+                            let cat_id = format!("tweak-{}", cat_label);
+                            self.glass_card(false)
+                                .bg(bg)
+                                .border_color(border)
+                                .p(px(SPACE_LG))
+                                .cursor_pointer()
+                                .hover(|s| s.bg(rgb(COLOR_BG_HOVER)))
+                                .id(cat_id)
+                                .on_click(cx.listener(move |this, _, _, cx| {
+                                    this.tweak_selection.set_enabled(cat_key, !is_sel);
+                                    cx.notify();
+                                }))
+                                .child(
+                                    div()
+                                        .flex()
+                                        .flex_row()
+                                        .items_center()
+                                        .justify_between()
+                                        .min_w_0()
+                                        .child(
+                                            div()
+                                                .flex()
+                                                .flex_col()
+                                                .gap(px(SPACE_XS))
+                                                .min_w_0()
+                                                .flex_1()
+                                                .child(
+                                                    div()
+                                                        .text_size(px(TEXT_BASE))
+                                                        .font_weight(FontWeight::BOLD)
+                                                        .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                                        .whitespace_normal()
+                                                        .child(cat_label),
+                                                )
+                                                .child(
+                                                    div()
+                                                        .text_size(px(TEXT_SM))
+                                                        .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                                        .whitespace_normal()
+                                                        .child(cat.description()),
+                                                ),
+                                        )
+                                        .child(
+                                            div()
+                                                .flex()
+                                                .flex_row()
+                                                .items_center()
+                                                .gap(px(SPACE_MD))
+                                                .child(
+                                                    self.badge(cat.implementation_status(), if cat.is_implemented() { BadgeVariant::Success } else { BadgeVariant::Violet })
+                                                )
+                                                .child(
+                                                    div()
+                                                        .px(px(SPACE_MD))
+                                                        .py(px(SPACE_XS))
+                                                        .bg(if is_sel { rgb_a(COLOR_GLASS_GREEN, 0.15) } else { rgb(COLOR_BG_HOVER) })
+                                                        .rounded_full()
+                                                        .border(px(1.0))
+                                                        .border_color(if is_sel { rgb_a(COLOR_BORDER_SUCCESS, 0.5) } else { rgb(COLOR_BORDER_DEFAULT) })
+                                                        .text_size(px(TEXT_XS))
+                                                        .font_weight(FontWeight::BOLD)
+                                                        .text_color(if is_sel { rgb(COLOR_GLASS_GREEN) } else { rgb(COLOR_TEXT_SECONDARY) })
+                                                        .child(if is_sel { "Zapnuto" } else { "Vypnuto" }),
+                                                ),
+                                        ),
+                                )
+                                .into_any_element()
+                        }).collect::<Vec<_>>()
+                    ),
+            )
+            .child(
+                self.glass_card_accent(COLOR_BORDER_ACCENT)
+                    .p(px(SPACE_LG))
+                    .text_size(px(TEXT_SM))
+                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                    .whitespace_normal()
+                    .child("Upozornění: tyto tweaky se zatím neaplikují do ISO — tato verze je maketa. Vybrat do manifestu a zobrazit Unattend náhled lze na kroku Sestavení média.")
+            )
+    }
+
+    fn render_build_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+        let iso = &self.iso;
+        let enabled_cats = self.tweak_selection.enabled_list();
+        let tweaks_display = if enabled_cats.is_empty() { "Žádné".to_string() } else { enabled_cats.iter().map(|c| cat_label_str(*c)).collect::<Vec<_>>().join(", ") };
+
+        let hash_status_str = self.hash_verification.as_ref().map(|hv| match hv.status {
+            HashStatus::Verified => "Verified",
+            HashStatus::NotVerified if hv.downloaded => "NotVerifiedDownloaded",
+            HashStatus::NotVerified => "NotVerified",
+            HashStatus::OutdatedCatalog => "OutdatedCatalog",
+        });
+        let tweak_map: std::collections::HashMap<TweakCategory, bool> = TweakCategory::all().iter().map(|c| (*c, self.tweak_selection.is_enabled(*c))).collect();
+        let plan = PipelinePlan::generate(
+            iso.is_valid(),
+            iso.inspection.as_ref().map(|i| i.is_windows_media).unwrap_or(false),
+            hash_status_str,
+            &tweak_map,
+        );
+
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(self.section_header("Pipeline Planner — Dry-Run (§11, §12)", Some("Plánování image processing pipeline bez DISM/mount/úprav. Blokace a varování podle předpokladů (ISO, hash, tweaky).")))
+
+            // Overall status banner
+            .child(
+                if plan.blocked {
+                    self.glass_card_accent(COLOR_BORDER_ERROR)
+                        .p(px(SPACE_LG))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(SPACE_MD))
+                                .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_RED)).child("🚫 PLÁN ZABLOKOVÁN — Nelze pokračovat v sestavení"))
+                                .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(
+                                    plan.blocking_reasons.iter().map(|r| format!("• {}", r)).collect::<Vec<_>>().join("\n")
+                                ))
+                        )
+                        .into_any_element()
+                } else {
+                    self.glass_card_accent(COLOR_BORDER_SUCCESS)
+                        .p(px(SPACE_LG))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(SPACE_MD))
+                                .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("✅ Plán připraven — všechny blokující podmínky splněny"))
+                                .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(
+                                    if plan.warnings.is_empty() {
+                                        "Žádná varování.".to_string()
+                                    } else {
+                                        format!("Varování: {}", plan.warnings.join("; "))
+                                    }
+                                ))
+                        )
+                        .into_any_element()
+                }
+            )
+
+            // Source ISO info
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("Zdroj ISO", None::<String>))
+                            .child(self.info_row("Název", &iso.name.clone().unwrap_or_else(|| "—".to_string())))
+                            .child(self.info_row("Velikost", &iso.size_bytes.map(NovaBuilderApp::format_size).unwrap_or_else(|| "—".to_string())))
+                            .child(self.info_row("Cesta", &iso.path.as_ref().map(|p| p.display().to_string()).unwrap_or_default())),
+                    )
+            )
+
+            // ISO inspection
+            .child(
+                self.glass_card_accent(COLOR_BORDER_ACCENT)
+                    .p(px(SPACE_LG))
+                    .text_size(px(TEXT_BASE))
+                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                    .whitespace_normal()
+                    .child(match &iso.inspection {
+                        Some(insp) => format!("Inspekce ISO (read-only): SHA-256 {} — {} Edice a architektura nebyly vymyšleny; WIM/setup soubory nejsou bez mountu spolehlivě detekovatelné.", insp.sha256.clone().unwrap_or_else(|| "—".to_string()), if insp.is_windows_media { "vypadá jako Windows instalační médium." } else { "Windows médium nebylo potvrzeno — zkontrolujte soubor nebo zvolte platné Windows ISO." }),
+                        None => "Inspekce ISO nebyla provedena.".to_string(),
+                    })
+            )
+
+            // Hash verification
+            .child(
+                if let Some(hv) = &self.hash_verification {
+                    let (bg, border, title_color, title) = match hv.status {
+                        HashStatus::Verified => (rgb_a(COLOR_GLASS_GREEN, 0.1), rgb_a(COLOR_BORDER_SUCCESS, 0.5), rgb(COLOR_GLASS_GREEN), "Ověřeno proti aktuálnímu katalogu"),
+                        HashStatus::NotVerified if hv.downloaded => (rgb_a(COLOR_GLASS_RED, 0.1), rgb_a(COLOR_BORDER_ERROR, 0.5), rgb(COLOR_GLASS_RED), "Neshoda s oficiálním hashem — chyba integrity stažení, pokračovat nelze"),
+                        HashStatus::NotVerified => (rgb_a(COLOR_GLASS_VIOLET, 0.1), rgb_a(COLOR_BORDER_ACCENT, 0.5), rgb(COLOR_GLASS_VIOLET), "Neověřeno proti aktuálnímu katalogu"),
+                        HashStatus::OutdatedCatalog => (rgb_a(COLOR_GLASS_AMBER, 0.1), rgb_a(COLOR_BORDER_WARNING, 0.5), rgb(COLOR_GLASS_AMBER), "Katalog je zastaralý — výsledek může neodpovídat novému ISO"),
+                    };
+                    self.glass_card(false)
+                        .bg(bg)
+                        .border_color(border)
+                        .p(px(SPACE_LG))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(SPACE_SM))
+                                .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(title_color).child(title))
+                                .child(self.info_row("SHA-256 souboru", &hv.sha256.clone().unwrap_or_else(|| "—".to_string())))
+                                .child(self.info_row("SHA-256 katalogu", &hv.catalog_hash.clone().unwrap_or_else(|| "—".to_string())))
+                                .child(self.info_row("Jazyk / Datum / Stáří", &format!("{} | {} | {:.1} h.", hv.language.label(), hv.catalog_date, hv.catalog_age_hours)))
+                                .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child(hv.message.clone().unwrap_or_default())),
+                        )
+                        .into_any_element()
+                } else {
+                    self.glass_card(false)
+                        .p(px(SPACE_LG))
+                        .text_size(px(TEXT_BASE))
+                        .text_color(rgb(COLOR_TEXT_SECONDARY))
+                        .whitespace_normal()
+                        .child("SHA-256 ještě nebyl porovnán s katalogem. Zvolte ISO na kroku Zdroj Windows.")
+                        .into_any_element()
+                }
+            )
+
+            // Tweaks summary
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("Vybrané tweaky", None::<String>))
+                            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(tweaks_display)),
+                    )
+            )
+
+            // Pipeline steps
+            .child(
+                self.glass_card_accent(COLOR_BORDER_ACCENT)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_LG))
+                            .child(self.section_header("Kroky Image Processing Pipeline", Some("Pořadí podle §11: Debloat → Unattend/OOBE → Offline Windows Config → Branding → Compatibility Tweaks → Edition Reduction")))
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(px(SPACE_MD))
+                                    .children(
+                                        plan.steps.iter().enumerate().map(|(i, step)| {
+                                            let (status_icon, bg_color, border_color, risk_color) = match step.status {
+                                                StepStatus::Blocked => ("🚫", rgb_a(COLOR_GLASS_RED, 0.1), rgb_a(COLOR_BORDER_ERROR, 0.5), rgb(COLOR_GLASS_RED)),
+                                                StepStatus::Skipped => ("⏭️", rgb_a(COLOR_GLASS_VIOLET, 0.1), rgb_a(COLOR_BORDER_ACCENT, 0.5), rgb(COLOR_GLASS_VIOLET)),
+                                                StepStatus::NotImplemented => ("📝", rgb_a(COLOR_GLASS_AMBER, 0.1), rgb_a(COLOR_BORDER_WARNING, 0.5), rgb(COLOR_GLASS_AMBER)),
+                                                StepStatus::Implemented => ("✅", rgb_a(COLOR_GLASS_GREEN, 0.1), rgb_a(COLOR_BORDER_SUCCESS, 0.5), rgb(COLOR_GLASS_GREEN)),
+                                                StepStatus::Warning => ("⚠️", rgb_a(COLOR_GLASS_AMBER, 0.1), rgb_a(COLOR_BORDER_WARNING, 0.5), rgb(COLOR_GLASS_AMBER)),
+                                                StepStatus::Planned => ("📋", rgb(COLOR_BG_ELEVATED), rgb(COLOR_BORDER_DEFAULT), rgb(COLOR_TEXT_SECONDARY)),
+                                            };
+                                            let risk_hex = match step.risk {
+                                                crate::pipeline::StepRisk::Critical => COLOR_GLASS_RED,
+                                                crate::pipeline::StepRisk::High => 0xDD6B20,
+                                                crate::pipeline::StepRisk::Medium => COLOR_GLASS_AMBER,
+                                                crate::pipeline::StepRisk::Low => COLOR_GLASS_GREEN,
+                                                crate::pipeline::StepRisk::None => COLOR_TEXT_SECONDARY,
+                                            };
+                                            let impl_badge = if step.implemented { "IMPLEMENTED" } else { "PLANNED/NOT IMPLEMENTED" };
+                                            div()
+                                                .p(px(SPACE_MD))
+                                                .bg(bg_color)
+                                                .rounded_lg()
+                                                .border(px(1.0))
+                                                .border_color(border_color)
+                                                .child(
+                                                    div()
+                                                        .flex()
+                                                        .flex_col()
+                                                        .gap(px(SPACE_SM))
+                                                        .child(
+                                                            div()
+                                                                .flex()
+                                                                .flex_row()
+                                                                .items_center()
+                                                                .gap(px(SPACE_MD))
+                                                                .flex_wrap()
+                                                                .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("{}. {} {}", i + 1, status_icon, step.name)))
+                                                                .child(self.badge(&format!("Risk: {:?}", step.risk), BadgeVariant::Neutral))
+                                                                .child(self.badge(impl_badge, BadgeVariant::Neutral)),
+                                                        )
+                                                        .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(step.description.clone()))
+                                                        .child(div().text_size(px(TEXT_XS)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child(format!("Prerequisites: {}", step.prerequisites.join("; "))))
+                                                        .child(div().text_size(px(TEXT_XS)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child(format!("Action: {}", step.what_it_does)))
+                                                        .child(
+                                                            if let Some(reason) = &step.blocked_reason {
+                                                                div().p(px(SPACE_SM)).bg(rgb_a(COLOR_GLASS_RED, 0.1)).rounded_md().border(px(1.0)).border_color(rgb_a(COLOR_BORDER_ERROR, 0.5)).text_size(px(TEXT_XS)).text_color(rgb(COLOR_GLASS_RED)).child(format!("Blokováno: {}", reason)).into_any_element()
+                                                            } else if let Some(reason) = &step.warning_reason {
+                                                                div().p(px(SPACE_SM)).bg(rgb_a(COLOR_GLASS_AMBER, 0.1)).rounded_md().border(px(1.0)).border_color(rgb_a(COLOR_BORDER_WARNING, 0.5)).text_size(px(TEXT_XS)).text_color(rgb(COLOR_GLASS_AMBER)).child(format!("Varování: {}", reason)).into_any_element()
+                                                            } else {
+                                                                div().into_any_element()
+                                                            }
+                                                        ),
+                                                )
+                                                .into_any_element()
+                                        }).collect::<Vec<_>>()
+                                    ),
+                            ),
+                    )
+            )
+
+            // Unattend preview
+            .child(
+                self.glass_card_accent(COLOR_BORDER_ACCENT)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.section_header("Unattend náhled (Autounattend.xml)", Some("Podle §4.2: pouze telemetry setup setting, žádné předvyplnění jazyka/regionu/klávesnice/timezone, žádný bypass OOBE.")))
+                            .child(
+                                div()
+                                    .p(px(SPACE_MD))
+                                    .bg(rgb_a(COLOR_BG_DEEPEST, 0.8))
+                                    .rounded_lg()
+                                    .border(px(1.0))
+                                    .border_color(rgb(COLOR_BORDER_SUBTLE))
+                                    .font_family("Consolas")
+                                    .text_size(px(TEXT_XS))
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .whitespace_normal()
+                                    .max_h(px(300.0))
+                                                                        .child(generate_autounattend_xml(&self.tweak_selection)),
+                            ),
+                    )
+            )
+
+            // Warning
+            .child(
+                self.glass_card_accent(COLOR_BORDER_ACCENT)
+                    .p(px(SPACE_LG))
+                    .text_size(px(TEXT_BASE))
+                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                    .whitespace_normal()
+                    .child("Upozornění: samotná úprava ISO (WIM servicing, debloat, balení) zatím není implementována. Tato verze zobrazuje pouze připravený plán. Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE. Neslibuje hotový debloat ani vytvoření ISO.")
+            )
+
+            // Action buttons
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .gap(px(SPACE_MD))
+                    .flex_wrap()
+                    .child(
+                        if plan.blocked {
+                            self.btn_secondary("Uložit log (blokováno)", true).into_any_element()
+                        } else {
+                            self.btn_primary("Uložit dry-run log do manifestu", false)
+                                .id("show-plan-btn")
+                                .on_click(cx.listener(move |this, _, _, cx| {
+                                    let name = this.iso.name.clone().unwrap_or_else(|| "—".to_string());
+                                    let size = NovaBuilderApp::format_size(this.iso.size_bytes.unwrap_or(0));
+                                    let enabled = this.tweak_selection.enabled_list();
+                                    let tweaks = if enabled.is_empty() { "žádné".to_string() } else { enabled.iter().map(|c| cat_label_str(*c)).collect::<Vec<_>>().join(", ") };
+                                    let hash_status = if this.hash_verification.as_ref().map(|hv| hv.status == HashStatus::Verified).unwrap_or(false) { "OVĚŘEN" } else { "NEOVĚŘEN/VAROVÁNÍ" };
+                                    let plan_blocked = this.iso.path.is_some() && this.iso.error.is_none() && this.iso.inspection.as_ref().map(|i| i.is_windows_media).unwrap_or(false) && this.hash_verification.as_ref().map(|hv| hv.status == HashStatus::Verified).unwrap_or(false);
+                                    let log = format!("=== DRY-RUN LOG ===\nISO: {} ({})\nSHA-256: {}\nZákladní tweaky: {}\nBlokace: {}\nUpozornění: Tato verze je maketa, skutečná úprava ISO nebyla implementována.", name, size, hash_status, tweaks, if plan_blocked { "ANO" } else { "NE" });
+                                    this.plan_message = Some(log);
+                                    cx.notify();
+                                }))
+                                .into_any_element()
+                        }
+                    )
+                    .child(
+                        if let Some(msg) = &self.plan_message {
+                            div()
+                                .flex()
+                                .flex_col()
+                                .flex_1()
+                                .min_w_0()
+                                .p(px(SPACE_LG))
+                                .bg(rgb_a(COLOR_GLASS_GREEN, 0.1))
+                                .rounded_lg()
+                                .border(px(1.0))
+                                .border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5))
+                                .text_color(rgb(COLOR_GLASS_GREEN))
+                                .max_h(px(300.0))
+                                .font_family("Consolas")
+                                .text_size(px(TEXT_XS))
+                                .whitespace_normal()
+                                                                .child(msg.clone())
+                                .into_any_element()
+                        } else {
+                            div().into_any_element()
+                        }
+                    ),
+            )
+    }
+
+    fn render_completion_step(&self) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .justify_center()
+            .items_center()
+            .size_full()
+            .gap(px(SPACE_LG))
+            .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("Plán připraven — úprava ISO zatím není implementována"))
+            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().text_center().child("Tato verze Builderu je maketa: vybrané ISO a základní tweaky jsou zatím jen plán, žádný výstupní soubor nevznikl."))
+            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().text_center().child("Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE."))
+    }
+
+    fn render_settings_step(&self) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(self.section_header("Nastavení", None::<String>))
+            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Zatím zde nejsou skutečné volby. Plánované nastavení Builderu podle dokumentace:"))
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(self.info_row("Jazyk rozhraní", "cs-CZ, sk-SK, en-US — neimplementováno"))
+                            .child(self.info_row("Zdrojové ISO", "Místní soubor / oficiální Microsoft download — neimplementováno"))
+                            .child(self.info_row("Pracovní složka a historie buildů", "Neimplementováno")),
+                    )
+            )
+            .child(
+                self.glass_card_accent(COLOR_BORDER_ACCENT)
+                    .p(px(SPACE_LG))
+                    .text_size(px(TEXT_SM))
+                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                    .whitespace_normal()
+                    .child("Tato verze je funkční maketa: žádné z nastavení se neukládá ani neaplikuje.")
+            )
+    }
+
+    fn render_about_step(&self) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(self.section_header("O NØVA OS™", Some("Your setup. Your experience.")))
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_MD))
+                            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child("NØVA OS™ Builder připravuje instalační médium Windows 11 Pro x64. ISO je univerzální — nepoužívá profily."))
+                            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Builder aplikuje základní univerzální tweaky v ISO vrstvě. Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE."))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child("Rust + GPUI. Verze 0.1.0.")),
+                    )
+            )
+    }
+
+    fn start_download_esd(&mut self, cx: &mut Context<Self>) {
+        self.download_blocked = false;
+        self.download_blocked_reason = None;
+        self.download_url = None;
+        self.download_progress = Some(DownloadProgress {
+            downloaded_bytes: 0,
+            total_bytes: None,
+            speed_bytes_per_sec: 0.0,
+            percent: 0.0,
+            cancelled: false,
+            error: None,
+            finished: false,
+            file_path: None,
+        });
+
+        let (progress_tx, progress_rx) = tokio_mpsc::channel(100);
+        let (cancel_tx, cancel_rx) = tokio_mpsc::channel(1);
+
+        self.download_progress_rx = Some(progress_rx);
+        self.download_cancel_tx = Some(cancel_tx);
+
+        let lang = self.download_lang;
+        let client = reqwest::Client::builder()
+            .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
+            .timeout(std::time::Duration::from_secs(30))
+            .build()
+            .expect("HTTP client");
+
+        cx.spawn(async move |this, cx| {
+            // 1. První pokus: ESD katalog z Microsoftu
+            let esd_result = (async {
+                let catalog = download::fetch_esd_catalog(&client).await?;
+                let entry = download::find_esd_entry(&catalog, lang).map_err(|e| {
+                    DownloadError::NoMatchingEntry(format!("ESD položka nenalezena: {}", e))
+                })?;
+                Ok::<(download::EsdCatalogEntry, String), DownloadError>((entry.clone(), entry.esd_url.clone()))
+            }).await;
+
+            match esd_result {
+                Ok((entry, _url)) => {
+                    this.update(cx, |this, _cx| {
+                        this.esd_selected_entry = Some(entry.clone());
+                        this.download_url = Some(entry.esd_url.clone());
+                    });
+
+                    let download_result = download::download_esd(client, &entry, progress_tx, cancel_rx).await;
+                    match download_result {
+                        Ok(_path) => {}
+                        Err(e) => {
+                            this.update(cx, |this, _cx| {
+                                this.download_progress = Some(DownloadProgress {
+                                    downloaded_bytes: 0, total_bytes: None, speed_bytes_per_sec: 0.0,
+                                    percent: 0.0, cancelled: matches!(e, download::DownloadError::Cancelled),
+                                    error: Some(e.to_string()), finished: false, file_path: None,
+                                });
+                                if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                    this.download_blocked = true;
+                                    this.download_blocked_reason = Some(e.to_string());
+                                }
+                            });
+                        }
+                    }
+                }
+                Err(e) => {
+                    // 2. Fido fallback: skutečný Fido.ps1 (pbatard/Fido, GPL-3.0), skrytě
+                    let script_path = "assets/Fido.ps1";
+                    let fb_result = tokio::task::spawn_blocking(move || {
+                        fido::run_fido(script_path, lang.microsoft_code())
+                    }).await.unwrap_or_else(|e| Err(format!("spawn_blocking selhal: {}", e)));
+                    match fb_result {
+                        Ok(url) => {
+                            this.update(cx, |this, _cx| {
+                                this.download_url = Some(url.clone());
+                            });
+                            let info = download::IsoDownloadInfo {
+                                url,
+                                filename: format!("Windows11_{}.iso", lang.microsoft_code()),
+                                language: lang,
+                            };
+                            let download_result = download::download_iso(client, info, progress_tx, cancel_rx).await;
+                            match download_result {
+                                Ok(_path) => {}
+                                Err(e) => {
+                                    this.update(cx, |this, _cx| {
+                                        this.download_progress = Some(DownloadProgress {
+                                            downloaded_bytes: 0, total_bytes: None, speed_bytes_per_sec: 0.0,
+                                            percent: 0.0, cancelled: matches!(e, download::DownloadError::Cancelled),
+                                            error: Some(e.to_string()), finished: false, file_path: None,
+                                        });
+                                        if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                            this.download_blocked = true;
+                                            this.download_blocked_reason = Some(e.to_string());
+                                        }
+                                    });
+                                }
+                            }
+                        }
+                        Err(e) => {
+                            this.update(cx, |this, _cx| {
+                                this.download_blocked = true;
+                                this.download_blocked_reason = Some(format!("ESD katalog i Fido fallback selhaly: {}", e));
+                            });
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    fn start_download(&mut self, cx: &mut Context<Self>) {
+        self.download_blocked = false;
+        self.download_blocked_reason = None;
+        self.download_url = None;
+        self.download_progress = Some(DownloadProgress {
+            downloaded_bytes: 0,
+            total_bytes: None,
+            speed_bytes_per_sec: 0.0,
+            percent: 0.0,
+            cancelled: false,
+            error: None,
+            finished: false,
+            file_path: None,
+        });
+
+        let (progress_tx, progress_rx) = tokio_mpsc::channel(100);
+        let (cancel_tx, cancel_rx) = tokio_mpsc::channel(1);
+
+        self.download_progress_rx = Some(progress_rx);
+        self.download_cancel_tx = Some(cancel_tx);
+
+        let lang = self.download_lang;
+        let source = self.download_source;
+        let client = reqwest::Client::builder()
+            .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
+            .timeout(std::time::Duration::from_secs(30))
+            .build()
+            .expect("HTTP client");
+
+        cx.spawn(async move |this, cx| {
+            match source {
+                DownloadSource::Iso => {
+                    let download_result = download::fetch_download_info(&client, lang).await;
+                    match download_result {
+                        Ok(info) => {
+                            this.update(cx, |this, _cx| {
+                                this.download_url = Some(info.url.clone());
+                            });
+
+                            let download_result = download::download_iso(client, info, progress_tx, cancel_rx).await;
+                            match download_result {
+                                Ok(_path) => {
+                                    // Download completed, progress will be updated by the channel
+                                }
+                                Err(e) => {
+                                    this.update(cx, |this, _cx| {
+                                        this.download_progress = Some(DownloadProgress {
+                                            downloaded_bytes: 0,
+                                            total_bytes: None,
+                                            speed_bytes_per_sec: 0.0,
+                                            percent: 0.0,
+                                            cancelled: matches!(e, download::DownloadError::Cancelled),
+                                            error: Some(e.to_string()),
+                                            finished: false,
+                                            file_path: None,
+                                        });
+                                        if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                            this.download_blocked = true;
+                                            this.download_blocked_reason = Some(e.to_string());
+                                        }
+                                    });
+                                }
+                            }
+                        }
+                        Err(e) => {
+                            this.update(cx, |this, _cx| {
+                                this.download_progress = Some(DownloadProgress {
+                                    downloaded_bytes: 0,
+                                    total_bytes: None,
+                                    speed_bytes_per_sec: 0.0,
+                                    percent: 0.0,
+                                    cancelled: false,
+                                    error: Some(e.to_string()),
+                                    finished: false,
+                                    file_path: None,
+                                });
+                                if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                    this.download_blocked = true;
+                                    this.download_blocked_reason = Some(e.to_string());
+                                }
+                            });
+                        }
+                    }
+                }
+                DownloadSource::Esd => {
+                    this.update(cx, |this, _cx| {
+                        this.esd_catalog_loading = true;
+                    });
+
+                    let catalog_result = download::fetch_esd_catalog(&client).await;
+                    match catalog_result {
+                        Ok(catalog) => {
+                            let entry_opt = download::find_esd_entry(&catalog, lang).ok();
+                            let catalog_clone = catalog.clone();
+
+                            this.update(cx, |this, _cx| {
+                                this.esd_catalog = Some(catalog_clone);
+                                this.esd_catalog_loading = false;
+
+                                if let Some(entry) = entry_opt.clone() {
+                                    this.esd_selected_entry = Some(entry.clone());
+                                    this.download_url = Some(entry.esd_url.clone());
+                                }
+                            });
+
+                            if let Some(entry) = entry_opt {
+                                let download_result = download::download_esd(client, &entry, progress_tx, cancel_rx).await;
+                                match download_result {
+                                    Ok(_path) => {}
+                                    Err(e) => {
+                                        this.update(cx, |this, _cx| {
+                                            this.download_progress = Some(DownloadProgress {
+                                                downloaded_bytes: 0,
+                                                total_bytes: None,
+                                                speed_bytes_per_sec: 0.0,
+                                                percent: 0.0,
+                                                cancelled: matches!(e, download::DownloadError::Cancelled),
+                                                error: Some(e.to_string()),
+                                                finished: false,
+                                                file_path: None,
+                                            });
+                                            if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                                this.download_blocked = true;
+                                                this.download_blocked_reason = Some(e.to_string());
+                                            }
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                        Err(e) => {
+                            this.update(cx, |this, _cx| {
+                                this.esd_catalog_loading = false;
+                                this.download_progress = Some(DownloadProgress {
+                                    downloaded_bytes: 0,
+                                    total_bytes: None,
+                                    speed_bytes_per_sec: 0.0,
+                                    percent: 0.0,
+                                    cancelled: false,
+                                    error: Some(e.to_string()),
+                                    finished: false,
+                                    file_path: None,
+                                });
+                                if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                    this.download_blocked = true;
+                                    this.download_blocked_reason = Some(e.to_string());
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    fn render_nav_item(&self, label: &str, target: WizardStep, current: WizardStep, cx: &mut gpui::Context<Self>, enabled: bool) -> impl IntoElement {
+        let active = target == current && enabled;
+        let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
+        let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
+        let text_color = if !enabled { rgb(COLOR_TEXT_DISABLED) } else if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
+        let base = div()
+            .flex()
+            .flex_row()
+            .items_center()
+            .gap(px(SPACE_SM))
+            .px(px(SPACE_MD))
+            .py(px(SPACE_SM))
+            .bg(bg)
+            .rounded_lg()
+            .border(px(1.0))
+            .border_color(border)
+            .text_color(text_color)
+            .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+            .text_size(px(TEXT_SM))
+            .id(label.to_string())
+            .child(label.to_string());
+        if enabled {
+            base.cursor_pointer()
+                .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.current_step = target;
+                    cx.notify();
+                }))
+        } else {
+            base
+        }
+    }
+
+    // Static DISM rendering
+    fn render_dism_inspection_result_static(result: &WimInspectionResult) -> Vec<AnyElement> {
+        let mut elements = Vec::new();
+
+        if let Some(err) = &result.error {
+            elements.push(
+                div()
+                    .text_size(px(TEXT_BASE))
+                    .text_color(rgb(COLOR_GLASS_RED))
+                    .whitespace_normal()
+                    .child(format!("Chyba: {}", err))
+                    .into_any_element()
+            );
+            return elements;
+        }
+
+        elements.push(
+            div()
+                .text_size(px(TEXT_BASE))
+                .text_color(rgb(COLOR_TEXT_SECONDARY))
+                .whitespace_normal()
+                .child(format!("Soubor: {}", result.wim_path))
+                .into_any_element()
+        );
+
+        elements.push(
+            div()
+                .text_size(px(TEXT_BASE))
+                .text_color(rgb(COLOR_TEXT_SECONDARY))
+                .whitespace_normal()
+                .child(format!("Počet edic (indexů): {}", result.image_count))
+                .into_any_element()
+        );
+
+        for img in &result.images {
+            elements.push(
+                div()
+                    .p(px(SPACE_MD))
+                    .bg(rgb(COLOR_BG_ELEVATED))
+                    .rounded_lg()
+                    .border(px(1.0))
+                    .border_color(rgb(COLOR_BORDER_DEFAULT))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_SM))
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_row()
+                                    .items_center()
+                                    .gap(px(SPACE_MD))
+                                    .flex_wrap()
+                                    .child(div().font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("Index {}: {}", img.index, img.name)))
+                                    .child(if img.is_pro { div().px(px(SPACE_MD)).py(px(SPACE_XS)).bg(rgb_a(COLOR_GLASS_GREEN, 0.2)).rounded_md().border(px(1.0)).border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5)).text_size(px(TEXT_XS)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("Pro").into_any_element() } else { div().into_any_element() })
+                            )
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Edice: {} | Popis: {}", img.edition, img.description)))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Architektura: {} | Build: {} | Verze: {} | Jazyk: {}", img.architecture, img.build, img.version, img.language)))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Velikost: {}", NovaBuilderApp::format_size(img.size_bytes))))
+                    )
+                    .into_any_element()
+            );
+        }
+
+        if let Some(pro_img) = result.images.iter().find(|img| img.is_pro) {
+            elements.push(
+                div()
+                    .p(px(SPACE_MD))
+                    .bg(rgb_a(COLOR_GLASS_GREEN, 0.15))
+                    .rounded_lg()
+                    .border(px(1.0))
+                    .border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5))
+                    .text_size(px(TEXT_BASE))
+                    .font_weight(FontWeight::BOLD)
+                    .text_color(rgb(COLOR_GLASS_GREEN))
+                    .whitespace_normal()
+                    .child(format!("🎯 Windows 11 Pro x64 nalezen na indexu {} (Build {}, Jazyk {}, Architektura {})", pro_img.index, pro_img.build, pro_img.language, pro_img.architecture))
+                    .into_any_element()
+            );
+        }
+
+        elements
+    }
+}
+
+impl Render for NovaBuilderApp {
+    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let step = self.current_step;
+
+        if step == WizardStep::Home && !self.hw_requested {
+            self.begin_hw_check();
+        }
+        if let Some(rx) = &self.hw_receiver {
+            if let Ok(hw) = rx.try_recv() {
+                self.hw = Some(hw);
+                self.hw_loading = false;
+                self.hw_receiver = None;
+            }
+        }
+        if let Some(rx) = &self.sha_receiver {
+            if let Ok(inspection) = rx.try_recv() {
+                let looks_like_windows = inspection.is_windows_media;
+                self.iso.inspection = Some(inspection);
+                self.iso_loading = false;
+                self.sha_receiver = None;
+                if !looks_like_windows {
+                    self.iso.error = Some("Soubor sice má příponu .iso, ale nedetekujeme v něm Windows instalační médium. Pokud je to opravdu Windows ISO, soubor může být poškozený nebo nestandardní formát.".to_string());
+                    self.iso_inspection_complete = true;
+                    self.source_ready = false;
+                } else {
+                    self.iso_inspection_complete = true;
+                    let catalog = HashCatalog::load_or_fetch();
+                    self.catalog = Some(catalog.clone());
+                    self.hash_verification = Some(verify_hash(self.iso.inspection.as_ref().and_then(|i| i.sha256.clone()), &catalog, matches!(self.download_state, DownloadState::Downloaded), self.language));
+                    // Automatically trigger DISM inspection for ISO
+                    if self.iso.is_valid() {
+                        if let Some(path) = &self.iso.path {
+                            self.dism_inspection_loading = true;
+                            let path = path.clone();
+                            let (tx, rx) = std_mpsc::channel();
+                            self.dism_receiver = Some(rx);
+                            thread::spawn(move || {
+                                let result = inspect_iso_install_wim(&path);
+                                let _ = tx.send(result);
+                            });
+                        }
+                    }
+                }
+            }
+        }
+        // Handle download progress updates
+        if let Some(rx) = &mut self.download_progress_rx {
+            while let Ok(progress) = rx.try_recv() {
+                self.download_progress = Some(progress);
+            }
+        }
+
+        // Handle DISM ESD inspection (triggered after ESD download completes)
+        if self.dism_inspection_loading && self.dism_esd_result.is_none() && self.dism_error.is_none() {
+            if let Some(progress) = &self.download_progress {
+                if progress.finished && matches!(self.download_source, DownloadSource::Esd) {
+                    if let Some(file_path) = &progress.file_path {
+                        self.dism_inspection_loading = true;
+                        let path = file_path.clone();
+                        let (tx, rx) = std_mpsc::channel();
+                        self.dism_receiver = Some(rx);
+                        thread::spawn(move || {
+                            let result = inspect_esd_file(&path);
+                            let _ = tx.send(result);
+                        });
+                    }
+                }
+            }
+        }
+
+        // Handle DISM ISO inspection (triggered after ISO inspection completes)
+        if self.dism_inspection_loading && self.dism_iso_result.is_none() && self.dism_error.is_none() {
+            if self.iso.is_valid() {
+                if let Some(path) = &self.iso.path {
+                    self.dism_inspection_loading = true;
+                    let path = path.clone();
+                    let (tx, rx) = std_mpsc::channel();
+                    self.dism_receiver = Some(rx);
+                    thread::spawn(move || {
+                        let result = inspect_iso_install_wim(&path);
+                        let _ = tx.send(result);
+                    });
+                }
+            }
+        }
+
+        // Handle DISM results from channel
+        if let Some(rx) = &mut self.dism_receiver {
+            if let Ok(dism_result) = rx.try_recv() {
+                if self.dism_esd_result.is_none() {
+                    self.dism_esd_result = Some(dism_result);
+                } else if self.dism_iso_result.is_none() {
+                    self.dism_iso_result = Some(dism_result);
+                }
+                self.dism_inspection_loading = false;
+                self.dism_receiver = None;
+                // Mark DISM inspection complete and update source_ready
+                self.dism_inspection_complete = true;
+                if let Some(ref result) = self.dism_iso_result {
+                    self.source_ready = self.iso_inspection_complete && result.error.is_none();
+                } else if let Some(ref result) = self.dism_esd_result {
+                    self.source_ready = result.error.is_none();
+                }
+            }
+        }
+
+        div()
+            .flex()
+            .flex_col()
+            .size_full()
+            .bg(linear_gradient(135.0, linear_color_stop(rgb(COLOR_BG_DEEPEST), 0.0), linear_color_stop(rgb(COLOR_BG_DEEP), 1.0)))
+            .text_color(rgb(COLOR_TEXT_PRIMARY))
+            .font_family("Exo 2, Segoe UI")
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .items_center()
+                    .justify_between()
+                    .h(px(56.0))
+                    .px(px(SPACE_LG))
+                    .bg(rgb(COLOR_BG_DEEP).alpha(0.9))
+                    .border_b(px(1.0))
+                    .border_color(rgb(COLOR_BORDER_ACCENT).alpha(0.3))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_1()
+                            .min_w_0()
+                            .window_control_area(WindowControlArea::Drag)
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child("NØVA OS™ Builder")),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .flex_row()
+                            .gap(px(SPACE_SM))
+                            .child(
+                                div()
+                                    .px(px(SPACE_MD))
+                                    .py(px(SPACE_SM))
+                                    .bg(rgb(COLOR_BG_HOVER))
+                                    .rounded_md()
+                                    .border(px(1.0))
+                                    .border_color(rgb(COLOR_BORDER_DEFAULT))
+                                    .cursor_pointer()
+                                    .hover(|s| s.bg(rgb(COLOR_BG_ACTIVE)))
+                                    .id("min-btn")
+                                    .on_click(cx.listener(|_this, _, window, _| { window.minimize_window(); }))
+                                    .child("—"),
+                            )
+                            .child(
+                                div()
+                                    .px(px(SPACE_MD))
+                                    .py(px(SPACE_SM))
+                                    .bg(rgb_a(COLOR_GLASS_RED, 0.1))
+                                    .rounded_md()
+                                    .border(px(1.0))
+                                    .border_color(rgb_a(COLOR_BORDER_ERROR, 0.5))
+                                    .cursor_pointer()
+                                    .hover(|s| s.bg(rgb_a(COLOR_GLASS_RED, 0.2)))
+                                    .id("close-btn")
+                                    .on_click(cx.listener(|_this, _, window, _| { window.remove_window(); }))
+                                    .child("✕"),
+                            ),
+                    ),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .flex_1()
+                    .min_w_0()
+                    .overflow_hidden()
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .w(px(280.0))
+                            .h_full()
+                            .bg(rgb(COLOR_BG_DEEP).alpha(0.9))
+                            .border_r(px(1.0))
+                            .border_color(rgb(COLOR_BORDER_ACCENT).alpha(0.3))
+                            .p(px(SPACE_LG))
+                            .gap(px(SPACE_LG))
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(px(SPACE_XS))
+                                    .child(div().text_size(px(TEXT_2XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("NØVA OS™"))
+                                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child("Builder v0.1.0 • Pro x64")),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap(px(SPACE_SM))
+                                    .child(self.render_nav_item("Domů", WizardStep::Home, step, cx, true))
+                                    .child(self.render_nav_item("Zdroj Windows", WizardStep::Source, step, cx, true))
+                                    .child(self.render_nav_item("Základní tweaky", WizardStep::Tweaks, step, cx, self.source_ready))
+                                    .child(self.render_nav_item("Sestavení média", WizardStep::Build, step, cx, self.source_ready))
+                                    .child(self.render_nav_item("Dokončení", WizardStep::Completion, step, cx, self.source_ready)),
+                            )
+                            .child(div().flex_1())
+                            .child(self.render_nav_item("Nastavení", WizardStep::Settings, step, cx, true))
+                            .child(self.render_nav_item("Informace o NØVA OS™", WizardStep::About, step, cx, true)),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .flex_1()
+                            .min_w_0()
+                            .w_full()
+                            .p(px(SPACE_XL))
+                            .id("scroll-content")
+                                                        .child(
+                                div()
+                                    .flex()
+                                    .flex_row()
+                                    .justify_between()
+                                    .items_center()
+                                    .mb(px(SPACE_XL))
+                                    .gap(px(SPACE_LG))
+                                    .child(
+                                        div()
+                                            .flex()
+                                            .flex_col()
+                                            .gap(px(SPACE_XS))
+                                            .min_w_0()
+                                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child(match step {
+                                                WizardStep::Home => "Domů / Přehled".to_string(),
+                                                WizardStep::Source => "Zdroj / Krok 2 z 4".to_string(),
+                                                WizardStep::Tweaks => "Základní tweaky / Krok 3 z 4".to_string(),
+                                                WizardStep::Build => "Sestavení / Krok 4 z 4".to_string(),
+                                                WizardStep::Completion => "Dokončení".to_string(),
+                                                WizardStep::Settings => "Nastavení".to_string(),
+                                                WizardStep::About => "Informace".to_string(),
+                                            }))
+                                            .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child(match step {
+                                                WizardStep::Home => "NØVA OS™ Builder".to_string(),
+                                                WizardStep::Source => "Výběr zdroje Windows".to_string(),
+                                                WizardStep::Tweaks => "Základní univerzální tweaky".to_string(),
+                                                WizardStep::Build => "Přehled připraveného plánu".to_string(),
+                                                WizardStep::Completion => "Sestavení dokončeno".to_string(),
+                                                WizardStep::Settings => "Nastavení".to_string(),
+                                                WizardStep::About => "Informace o NØVA OS™".to_string(),
+                                            })),
+                                    ),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .min_w_0()
+                                    .w_full()
+                                    .p(px(SPACE_LG))
+                                    .bg(rgb(COLOR_BG_DEEP).alpha(0.6))
+                                    .rounded_xl()
+                                    .border(px(1.0))
+                                    .border_color(rgb(COLOR_BORDER_ACCENT).alpha(0.2))
+                                    .shadow(shadow_medium())
+                                    .child(match step {
+                                        WizardStep::Home => self.render_home_step().into_any_element(),
+                                        WizardStep::Source => self.render_source_step(cx).into_any_element(),
+                                        WizardStep::Tweaks => self.render_tweaks_step(cx).into_any_element(),
+                                        WizardStep::Build => self.render_build_step(cx).into_any_element(),
+                                        WizardStep::Completion => self.render_completion_step().into_any_element(),
+                                        WizardStep::Settings => self.render_settings_step().into_any_element(),
+                                        WizardStep::About => self.render_about_step().into_any_element(),
+                                    }),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_row()
+                                    .justify_end()
+                                    .gap(px(SPACE_MD))
+                                    .mt(px(SPACE_LG))
+                                    .flex_wrap()
+                                    .child(match step {
+                                        WizardStep::Home => self.btn_primary("Začít", false)
+                                            .id("continue-btn")
+                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::Source; cx.notify(); }))
+                                            .into_any_element(),
+                                        WizardStep::Source if self.iso.is_valid() => self.btn_primary("Pokračovat", false)
+                                            .id("continue-btn")
+                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::Tweaks; cx.notify(); }))
+                                            .into_any_element(),
+                                        WizardStep::Tweaks => self.btn_primary("Pokračovat", false)
+                                            .id("continue-btn")
+                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::Build; cx.notify(); }))
+                                            .into_any_element(),
+                                        WizardStep::Build => self.btn_secondary("Ukončit", false)
+                                            .id("quit-btn")
+                                            .on_click(cx.listener(|_this, _, _, cx| { cx.quit(); }))
+                                            .into_any_element(),
+                                        _ => div().id("continue-placeholder").into_any_element(),
+                                    }),
+                            ),
+                    ),
+            )
+    }
+}
+
+fn open_iso_dialog(app: &mut NovaBuilderApp, cx: &mut Context<NovaBuilderApp>) {
+    let script = r#"
+Add-Type -AssemblyName System.Windows.Forms
+$dlg = New-Object System.Windows.Forms.OpenFileDialog
+$dlg.Filter = 'ISO obrazy (*.iso)|*.iso|Všechny soubory (*.*)|*.*'
+$dlg.Title = 'Vyber Windows ISO'
+if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { Write-Output $dlg.FileName }
+"#;
+    let mut cmd = std::process::Command::new("powershell");
+    cmd.args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", script]);
+    #[cfg(windows)]
+    cmd.creation_flags(CREATE_NO_WINDOW);
+    let out = cmd.output();
+    match out {
+        Ok(o) => {
+            let s = String::from_utf8_lossy(&o.stdout).trim().to_string();
+            if !s.is_empty() { app.validate_iso_path(PathBuf::from(s), cx); }
+        }
+        Err(e) => { app.iso.error = Some(format!("Dialog se nepodařilo spustit: {}", e)); }
+    }
+}
+
+fn render_language_option(language: HashLanguage, target: HashLanguage, cx: &mut Context<NovaBuilderApp>) -> impl IntoElement {
+    let active = language == target;
+    let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
+    let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
+    let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
+    div()
+        .px(px(SPACE_MD))
+        .py(px(SPACE_SM))
+        .bg(bg)
+        .rounded_md()
+        .border(px(1.0))
+        .border_color(border)
+        .text_size(px(TEXT_SM))
+        .text_color(text)
+        .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+        .cursor_pointer()
+        .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
+        .id(format!("lang-{}-", target.key()))
+        .on_click(cx.listener(move |this, _, _, cx| { this.language = target; this.hash_verification = None; cx.notify(); }))
+        .child(format!("{} — {}", target.label(), if active { "vybrán" } else { "vyber" }))
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum BadgeVariant {
+    Success,
+    Warning,
+    Error,
+    Info,
+    Violet,
+    Neutral,
+    Primary,
+}
+
+fn main() {
+    application().run(|cx: &mut App| {
+        let bounds = Bounds::centered(None, size(px(1400.0), px(900.0)), cx);
+        cx.open_window(
+            WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(bounds)),
+                titlebar: Some(TitlebarOptions { title: Some("NØVA OS™ Builder".into()), appears_transparent: true, traffic_light_position: None }),
+                ..Default::default()
+            },
+            |_, cx| {
+                cx.new(|_| NovaBuilderApp {
+                    current_step: WizardStep::Home,
+                    iso: IsoSelection::empty(),
+                    tweak_selection: TweakSelection::default(),
+                    plan_message: None,
+                    hw: None,
+                    hw_loading: false,
+                    hw_requested: false,
+                    iso_loading: false,
+                    hw_receiver: None,
+                    sha_receiver: None,
+                    dism_receiver: None,
+                    catalog: None,
+                    hash_verification: None,
+                    download_state: DownloadState::Local,
+                    language: HashLanguage::Czech,
+                    operation: OperationState::idle(),
+                    download_progress: None,
+                    download_progress_rx: None,
+                    download_cancel_tx: None,
+                    download_lang: DownloadLanguage::Czech,
+                    download_blocked: false,
+                    download_blocked_reason: None,
+                    download_url: None,
+                    download_source: DownloadSource::Iso,
+                    esd_catalog: None,
+                    esd_selected_entry: None,
+                    esd_catalog_loading: false,
+                    dism_inspection_loading: false,
+                    dism_esd_result: None,
+                    dism_iso_result: None,
+                    dism_error: None,
+                    iso_inspection_complete: false,
+                    dism_inspection_complete: false,
+                    source_ready: false,
+                    tpm_ok: false,
+                    tpm_bypass_enabled: false,
+                    tpm_bypass_popup: false,
+                })
+            },
+        )
+        .detach_and_log_err(cx);
+        cx.activate(true);
+    });
+}
