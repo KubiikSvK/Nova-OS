@@ -156,7 +156,7 @@ fn rgb_a(hex: u32, alpha: f32) -> Rgba {
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum WizardStep {
-    Home, Source, Tweaks, Build, Completion, Settings, About,
+    Home, SourceChoice, LanguageDownload, Inspection, Tweaks, Build, Completion, Settings, About,
 }
 
 #[derive(Clone)]
@@ -621,7 +621,7 @@ impl NovaBuilderApp {
             )
     }
 
-    fn render_source_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render_source_choice_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
         let iso = self.iso.clone();
         let catalog = self.catalog.clone();
         let hash_verification = self.hash_verification.clone();
@@ -1051,6 +1051,28 @@ impl NovaBuilderApp {
                     div().into_any_element()
                 }
             )
+    }
+
+    fn render_language_download_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(self.section_header("Jazyk a stažení", Some("Vyber jazyk instalace a stáhni oficiální Windows 11 Pro x64 z Microsoftu.")))
+            .child(self.glass_card(true).p(px(SPACE_LG)).child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Tento krok je připraven pro rozdělení obsahu. Funkce stažení zůstává dostupná na předchozím kroku Zdroj.")))
+    }
+
+    fn render_inspection_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(SPACE_LG))
+            .w_full()
+            .min_w_0()
+            .child(self.section_header("Inspekce a ověření", Some("Read-only inspekce ISO: identifikátor média, SHA-256, porovnání s katalogem Microsoftu.")))
+            .child(self.glass_card(true).p(px(SPACE_LG)).child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Tento krok je připraven pro rozdělení obsahu. Inspekce probíhá automaticky po výběru ISO.")))
     }
 
     fn render_tweaks_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
@@ -2111,7 +2133,9 @@ impl Render for NovaBuilderApp {
                                     .flex_col()
                                     .gap(px(SPACE_SM))
                                     .child(self.render_nav_item("Domů", WizardStep::Home, step, cx, true))
-                                    .child(self.render_nav_item("Zdroj Windows", WizardStep::Source, step, cx, true))
+                                    .child(self.render_nav_item("Zdroj", WizardStep::SourceChoice, step, cx, true))
+                                    .child(self.render_nav_item("Jazyk/Stazeni", WizardStep::LanguageDownload, step, cx, true))
+                                    .child(self.render_nav_item("Inspekce", WizardStep::Inspection, step, cx, self.iso.is_valid()))
                                     .child(self.render_nav_item("Základní tweaky", WizardStep::Tweaks, step, cx, self.source_ready))
                                     .child(self.render_nav_item("Sestavení média", WizardStep::Build, step, cx, self.source_ready))
                                     .child(self.render_nav_item("Dokončení", WizardStep::Completion, step, cx, self.source_ready)),
@@ -2145,16 +2169,20 @@ impl Render for NovaBuilderApp {
                                             .min_w_0()
                                             .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child(match step {
                                                 WizardStep::Home => "Domů / Přehled".to_string(),
-                                                WizardStep::Source => "Zdroj / Krok 2 z 4".to_string(),
-                                                WizardStep::Tweaks => "Základní tweaky / Krok 3 z 4".to_string(),
-                                                WizardStep::Build => "Sestavení / Krok 4 z 4".to_string(),
+                                                WizardStep::SourceChoice => "Zdroj Windows / Krok 2".to_string(),
+                                                WizardStep::LanguageDownload => "Jazyk a stazeni / Krok 3".to_string(),
+                                                WizardStep::Inspection => "Inspekce a hash / Krok 4".to_string(),
+                                                WizardStep::Tweaks => "Zakladni tweaky / Krok 5".to_string(),
+                                                WizardStep::Build => "Sestaveni / Krok 6".to_string(),
                                                 WizardStep::Completion => "Dokončení".to_string(),
                                                 WizardStep::Settings => "Nastavení".to_string(),
                                                 WizardStep::About => "Informace".to_string(),
                                             }))
                                             .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child(match step {
                                                 WizardStep::Home => "NØVA OS™ Builder".to_string(),
-                                                WizardStep::Source => "Výběr zdroje Windows".to_string(),
+                                                WizardStep::SourceChoice => "Výběr zdroje Windows".to_string(),
+                                                WizardStep::LanguageDownload => "Jazyk a stažení".to_string(),
+                                                WizardStep::Inspection => "Inspekce a ověření".to_string(),
                                                 WizardStep::Tweaks => "Základní univerzální tweaky".to_string(),
                                                 WizardStep::Build => "Přehled připraveného plánu".to_string(),
                                                 WizardStep::Completion => "Sestavení dokončeno".to_string(),
@@ -2177,7 +2205,9 @@ impl Render for NovaBuilderApp {
                                     .shadow(shadow_medium())
                                     .child(match step {
                                         WizardStep::Home => self.render_home_step().into_any_element(),
-                                        WizardStep::Source => self.render_source_step(cx).into_any_element(),
+                                        WizardStep::SourceChoice => self.render_source_choice_step(cx).into_any_element(),
+                                        WizardStep::LanguageDownload => self.render_language_download_step(cx).into_any_element(),
+                                        WizardStep::Inspection => self.render_inspection_step(cx).into_any_element(),
                                         WizardStep::Tweaks => self.render_tweaks_step(cx).into_any_element(),
                                         WizardStep::Build => self.render_build_step(cx).into_any_element(),
                                         WizardStep::Completion => self.render_completion_step().into_any_element(),
@@ -2196,12 +2226,9 @@ impl Render for NovaBuilderApp {
                                     .child(match step {
                                         WizardStep::Home => self.btn_primary("Začít", false)
                                             .id("continue-btn")
-                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::Source; cx.notify(); }))
+                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::SourceChoice; cx.notify(); }))
                                             .into_any_element(),
-                                        WizardStep::Source if self.iso.is_valid() => self.btn_primary("Pokračovat", false)
-                                            .id("continue-btn")
-                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::Tweaks; cx.notify(); }))
-                                            .into_any_element(),
+
                                         WizardStep::Tweaks => self.btn_primary("Pokračovat", false)
                                             .id("continue-btn")
                                             .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::Build; cx.notify(); }))
