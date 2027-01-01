@@ -3,18 +3,18 @@
 use gpui::App;
 use gpui::*;
 use gpui_platform::application;
-use std::path::PathBuf;
-use std::thread;
-use std::sync::mpsc as std_mpsc;
-use tokio::sync::mpsc as tokio_mpsc;
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
+use std::path::PathBuf;
+use std::sync::mpsc as std_mpsc;
+use std::thread;
+use tokio::sync::mpsc as tokio_mpsc;
 
 const CREATE_NO_WINDOW: u32 = 0x08000000;
 
+mod dism;
 pub mod download;
 mod fido;
-mod dism;
 mod hardware;
 mod hash_catalog;
 mod iso;
@@ -23,14 +23,19 @@ mod operation;
 mod pipeline;
 mod tweaks;
 
-use download::{DownloadLanguage, DownloadProgress, DownloadSource, EsdCatalogEntry, fetch_esd_catalog, find_esd_entry, download_esd, verify_esd_hash, HashAlgorithm, DownloadError};
 use dism::{WimImageInfo, WimInspectionResult, inspect_esd_file, inspect_iso_install_wim};
+use download::{
+    DownloadError, DownloadLanguage, DownloadProgress, DownloadSource, EsdCatalogEntry,
+    HashAlgorithm, download_esd, fetch_esd_catalog, find_esd_entry, verify_esd_hash,
+};
 use hardware::HardwareInfo;
-use hash_catalog::{DownloadState, HashCatalog, HashLanguage, HashStatus, HashVerification, verify_hash};
+use hash_catalog::{
+    DownloadState, HashCatalog, HashLanguage, HashStatus, HashVerification, verify_hash,
+};
 use iso::{IsoInspection, compute_inspection};
 use operation::OperationState;
 use pipeline::{PipelinePlan, StepStatus};
-use tweaks::{generate_autounattend_xml, TweakCategory, TweakSelection};
+use tweaks::{TweakCategory, TweakSelection, generate_autounattend_xml};
 
 fn cat_label_str(cat: TweakCategory) -> &'static str {
     cat.label()
@@ -41,95 +46,115 @@ fn cat_label_str(cat: TweakCategory) -> &'static str {
 // ═══════════════════════════════════════════════════════════════════════════
 
 // Base palette
-const COLOR_BG_DEEPEST: u32        = 0x0A0A0F;   // Near-black base
-const COLOR_BG_DEEP: u32           = 0x11111A;   // Card/surface base
-const COLOR_BG_ELEVATED: u32       = 0x181824;   // Elevated surfaces
-const COLOR_BG_HOVER: u32          = 0x1E1E2E;   // Hover state
-const COLOR_BG_ACTIVE: u32         = 0x242438;   // Active/selected state
+const COLOR_BG_DEEPEST: u32 = 0x0A0A0F; // Near-black base
+const COLOR_BG_DEEP: u32 = 0x11111A; // Card/surface base
+const COLOR_BG_ELEVATED: u32 = 0x181824; // Elevated surfaces
+const COLOR_BG_HOVER: u32 = 0x1E1E2E; // Hover state
+const COLOR_BG_ACTIVE: u32 = 0x242438; // Active/selected state
 
 // Glassmorphism
-const COLOR_GLASS_WHITE: u32       = 0xFFFFFF;
-const COLOR_GLASS_VIOLET: u32      = 0x9257E8;
-const COLOR_GLASS_CYAN: u32        = 0x00D4FF;
-const COLOR_GLASS_GREEN: u32       = 0x42B883;
-const COLOR_GLASS_AMBER: u32       = 0xF6AD55;
-const COLOR_GLASS_RED: u32         = 0xE53E3E;
+const COLOR_GLASS_WHITE: u32 = 0xFFFFFF;
+const COLOR_GLASS_VIOLET: u32 = 0x9257E8;
+const COLOR_GLASS_CYAN: u32 = 0x00D4FF;
+const COLOR_GLASS_GREEN: u32 = 0x42B883;
+const COLOR_GLASS_AMBER: u32 = 0xF6AD55;
+const COLOR_GLASS_RED: u32 = 0xE53E3E;
 
 // Text
-const COLOR_TEXT_PRIMARY: u32      = 0xF5F3FA;   // Pure white with warmth
-const COLOR_TEXT_SECONDARY: u32    = 0xA8A8C0;   // Muted silver
-const COLOR_TEXT_MUTED: u32        = 0x7A7A9A;   // Subtle
-const COLOR_TEXT_DISABLED: u32     = 0x5A5A72;   // Disabled
+const COLOR_TEXT_PRIMARY: u32 = 0xF5F3FA; // Pure white with warmth
+const COLOR_TEXT_SECONDARY: u32 = 0xA8A8C0; // Muted silver
+const COLOR_TEXT_MUTED: u32 = 0x7A7A9A; // Subtle
+const COLOR_TEXT_DISABLED: u32 = 0x5A5A72; // Disabled
 
 // Borders
-const COLOR_BORDER_SUBTLE: u32     = 0x2A2A3A;   // Hairline borders
-const COLOR_BORDER_DEFAULT: u32    = 0x3A3A4E;   // Standard borders
-const COLOR_BORDER_ACCENT: u32     = 0x9257E8;   // Accent borders (violet)
-const COLOR_BORDER_SUCCESS: u32    = 0x42B883;   // Success borders (green)
-const COLOR_BORDER_WARNING: u32    = 0xF6AD55;   // Warning borders (amber)
-const COLOR_BORDER_ERROR: u32      = 0xE53E3E;   // Error borders (red)
+const COLOR_BORDER_SUBTLE: u32 = 0x2A2A3A; // Hairline borders
+const COLOR_BORDER_DEFAULT: u32 = 0x3A3A4E; // Standard borders
+const COLOR_BORDER_ACCENT: u32 = 0x9257E8; // Accent borders (violet)
+const COLOR_BORDER_SUCCESS: u32 = 0x42B883; // Success borders (green)
+const COLOR_BORDER_WARNING: u32 = 0xF6AD55; // Warning borders (amber)
+const COLOR_BORDER_ERROR: u32 = 0xE53E3E; // Error borders (red)
 
 // Gradients
-const GRADIENT_COSMIC_START: u32   = 0x9257E8;   // Deep violet
-const GRADIENT_COSMIC_MID: u32     = 0x6D28D9;   // Mid violet
-const GRADIENT_COSMIC_END: u32     = 0x4C1D95;   // Deep purple
-const GRADIENT_CYAN_START: u32     = 0x00D4FF;   // Bright cyan
-const GRADIENT_CYAN_END: u32       = 0x0099CC;   // Deep cyan
-const GRADIENT_GREEN_START: u32    = 0x42B883;   // Emerald
-const GRADIENT_GREEN_END: u32      = 0x2E7D32;   // Deep emerald
-const GRADIENT_AMBER_START: u32    = 0xF6AD55;   // Amber
-const GRADIENT_AMBER_END: u32      = 0xD97706;   // Deep amber
+const GRADIENT_COSMIC_START: u32 = 0x9257E8; // Deep violet
+const GRADIENT_COSMIC_MID: u32 = 0x6D28D9; // Mid violet
+const GRADIENT_COSMIC_END: u32 = 0x4C1D95; // Deep purple
+const GRADIENT_CYAN_START: u32 = 0x00D4FF; // Bright cyan
+const GRADIENT_CYAN_END: u32 = 0x0099CC; // Deep cyan
+const GRADIENT_GREEN_START: u32 = 0x42B883; // Emerald
+const GRADIENT_GREEN_END: u32 = 0x2E7D32; // Deep emerald
+const GRADIENT_AMBER_START: u32 = 0xF6AD55; // Amber
+const GRADIENT_AMBER_END: u32 = 0xD97706; // Deep amber
 
 // Spacing scale (8px base)
-const SPACE_XS: f32  = 4.0;
-const SPACE_SM: f32  = 8.0;
-const SPACE_MD: f32  = 16.0;
-const SPACE_LG: f32  = 24.0;
-const SPACE_XL: f32  = 32.0;
+const SPACE_XS: f32 = 4.0;
+const SPACE_SM: f32 = 8.0;
+const SPACE_MD: f32 = 16.0;
+const SPACE_LG: f32 = 24.0;
+const SPACE_XL: f32 = 32.0;
 const SPACE_2XL: f32 = 48.0;
 
 // Border radius
-const RADIUS_SM: f32  = 6.0;
-const RADIUS_MD: f32  = 10.0;
-const RADIUS_LG: f32  = 16.0;
-const RADIUS_XL: f32  = 24.0;
+const RADIUS_SM: f32 = 6.0;
+const RADIUS_MD: f32 = 10.0;
+const RADIUS_LG: f32 = 16.0;
+const RADIUS_XL: f32 = 24.0;
 const RADIUS_FULL: f32 = 9999.0;
 
 // Typography
-const TEXT_XS: f32   = 10.0;
-const TEXT_SM: f32   = 12.0;
+const TEXT_XS: f32 = 10.0;
+const TEXT_SM: f32 = 12.0;
 const TEXT_BASE: f32 = 13.0;
-const TEXT_LG: f32   = 14.0;
-const TEXT_XL: f32   = 16.0;
-const TEXT_2XL: f32  = 20.0;
-const TEXT_3XL: f32  = 24.0;
-const TEXT_4XL: f32  = 32.0;
+const TEXT_LG: f32 = 14.0;
+const TEXT_XL: f32 = 16.0;
+const TEXT_2XL: f32 = 20.0;
+const TEXT_3XL: f32 = 24.0;
+const TEXT_4XL: f32 = 32.0;
 
 // Shadow layers
 fn shadow_subtle() -> Vec<BoxShadow> {
-    vec![
-        BoxShadow { color: rgba(0x00000033).into(), offset: point(px(0.0), px(1.0)), blur_radius: px(2.0), spread_radius: px(0.0), inset: false },
-    ]
+    vec![BoxShadow {
+        color: rgba(0x00000033).into(),
+        offset: point(px(0.0), px(1.0)),
+        blur_radius: px(2.0),
+        spread_radius: px(0.0),
+        inset: false,
+    }]
 }
 fn shadow_soft() -> Vec<BoxShadow> {
-    vec![
-        BoxShadow { color: rgba(0x00000044).into(), offset: point(px(0.0), px(4.0)), blur_radius: px(12.0), spread_radius: px(-2.0), inset: false },
-    ]
+    vec![BoxShadow {
+        color: rgba(0x00000044).into(),
+        offset: point(px(0.0), px(4.0)),
+        blur_radius: px(12.0),
+        spread_radius: px(-2.0),
+        inset: false,
+    }]
 }
 fn shadow_medium() -> Vec<BoxShadow> {
-    vec![
-        BoxShadow { color: rgba(0x00000055).into(), offset: point(px(0.0), px(8.0)), blur_radius: px(24.0), spread_radius: px(-4.0), inset: false },
-    ]
+    vec![BoxShadow {
+        color: rgba(0x00000055).into(),
+        offset: point(px(0.0), px(8.0)),
+        blur_radius: px(24.0),
+        spread_radius: px(-4.0),
+        inset: false,
+    }]
 }
 fn shadow_glow_violet() -> Vec<BoxShadow> {
-    vec![
-        BoxShadow { color: rgba(0x9257E844).into(), offset: point(px(0.0), px(0.0)), blur_radius: px(24.0), spread_radius: px(0.0), inset: false },
-    ]
+    vec![BoxShadow {
+        color: rgba(0x9257E844).into(),
+        offset: point(px(0.0), px(0.0)),
+        blur_radius: px(24.0),
+        spread_radius: px(0.0),
+        inset: false,
+    }]
 }
 fn shadow_glow_cyan() -> Vec<BoxShadow> {
-    vec![
-        BoxShadow { color: rgba(0x00D4FF44).into(), offset: point(px(0.0), px(0.0)), blur_radius: px(24.0), spread_radius: px(0.0), inset: false },
-    ]
+    vec![BoxShadow {
+        color: rgba(0x00D4FF44).into(),
+        offset: point(px(0.0), px(0.0)),
+        blur_radius: px(24.0),
+        spread_radius: px(0.0),
+        inset: false,
+    }]
 }
 
 /// Convert 0xRRGGBB or 0xRRGGBBAA to Rgba
@@ -156,7 +181,15 @@ fn rgb_a(hex: u32, alpha: f32) -> Rgba {
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum WizardStep {
-    Home, SourceChoice, LanguageDownload, Inspection, Tweaks, Build, Completion, Settings, About,
+    Home,
+    SourceChoice,
+    LanguageDownload,
+    Inspection,
+    Tweaks,
+    Build,
+    Completion,
+    Settings,
+    About,
 }
 
 #[derive(Clone)]
@@ -170,9 +203,17 @@ struct IsoSelection {
 
 impl IsoSelection {
     fn empty() -> Self {
-        Self { path: None, name: None, size_bytes: None, error: None, inspection: None }
+        Self {
+            path: None,
+            name: None,
+            size_bytes: None,
+            error: None,
+            inspection: None,
+        }
     }
-    fn is_valid(&self) -> bool { self.path.is_some() && self.error.is_none() }
+    fn is_valid(&self) -> bool {
+        self.path.is_some() && self.error.is_none()
+    }
 }
 
 struct NovaBuilderApp {
@@ -203,6 +244,7 @@ struct NovaBuilderApp {
     download_source: DownloadSource,
     // ESD state
     esd_catalog: Option<Vec<EsdCatalogEntry>>,
+    esd_catalog_error: Option<String>,
     esd_selected_entry: Option<EsdCatalogEntry>,
     esd_catalog_loading: bool,
     // DISM inspection state
@@ -230,22 +272,54 @@ impl NovaBuilderApp {
         self.dism_error = None;
 
         if !path.exists() {
-            self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some("Soubor neexistuje.".to_string()), inspection: None };
+            self.iso = IsoSelection {
+                path: Some(path),
+                name: None,
+                size_bytes: None,
+                error: Some("Soubor neexistuje.".to_string()),
+                inspection: None,
+            };
             return;
         }
         if !path.is_file() {
-            self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some("Vybraná cesta není soubor.".to_string()), inspection: None };
+            self.iso = IsoSelection {
+                path: Some(path),
+                name: None,
+                size_bytes: None,
+                error: Some("Vybraná cesta není soubor.".to_string()),
+                inspection: None,
+            };
             return;
         }
-        let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
+        let ext = path
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("")
+            .to_lowercase();
         if ext != "iso" {
-            self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some("Soubor nemá příponu .iso.".to_string()), inspection: None };
+            self.iso = IsoSelection {
+                path: Some(path),
+                name: None,
+                size_bytes: None,
+                error: Some("Soubor nemá příponu .iso.".to_string()),
+                inspection: None,
+            };
             return;
         }
-        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("unknown.iso").to_string();
+        let name = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("unknown.iso")
+            .to_string();
         match std::fs::metadata(&path) {
             Ok(m) => {
-                self.iso = IsoSelection { path: Some(path.clone()), name: Some(name), size_bytes: Some(m.len()), error: None, inspection: None };
+                self.iso = IsoSelection {
+                    path: Some(path.clone()),
+                    name: Some(name),
+                    size_bytes: Some(m.len()),
+                    error: None,
+                    inspection: None,
+                };
                 self.iso_loading = true;
                 self.operation = OperationState::running();
                 let (tx, rx) = std_mpsc::channel();
@@ -257,14 +331,23 @@ impl NovaBuilderApp {
                 });
             }
             Err(e) => {
-                self.iso = IsoSelection { path: Some(path), name: None, size_bytes: None, error: Some(format!("Nelze přečíst soubor: {}", e)), inspection: None };
-                self.operation = OperationState::fail(operation::OperationError::new("io_error", e.to_string()));
+                self.iso = IsoSelection {
+                    path: Some(path),
+                    name: None,
+                    size_bytes: None,
+                    error: Some(format!("Nelze přečíst soubor: {}", e)),
+                    inspection: None,
+                };
+                self.operation =
+                    OperationState::fail(operation::OperationError::new("io_error", e.to_string()));
             }
         }
     }
 
     fn begin_hw_check(&mut self) {
-        if self.hw_requested { return; }
+        if self.hw_requested {
+            return;
+        }
         self.hw_requested = true;
         self.hw_loading = true;
         let (tx, rx) = std_mpsc::channel();
@@ -290,7 +373,11 @@ impl NovaBuilderApp {
     // ═══════════════════════════════════════════════════════════════════════════
 
     fn glass_card(&self, elevated: bool) -> Div {
-        let bg = if elevated { rgb(COLOR_BG_ELEVATED) } else { rgb(COLOR_BG_DEEP) };
+        let bg = if elevated {
+            rgb(COLOR_BG_ELEVATED)
+        } else {
+            rgb(COLOR_BG_DEEP)
+        };
         div()
             .bg(bg)
             .rounded_md() // Subtle roundness
@@ -308,42 +395,74 @@ impl NovaBuilderApp {
             .shadow(shadow_subtle())
     }
 
-    fn section_header(&self, title: impl Into<String>, subtitle: Option<impl Into<String>>) -> impl IntoElement {
+    fn section_header(
+        &self,
+        title: impl Into<String>,
+        subtitle: Option<impl Into<String>>,
+    ) -> impl IntoElement {
         let title = title.into();
         let subtitle = subtitle.map(|s| s.into());
         div()
             .flex()
             .flex_col()
             .gap(px(SPACE_XS))
-            .child(div()
-                .text_size(px(TEXT_2XL))
-                .font_weight(FontWeight::BOLD)
-                .text_color(rgb(COLOR_TEXT_PRIMARY))
-                .child(title))
             .child(
-                if let Some(sub) = subtitle {
-                    div()
-                        .text_size(px(TEXT_BASE))
-                        .text_color(rgb(COLOR_TEXT_SECONDARY))
-                        .whitespace_normal()
-                        .child(sub)
-                        .into_any_element()
-                } else {
-                    div().into_any_element()
-                }
+                div()
+                    .text_size(px(TEXT_2XL))
+                    .font_weight(FontWeight::BOLD)
+                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                    .child(title),
             )
+            .child(if let Some(sub) = subtitle {
+                div()
+                    .text_size(px(TEXT_BASE))
+                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                    .whitespace_normal()
+                    .child(sub)
+                    .into_any_element()
+            } else {
+                div().into_any_element()
+            })
     }
 
     fn badge(&self, text: impl Into<String>, variant: BadgeVariant) -> impl IntoElement {
         let text = text.into();
         let (bg, border, text_color) = match variant {
-            BadgeVariant::Success => (rgb_a(COLOR_GLASS_GREEN, 0.15), rgb_a(COLOR_BORDER_SUCCESS, 0.5), rgb(COLOR_GLASS_GREEN)),
-            BadgeVariant::Warning => (rgb_a(COLOR_GLASS_AMBER, 0.15), rgb_a(COLOR_BORDER_WARNING, 0.5), rgb(COLOR_GLASS_AMBER)),
-            BadgeVariant::Error => (rgb_a(COLOR_GLASS_RED, 0.15), rgb_a(COLOR_BORDER_ERROR, 0.5), rgb(COLOR_GLASS_RED)),
-            BadgeVariant::Info => (rgb_a(COLOR_GLASS_CYAN, 0.15), rgb_a(COLOR_GLASS_CYAN, 0.5), rgb(COLOR_GLASS_CYAN)),
-            BadgeVariant::Violet => (rgb_a(COLOR_GLASS_VIOLET, 0.15), rgb_a(COLOR_BORDER_ACCENT, 0.5), rgb(COLOR_GLASS_VIOLET)),
-            BadgeVariant::Neutral => (rgb(COLOR_BG_HOVER), rgb(COLOR_BORDER_DEFAULT), rgb(COLOR_TEXT_SECONDARY)),
-            BadgeVariant::Primary => (rgb_a(COLOR_GLASS_VIOLET, 0.2), rgb(COLOR_BORDER_ACCENT), rgb(COLOR_TEXT_PRIMARY)),
+            BadgeVariant::Success => (
+                rgb_a(COLOR_GLASS_GREEN, 0.15),
+                rgb_a(COLOR_BORDER_SUCCESS, 0.5),
+                rgb(COLOR_GLASS_GREEN),
+            ),
+            BadgeVariant::Warning => (
+                rgb_a(COLOR_GLASS_AMBER, 0.15),
+                rgb_a(COLOR_BORDER_WARNING, 0.5),
+                rgb(COLOR_GLASS_AMBER),
+            ),
+            BadgeVariant::Error => (
+                rgb_a(COLOR_GLASS_RED, 0.15),
+                rgb_a(COLOR_BORDER_ERROR, 0.5),
+                rgb(COLOR_GLASS_RED),
+            ),
+            BadgeVariant::Info => (
+                rgb_a(COLOR_GLASS_CYAN, 0.15),
+                rgb_a(COLOR_GLASS_CYAN, 0.5),
+                rgb(COLOR_GLASS_CYAN),
+            ),
+            BadgeVariant::Violet => (
+                rgb_a(COLOR_GLASS_VIOLET, 0.15),
+                rgb_a(COLOR_BORDER_ACCENT, 0.5),
+                rgb(COLOR_GLASS_VIOLET),
+            ),
+            BadgeVariant::Neutral => (
+                rgb(COLOR_BG_HOVER),
+                rgb(COLOR_BORDER_DEFAULT),
+                rgb(COLOR_TEXT_SECONDARY),
+            ),
+            BadgeVariant::Primary => (
+                rgb_a(COLOR_GLASS_VIOLET, 0.2),
+                rgb(COLOR_BORDER_ACCENT),
+                rgb(COLOR_TEXT_PRIMARY),
+            ),
         };
         div()
             .px(px(SPACE_MD))
@@ -378,9 +497,10 @@ impl NovaBuilderApp {
                 .px(px(SPACE_LG))
                 .py(px(SPACE_MD))
                 .rounded_lg()
-                .bg(linear_gradient(90.0,
+                .bg(linear_gradient(
+                    90.0,
                     linear_color_stop(rgba(GRADIENT_COSMIC_START), 0.0),
-                    linear_color_stop(rgba(GRADIENT_COSMIC_END), 1.0)
+                    linear_color_stop(rgba(GRADIENT_COSMIC_END), 1.0),
                 ))
                 .shadow(shadow_glow_violet())
                 .text_color(rgb(COLOR_TEXT_PRIMARY))
@@ -419,7 +539,10 @@ impl NovaBuilderApp {
                 .font_weight(FontWeight::BOLD)
                 .text_size(px(TEXT_BASE))
                 .cursor_pointer()
-                .hover(|s| s.bg(rgb(COLOR_BG_HOVER)).border_color(rgb(COLOR_BORDER_ACCENT)))
+                .hover(|s| {
+                    s.bg(rgb(COLOR_BG_HOVER))
+                        .border_color(rgb(COLOR_BORDER_ACCENT))
+                })
                 .child(label)
         }
     }
@@ -445,7 +568,10 @@ impl NovaBuilderApp {
                 .text_size(px(TEXT_SM))
                 .cursor_pointer()
                 .text_color(rgb(COLOR_TEXT_SECONDARY))
-                .hover(|s| s.bg(rgb(COLOR_BG_HOVER)).text_color(rgb(COLOR_TEXT_PRIMARY)))
+                .hover(|s| {
+                    s.bg(rgb(COLOR_BG_HOVER))
+                        .text_color(rgb(COLOR_TEXT_PRIMARY))
+                })
                 .child(label)
         }
     }
@@ -461,8 +587,19 @@ impl NovaBuilderApp {
                     .flex()
                     .flex_row()
                     .justify_between()
-                    .child(div().text_size(px(TEXT_XS)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("{:.1}%", percent)))
-                    .child(div().text_size(px(TEXT_XS)).text_color(rgb(COLOR_TEXT_MUTED)).child("PROGRES"))
+                    .child(
+                        div()
+                            .text_size(px(TEXT_XS))
+                            .font_weight(FontWeight::BOLD)
+                            .text_color(rgb(COLOR_TEXT_PRIMARY))
+                            .child(format!("{:.1}%", percent)),
+                    )
+                    .child(
+                        div()
+                            .text_size(px(TEXT_XS))
+                            .text_color(rgb(COLOR_TEXT_MUTED))
+                            .child("PROGRES"),
+                    ),
             )
             .child(
                 div()
@@ -474,12 +611,13 @@ impl NovaBuilderApp {
                         div()
                             .h_full()
                             .w(px((pct / 100.0) * 100.0))
-                            .bg(linear_gradient(90.0,
+                            .bg(linear_gradient(
+                                90.0,
                                 linear_color_stop(rgba(accent_color), 0.0),
-                                linear_color_stop(rgba(accent_color).alpha(0.7), 1.0)
+                                linear_color_stop(rgba(accent_color).alpha(0.7), 1.0),
                             ))
-                            .rounded_full()
-                    )
+                            .rounded_full(),
+                    ),
             )
     }
 
@@ -492,8 +630,20 @@ impl NovaBuilderApp {
             .items_center()
             .justify_between()
             .py(px(SPACE_SM))
-            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child(label))
-            .child(div().text_size(px(TEXT_SM)).font_weight(FontWeight::MEDIUM).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child(value))
+            .child(
+                div()
+                    .text_size(px(TEXT_SM))
+                    .text_color(rgb(COLOR_TEXT_MUTED))
+                    .child(label),
+            )
+            .child(
+                div()
+                    .text_size(px(TEXT_SM))
+                    .font_weight(FontWeight::MEDIUM)
+                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                    .whitespace_normal()
+                    .child(value),
+            )
     }
 
     fn divider(&self) -> impl IntoElement {
@@ -569,20 +719,55 @@ impl NovaBuilderApp {
             )
     }
 
-    fn format_hw_cpu(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_cpu()) }
-    fn format_hw_ram(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_ram()) }
-    fn format_hw_disk(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_disk()) }
-    fn format_hw_tpm(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_tpm()) }
-    fn format_hw_secure_boot(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_secure_boot()) }
-    fn format_hw_uefi(&self) -> String { self.hw.as_ref().map_or("—".to_string(), |h| h.format_uefi()) }
-    fn hw_cpu_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.cpu_ok()) }
-    fn hw_ram_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.ram_ok()) }
-    fn hw_disk_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.disk_ok()) }
-    fn hw_tpm_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.tpm_ok()) }
-    fn hw_secure_boot_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.secure_boot_ok()) }
-    fn hw_uefi_ok(&self) -> bool { self.hw.as_ref().map_or(false, |h| h.uefi_ok()) }
+    fn format_hw_cpu(&self) -> String {
+        self.hw.as_ref().map_or("—".to_string(), |h| h.format_cpu())
+    }
+    fn format_hw_ram(&self) -> String {
+        self.hw.as_ref().map_or("—".to_string(), |h| h.format_ram())
+    }
+    fn format_hw_disk(&self) -> String {
+        self.hw
+            .as_ref()
+            .map_or("—".to_string(), |h| h.format_disk())
+    }
+    fn format_hw_tpm(&self) -> String {
+        self.hw.as_ref().map_or("—".to_string(), |h| h.format_tpm())
+    }
+    fn format_hw_secure_boot(&self) -> String {
+        self.hw
+            .as_ref()
+            .map_or("—".to_string(), |h| h.format_secure_boot())
+    }
+    fn format_hw_uefi(&self) -> String {
+        self.hw
+            .as_ref()
+            .map_or("—".to_string(), |h| h.format_uefi())
+    }
+    fn hw_cpu_ok(&self) -> bool {
+        self.hw.as_ref().map_or(false, |h| h.cpu_ok())
+    }
+    fn hw_ram_ok(&self) -> bool {
+        self.hw.as_ref().map_or(false, |h| h.ram_ok())
+    }
+    fn hw_disk_ok(&self) -> bool {
+        self.hw.as_ref().map_or(false, |h| h.disk_ok())
+    }
+    fn hw_tpm_ok(&self) -> bool {
+        self.hw.as_ref().map_or(false, |h| h.tpm_ok())
+    }
+    fn hw_secure_boot_ok(&self) -> bool {
+        self.hw.as_ref().map_or(false, |h| h.secure_boot_ok())
+    }
+    fn hw_uefi_ok(&self) -> bool {
+        self.hw.as_ref().map_or(false, |h| h.uefi_ok())
+    }
 
-    fn render_hw_row(&self, label: impl Into<String>, value: impl Into<String>, ok: bool) -> impl IntoElement {
+    fn render_hw_row(
+        &self,
+        label: impl Into<String>,
+        value: impl Into<String>,
+        ok: bool,
+    ) -> impl IntoElement {
         let label = label.into();
         let value = value.into();
         div()
@@ -605,18 +790,33 @@ impl NovaBuilderApp {
                     .min_w_0()
                     .child(
                         // Status tečka
-                        div()
-                            .size(px(8.0))
-                            .rounded_full()
-                            .bg(if ok { rgb(COLOR_GLASS_GREEN) } else { rgb(COLOR_TEXT_MUTED) })
+                        div().size(px(8.0)).rounded_full().bg(if ok {
+                            rgb(COLOR_GLASS_GREEN)
+                        } else {
+                            rgb(COLOR_TEXT_MUTED)
+                        }),
                     )
                     .child(
                         div()
                             .flex()
                             .flex_col()
                             .min_w_0()
-                            .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(label))
-                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_nowrap().overflow_hidden().text_ellipsis().child(value)),
+                            .child(
+                                div()
+                                    .text_size(px(TEXT_BASE))
+                                    .font_weight(FontWeight::BOLD)
+                                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                    .child(label),
+                            )
+                            .child(
+                                div()
+                                    .text_size(px(TEXT_SM))
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .whitespace_nowrap()
+                                    .overflow_hidden()
+                                    .text_ellipsis()
+                                    .child(value),
+                            ),
                     ),
             )
     }
@@ -664,11 +864,11 @@ impl NovaBuilderApp {
                                                 .min_w_0()
                                                 .px(px(SPACE_MD))
                                                 .py(px(SPACE_SM))
-                                                .bg(rgb_a(COLOR_GLASS_GREEN, 0.1))
+                                                .bg(rgb_a(COLOR_GLASS_VIOLET, 0.1))
                                                 .rounded_lg()
                                                 .border(px(1.0))
-                                                .border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5))
-                                                .text_color(rgb(COLOR_GLASS_GREEN))
+                                                .border_color(rgb_a(COLOR_BORDER_ACCENT, 0.5))
+                                                .text_color(rgb(COLOR_GLASS_VIOLET))
                                                 .font_weight(FontWeight::BOLD)
                                                 .text_size(px(TEXT_BASE))
                                                 .child(format!("Vybráno: {} ({})", name, NovaBuilderApp::format_size(size)))
@@ -752,8 +952,8 @@ impl NovaBuilderApp {
                             .child(
                                 if self.esd_catalog_loading {
                                     div().text_color(rgb(COLOR_TEXT_SECONDARY)).child("Načítání ESD katalogu z Microsoftu…").into_any_element()
-                                } else if esd_catalog.is_some() {
-                                    div().text_color(rgb(COLOR_GLASS_GREEN)).child(format!("Katalog načten ({} položek).", esd_catalog.as_ref().unwrap().len())).into_any_element()
+                                } else if let Some(catalog) = &esd_catalog {
+                                    div().text_color(rgb(COLOR_GLASS_GREEN)).child(format!("Katalog načten ({} položek).", catalog.len())).into_any_element()
                                 } else {
                                     self.btn_primary("Načíst ESD katalog", false)
                                         .id("fetch-catalog-btn")
@@ -763,14 +963,19 @@ impl NovaBuilderApp {
                                                 let client = reqwest::Client::builder()
                                                     .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
                                                     .timeout(std::time::Duration::from_secs(30))
-                                                    .build()
-                                                    .expect("HTTP client");
-                                                let result = download::fetch_esd_catalog(&client).await;
+                                                    .build();
+                                                let result = match client {
+                                                    Ok(client) => download::fetch_esd_catalog(&client).await,
+                                                    Err(error) => Err(download::DownloadError::NetworkError(format!("HTTP klient se nepodařilo vytvořit: {error}"))),
+                                                };
                                                 this.update(cx, |this, cx| {
                                                     this.esd_catalog_loading = false;
                                                     match result {
-                                                        Ok(catalog) => this.esd_catalog = Some(catalog),
-                                                        Err(e) => this.download_blocked_reason = Some(e.to_string()),
+                                                        Ok(catalog) => {
+                                                            this.esd_catalog = Some(catalog);
+                                                            this.esd_catalog_error = None;
+                                                        }
+                                                        Err(e) => this.esd_catalog_error = Some(e.to_string()),
                                                     }
                                                     cx.notify();
                                                 });
@@ -780,7 +985,10 @@ impl NovaBuilderApp {
                                         }))
                                         .into_any_element()
                                 }
-                            ),
+                            )
+                            .children(self.esd_catalog_error.iter().map(|error| {
+                                div().text_color(rgb(COLOR_GLASS_RED)).whitespace_normal().child(format!("Katalog se nepodařilo načíst: {error}"))
+                            })),
                     )
             )
             .child(
@@ -893,8 +1101,8 @@ impl NovaBuilderApp {
                         TweakCategory::all().iter().map(|cat| {
                             let is_sel = self.tweak_selection.is_enabled(*cat);
                             let cat_key = *cat;
-                            let bg = if is_sel { rgb_a(COLOR_GLASS_GREEN, 0.1) } else { rgb(COLOR_BG_ELEVATED) };
-                            let border = if is_sel { rgb_a(COLOR_BORDER_SUCCESS, 0.5) } else { rgb(COLOR_BORDER_DEFAULT) };
+                            let bg = if is_sel { rgb_a(COLOR_GLASS_VIOLET, 0.1) } else { rgb(COLOR_BG_ELEVATED) };
+                            let border = if is_sel { rgb_a(COLOR_BORDER_ACCENT, 0.5) } else { rgb(COLOR_BORDER_DEFAULT) };
                             let cat_label = cat_label_str(*cat);
                             let cat_id = format!("tweak-{}", cat_label);
                             self.glass_card(false)
@@ -951,13 +1159,13 @@ impl NovaBuilderApp {
                                                     div()
                                                         .px(px(SPACE_MD))
                                                         .py(px(SPACE_XS))
-                                                        .bg(if is_sel { rgb_a(COLOR_GLASS_GREEN, 0.15) } else { rgb(COLOR_BG_HOVER) })
+                                                        .bg(if is_sel { rgb_a(COLOR_GLASS_VIOLET, 0.15) } else { rgb(COLOR_BG_HOVER) })
                                                         .rounded_full()
                                                         .border(px(1.0))
-                                                        .border_color(if is_sel { rgb_a(COLOR_BORDER_SUCCESS, 0.5) } else { rgb(COLOR_BORDER_DEFAULT) })
+                                                        .border_color(if is_sel { rgb_a(COLOR_BORDER_ACCENT, 0.5) } else { rgb(COLOR_BORDER_DEFAULT) })
                                                         .text_size(px(TEXT_XS))
                                                         .font_weight(FontWeight::BOLD)
-                                                        .text_color(if is_sel { rgb(COLOR_GLASS_GREEN) } else { rgb(COLOR_TEXT_SECONDARY) })
+                                                        .text_color(if is_sel { rgb(COLOR_GLASS_VIOLET) } else { rgb(COLOR_TEXT_SECONDARY) })
                                                         .child(if is_sel { "Zapnuto" } else { "Vypnuto" }),
                                                 ),
                                         ),
@@ -979,7 +1187,15 @@ impl NovaBuilderApp {
     fn render_build_step(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
         let iso = &self.iso;
         let enabled_cats = self.tweak_selection.enabled_list();
-        let tweaks_display = if enabled_cats.is_empty() { "Žádné".to_string() } else { enabled_cats.iter().map(|c| cat_label_str(*c)).collect::<Vec<_>>().join(", ") };
+        let tweaks_display = if enabled_cats.is_empty() {
+            "Žádné".to_string()
+        } else {
+            enabled_cats
+                .iter()
+                .map(|c| cat_label_str(*c))
+                .collect::<Vec<_>>()
+                .join(", ")
+        };
 
         let hash_status_str = self.hash_verification.as_ref().map(|hv| match hv.status {
             HashStatus::Verified => "Verified",
@@ -987,10 +1203,16 @@ impl NovaBuilderApp {
             HashStatus::NotVerified => "NotVerified",
             HashStatus::OutdatedCatalog => "OutdatedCatalog",
         });
-        let tweak_map: std::collections::HashMap<TweakCategory, bool> = TweakCategory::all().iter().map(|c| (*c, self.tweak_selection.is_enabled(*c))).collect();
+        let tweak_map: std::collections::HashMap<TweakCategory, bool> = TweakCategory::all()
+            .iter()
+            .map(|c| (*c, self.tweak_selection.is_enabled(*c)))
+            .collect();
         let plan = PipelinePlan::generate(
             iso.is_valid(),
-            iso.inspection.as_ref().map(|i| i.is_windows_media).unwrap_or(false),
+            iso.inspection
+                .as_ref()
+                .map(|i| i.is_windows_media)
+                .unwrap_or(false),
             hash_status_str,
             &tweak_map,
         );
@@ -1020,17 +1242,17 @@ impl NovaBuilderApp {
                         )
                         .into_any_element()
                 } else {
-                    self.glass_card_accent(COLOR_BORDER_SUCCESS)
-                        .p(px(SPACE_LG))
+                    self.glass_card_accent(COLOR_BORDER_ACCENT)
+                        .p(px(SPACE_MD))
                         .child(
                             div()
                                 .flex()
                                 .flex_col()
-                                .gap(px(SPACE_MD))
-                                .child(div().text_size(px(TEXT_XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("✅ Plán připraven — všechny blokující podmínky splněny"))
-                                .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(
+                                .gap(px(SPACE_SM))
+                                .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_VIOLET)).child("Dry-run plán zkontrolován"))
+                                .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(
                                     if plan.warnings.is_empty() {
-                                        "Žádná varování.".to_string()
+                                        "ISO se v této verzi neupravuje ani nevytváří.".to_string()
                                     } else {
                                         format!("Varování: {}", plan.warnings.join("; "))
                                     }
@@ -1144,11 +1366,11 @@ impl NovaBuilderApp {
                                                 StepStatus::Warning => ("⚠️", rgb_a(COLOR_GLASS_AMBER, 0.1), rgb_a(COLOR_BORDER_WARNING, 0.5), rgb(COLOR_GLASS_AMBER)),
                                                 StepStatus::Planned => ("📋", rgb(COLOR_BG_ELEVATED), rgb(COLOR_BORDER_DEFAULT), rgb(COLOR_TEXT_SECONDARY)),
                                             };
-                                            let risk_hex = match step.risk {
+                                            let _risk_hex = match step.risk {
                                                 crate::pipeline::StepRisk::Critical => COLOR_GLASS_RED,
                                                 crate::pipeline::StepRisk::High => 0xDD6B20,
                                                 crate::pipeline::StepRisk::Medium => COLOR_GLASS_AMBER,
-                                                crate::pipeline::StepRisk::Low => COLOR_GLASS_GREEN,
+                                                crate::pipeline::StepRisk::Low => COLOR_TEXT_SECONDARY,
                                                 crate::pipeline::StepRisk::None => COLOR_TEXT_SECONDARY,
                                             };
                                             let impl_badge = if step.implemented { "IMPLEMENTED" } else { "PLANNED/NOT IMPLEMENTED" };
@@ -1174,9 +1396,7 @@ impl NovaBuilderApp {
                                                                 .child(self.badge(&format!("Risk: {:?}", step.risk), BadgeVariant::Neutral))
                                                                 .child(self.badge(impl_badge, BadgeVariant::Neutral)),
                                                         )
-                                                        .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(step.description.clone()))
-                                                        .child(div().text_size(px(TEXT_XS)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child(format!("Prerequisites: {}", step.prerequisites.join("; "))))
-                                                        .child(div().text_size(px(TEXT_XS)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child(format!("Action: {}", step.what_it_does)))
+                                                .child(div().text_size(px(TEXT_XS)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(step.description.clone()))
                                                         .child(
                                                             if let Some(reason) = &step.blocked_reason {
                                                                 div().p(px(SPACE_SM)).bg(rgb_a(COLOR_GLASS_RED, 0.1)).rounded_md().border(px(1.0)).border_color(rgb_a(COLOR_BORDER_ERROR, 0.5)).text_size(px(TEXT_XS)).text_color(rgb(COLOR_GLASS_RED)).child(format!("Blokováno: {}", reason)).into_any_element()
@@ -1265,13 +1485,13 @@ impl NovaBuilderApp {
                                 .flex_col()
                                 .flex_1()
                                 .min_w_0()
-                                .p(px(SPACE_LG))
-                                .bg(rgb_a(COLOR_GLASS_GREEN, 0.1))
+                                .p(px(SPACE_MD))
+                                .bg(rgb_a(COLOR_BG_ELEVATED, 0.8))
                                 .rounded_lg()
                                 .border(px(1.0))
-                                .border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5))
-                                .text_color(rgb(COLOR_GLASS_GREEN))
-                                .max_h(px(300.0))
+                                .border_color(rgb(COLOR_BORDER_DEFAULT))
+                                .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                .max_h(px(120.0))
                                 .font_family("Consolas")
                                 .text_size(px(TEXT_XS))
                                 .whitespace_normal()
@@ -1292,8 +1512,8 @@ impl NovaBuilderApp {
             .items_center()
             .size_full()
             .gap(px(SPACE_LG))
-            .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("Plán připraven — úprava ISO zatím není implementována"))
-            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().text_center().child("Tato verze Builderu je maketa: vybrané ISO a základní tweaky jsou zatím jen plán, žádný výstupní soubor nevznikl."))
+            .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("Kontrola dokončena"))
+            .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().text_center().child("V této verzi se upravený instalační soubor ještě nevytváří. Vybrané ISO a volby zůstávají pouze v tomto běhu aplikace."))
             .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().text_center().child("Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE."))
     }
 
@@ -1387,8 +1607,12 @@ impl NovaBuilderApp {
                 let entry = download::find_esd_entry(&catalog, lang).map_err(|e| {
                     DownloadError::NoMatchingEntry(format!("ESD položka nenalezena: {}", e))
                 })?;
-                Ok::<(download::EsdCatalogEntry, String), DownloadError>((entry.clone(), entry.esd_url.clone()))
-            }).await;
+                Ok::<(download::EsdCatalogEntry, String), DownloadError>((
+                    entry.clone(),
+                    entry.esd_url.clone(),
+                ))
+            })
+            .await;
 
             match esd_result {
                 Ok((entry, _url)) => {
@@ -1397,15 +1621,21 @@ impl NovaBuilderApp {
                         this.download_url = Some(entry.esd_url.clone());
                     });
 
-                    let download_result = download::download_esd(client, &entry, progress_tx, cancel_rx).await;
+                    let download_result =
+                        download::download_esd(client, &entry, progress_tx, cancel_rx).await;
                     match download_result {
                         Ok(_path) => {}
                         Err(e) => {
                             this.update(cx, |this, _cx| {
                                 this.download_progress = Some(DownloadProgress {
-                                    downloaded_bytes: 0, total_bytes: None, speed_bytes_per_sec: 0.0,
-                                    percent: 0.0, cancelled: matches!(e, download::DownloadError::Cancelled),
-                                    error: Some(e.to_string()), finished: false, file_path: None,
+                                    downloaded_bytes: 0,
+                                    total_bytes: None,
+                                    speed_bytes_per_sec: 0.0,
+                                    percent: 0.0,
+                                    cancelled: matches!(e, download::DownloadError::Cancelled),
+                                    error: Some(e.to_string()),
+                                    finished: false,
+                                    file_path: None,
                                 });
                                 if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
                                     this.download_blocked = true;
@@ -1420,7 +1650,9 @@ impl NovaBuilderApp {
                     let script_path = "assets/Fido.ps1";
                     let fb_result = tokio::task::spawn_blocking(move || {
                         fido::run_fido(script_path, lang.microsoft_code())
-                    }).await.unwrap_or_else(|e| Err(format!("spawn_blocking selhal: {}", e)));
+                    })
+                    .await
+                    .unwrap_or_else(|e| Err(format!("spawn_blocking selhal: {}", e)));
                     match fb_result {
                         Ok(url) => {
                             this.update(cx, |this, _cx| {
@@ -1431,17 +1663,27 @@ impl NovaBuilderApp {
                                 filename: format!("Windows11_{}.iso", lang.microsoft_code()),
                                 language: lang,
                             };
-                            let download_result = download::download_iso(client, info, progress_tx, cancel_rx).await;
+                            let download_result =
+                                download::download_iso(client, info, progress_tx, cancel_rx).await;
                             match download_result {
                                 Ok(_path) => {}
                                 Err(e) => {
                                     this.update(cx, |this, _cx| {
                                         this.download_progress = Some(DownloadProgress {
-                                            downloaded_bytes: 0, total_bytes: None, speed_bytes_per_sec: 0.0,
-                                            percent: 0.0, cancelled: matches!(e, download::DownloadError::Cancelled),
-                                            error: Some(e.to_string()), finished: false, file_path: None,
+                                            downloaded_bytes: 0,
+                                            total_bytes: None,
+                                            speed_bytes_per_sec: 0.0,
+                                            percent: 0.0,
+                                            cancelled: matches!(
+                                                e,
+                                                download::DownloadError::Cancelled
+                                            ),
+                                            error: Some(e.to_string()),
+                                            finished: false,
+                                            file_path: None,
                                         });
-                                        if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                        if matches!(e, download::DownloadError::MicrosoftBlocked(_))
+                                        {
                                             this.download_blocked = true;
                                             this.download_blocked_reason = Some(e.to_string());
                                         }
@@ -1452,7 +1694,8 @@ impl NovaBuilderApp {
                         Err(e) => {
                             this.update(cx, |this, _cx| {
                                 this.download_blocked = true;
-                                this.download_blocked_reason = Some(format!("ESD katalog i Fido fallback selhaly: {}", e));
+                                this.download_blocked_reason =
+                                    Some(format!("ESD katalog i Fido fallback selhaly: {}", e));
                             });
                         }
                     }
@@ -1500,7 +1743,8 @@ impl NovaBuilderApp {
                                 this.download_url = Some(info.url.clone());
                             });
 
-                            let download_result = download::download_iso(client, info, progress_tx, cancel_rx).await;
+                            let download_result =
+                                download::download_iso(client, info, progress_tx, cancel_rx).await;
                             match download_result {
                                 Ok(_path) => {
                                     // Download completed, progress will be updated by the channel
@@ -1512,12 +1756,16 @@ impl NovaBuilderApp {
                                             total_bytes: None,
                                             speed_bytes_per_sec: 0.0,
                                             percent: 0.0,
-                                            cancelled: matches!(e, download::DownloadError::Cancelled),
+                                            cancelled: matches!(
+                                                e,
+                                                download::DownloadError::Cancelled
+                                            ),
                                             error: Some(e.to_string()),
                                             finished: false,
                                             file_path: None,
                                         });
-                                        if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                        if matches!(e, download::DownloadError::MicrosoftBlocked(_))
+                                        {
                                             this.download_blocked = true;
                                             this.download_blocked_reason = Some(e.to_string());
                                         }
@@ -1567,7 +1815,9 @@ impl NovaBuilderApp {
                             });
 
                             if let Some(entry) = entry_opt {
-                                let download_result = download::download_esd(client, &entry, progress_tx, cancel_rx).await;
+                                let download_result =
+                                    download::download_esd(client, &entry, progress_tx, cancel_rx)
+                                        .await;
                                 match download_result {
                                     Ok(_path) => {}
                                     Err(e) => {
@@ -1577,12 +1827,18 @@ impl NovaBuilderApp {
                                                 total_bytes: None,
                                                 speed_bytes_per_sec: 0.0,
                                                 percent: 0.0,
-                                                cancelled: matches!(e, download::DownloadError::Cancelled),
+                                                cancelled: matches!(
+                                                    e,
+                                                    download::DownloadError::Cancelled
+                                                ),
                                                 error: Some(e.to_string()),
                                                 finished: false,
                                                 file_path: None,
                                             });
-                                            if matches!(e, download::DownloadError::MicrosoftBlocked(_)) {
+                                            if matches!(
+                                                e,
+                                                download::DownloadError::MicrosoftBlocked(_)
+                                            ) {
                                                 this.download_blocked = true;
                                                 this.download_blocked_reason = Some(e.to_string());
                                             }
@@ -1616,11 +1872,32 @@ impl NovaBuilderApp {
         });
     }
 
-    fn render_nav_item(&self, label: &str, target: WizardStep, current: WizardStep, cx: &mut gpui::Context<Self>, enabled: bool) -> impl IntoElement {
+    fn render_nav_item(
+        &self,
+        label: &str,
+        target: WizardStep,
+        current: WizardStep,
+        cx: &mut gpui::Context<Self>,
+        enabled: bool,
+    ) -> impl IntoElement {
         let active = target == current && enabled;
-        let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
-        let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
-        let text_color = if !enabled { rgb(COLOR_TEXT_DISABLED) } else if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
+        let bg = if active {
+            rgb_a(COLOR_GLASS_VIOLET, 0.2)
+        } else {
+            rgb(COLOR_BG_ELEVATED)
+        };
+        let border = if active {
+            rgb(COLOR_BORDER_ACCENT)
+        } else {
+            rgb(COLOR_BORDER_DEFAULT)
+        };
+        let text_color = if !enabled {
+            rgb(COLOR_TEXT_DISABLED)
+        } else if active {
+            rgb(COLOR_TEXT_PRIMARY)
+        } else {
+            rgb(COLOR_TEXT_SECONDARY)
+        };
         let base = div()
             .flex()
             .flex_row()
@@ -1633,7 +1910,11 @@ impl NovaBuilderApp {
             .border(px(1.0))
             .border_color(border)
             .text_color(text_color)
-            .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+            .font_weight(if active {
+                FontWeight::BOLD
+            } else {
+                FontWeight::NORMAL
+            })
             .text_size(px(TEXT_SM))
             .id(label.to_string())
             .child(label.to_string());
@@ -1660,7 +1941,7 @@ impl NovaBuilderApp {
                     .text_color(rgb(COLOR_GLASS_RED))
                     .whitespace_normal()
                     .child(format!("Chyba: {}", err))
-                    .into_any_element()
+                    .into_any_element(),
             );
             return elements;
         }
@@ -1671,7 +1952,7 @@ impl NovaBuilderApp {
                 .text_color(rgb(COLOR_TEXT_SECONDARY))
                 .whitespace_normal()
                 .child(format!("Soubor: {}", result.wim_path))
-                .into_any_element()
+                .into_any_element(),
         );
 
         elements.push(
@@ -1680,7 +1961,7 @@ impl NovaBuilderApp {
                 .text_color(rgb(COLOR_TEXT_SECONDARY))
                 .whitespace_normal()
                 .child(format!("Počet edic (indexů): {}", result.image_count))
-                .into_any_element()
+                .into_any_element(),
         );
 
         for img in &result.images {
@@ -1703,14 +1984,61 @@ impl NovaBuilderApp {
                                     .items_center()
                                     .gap(px(SPACE_MD))
                                     .flex_wrap()
-                                    .child(div().font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child(format!("Index {}: {}", img.index, img.name)))
-                                    .child(if img.is_pro { div().px(px(SPACE_MD)).py(px(SPACE_XS)).bg(rgb_a(COLOR_GLASS_GREEN, 0.2)).rounded_md().border(px(1.0)).border_color(rgb_a(COLOR_BORDER_SUCCESS, 0.5)).text_size(px(TEXT_XS)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_GLASS_GREEN)).child("Pro").into_any_element() } else { div().into_any_element() })
+                                    .child(
+                                        div()
+                                            .font_weight(FontWeight::BOLD)
+                                            .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                            .child(format!("Index {}: {}", img.index, img.name)),
+                                    )
+                                    .child(if img.is_pro {
+                                        div()
+                                            .px(px(SPACE_MD))
+                                            .py(px(SPACE_XS))
+                                            .bg(rgb_a(COLOR_GLASS_VIOLET, 0.15))
+                                            .rounded_md()
+                                            .border(px(1.0))
+                                            .border_color(rgb_a(COLOR_BORDER_ACCENT, 0.5))
+                                            .text_size(px(TEXT_XS))
+                                            .font_weight(FontWeight::BOLD)
+                                            .text_color(rgb(COLOR_GLASS_VIOLET))
+                                            .child("Pro")
+                                            .into_any_element()
+                                    } else {
+                                        div().into_any_element()
+                                    }),
                             )
-                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Edice: {} | Popis: {}", img.edition, img.description)))
-                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Architektura: {} | Build: {} | Verze: {} | Jazyk: {}", img.architecture, img.build, img.version, img.language)))
-                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child(format!("Velikost: {}", NovaBuilderApp::format_size(img.size_bytes))))
+                            .child(
+                                div()
+                                    .text_size(px(TEXT_SM))
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .whitespace_normal()
+                                    .child(format!(
+                                        "Edice: {} | Popis: {}",
+                                        img.edition, img.description
+                                    )),
+                            )
+                            .child(
+                                div()
+                                    .text_size(px(TEXT_SM))
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .whitespace_normal()
+                                    .child(format!(
+                                        "Architektura: {} | Build: {} | Verze: {} | Jazyk: {}",
+                                        img.architecture, img.build, img.version, img.language
+                                    )),
+                            )
+                            .child(
+                                div()
+                                    .text_size(px(TEXT_SM))
+                                    .text_color(rgb(COLOR_TEXT_SECONDARY))
+                                    .whitespace_normal()
+                                    .child(format!(
+                                        "Velikost: {}",
+                                        NovaBuilderApp::format_size(img.size_bytes)
+                                    )),
+                            ),
                     )
-                    .into_any_element()
+                    .into_any_element(),
             );
         }
 
@@ -1763,7 +2091,12 @@ impl Render for NovaBuilderApp {
                     self.iso_inspection_complete = true;
                     let catalog = HashCatalog::load_or_fetch();
                     self.catalog = Some(catalog.clone());
-                    self.hash_verification = Some(verify_hash(self.iso.inspection.as_ref().and_then(|i| i.sha256.clone()), &catalog, matches!(self.download_state, DownloadState::Downloaded), self.language));
+                    self.hash_verification = Some(verify_hash(
+                        self.iso.inspection.as_ref().and_then(|i| i.sha256.clone()),
+                        &catalog,
+                        matches!(self.download_state, DownloadState::Downloaded),
+                        self.language,
+                    ));
                     // Automatically trigger DISM inspection for ISO
                     if self.iso.is_valid() {
                         if let Some(path) = &self.iso.path {
@@ -1788,7 +2121,10 @@ impl Render for NovaBuilderApp {
         }
 
         // Handle DISM ESD inspection (triggered after ESD download completes)
-        if self.dism_inspection_loading && self.dism_esd_result.is_none() && self.dism_error.is_none() {
+        if self.dism_inspection_loading
+            && self.dism_esd_result.is_none()
+            && self.dism_error.is_none()
+        {
             if let Some(progress) = &self.download_progress {
                 if progress.finished && matches!(self.download_source, DownloadSource::Esd) {
                     if let Some(file_path) = &progress.file_path {
@@ -1806,7 +2142,10 @@ impl Render for NovaBuilderApp {
         }
 
         // Handle DISM ISO inspection (triggered after ISO inspection completes)
-        if self.dism_inspection_loading && self.dism_iso_result.is_none() && self.dism_error.is_none() {
+        if self.dism_inspection_loading
+            && self.dism_iso_result.is_none()
+            && self.dism_error.is_none()
+        {
             if self.iso.is_valid() {
                 if let Some(path) = &self.iso.path {
                     self.dism_inspection_loading = true;
@@ -1845,9 +2184,13 @@ impl Render for NovaBuilderApp {
             .flex()
             .flex_col()
             .size_full()
-            .bg(linear_gradient(135.0, linear_color_stop(rgb(COLOR_BG_DEEPEST), 0.0), linear_color_stop(rgb(COLOR_BG_DEEP), 1.0)))
+            .bg(linear_gradient(
+                135.0,
+                linear_color_stop(rgb(COLOR_BG_DEEPEST), 0.0),
+                linear_color_stop(rgb(COLOR_BG_DEEP), 1.0),
+            ))
             .text_color(rgb(COLOR_TEXT_PRIMARY))
-            .font_family("Exo 2, Segoe UI")
+            .font_family("Exo 2")
             .child(
                 div()
                     .flex()
@@ -1865,7 +2208,12 @@ impl Render for NovaBuilderApp {
                             .flex_1()
                             .min_w_0()
                             .window_control_area(WindowControlArea::Drag)
-                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child("NØVA OS™ Builder")),
+                            .child(
+                                div()
+                                    .text_size(px(TEXT_SM))
+                                    .text_color(rgb(COLOR_TEXT_MUTED))
+                                    .child("NØVA OS™ Builder"),
+                            ),
                     )
                     .child(
                         div()
@@ -1883,7 +2231,9 @@ impl Render for NovaBuilderApp {
                                     .cursor_pointer()
                                     .hover(|s| s.bg(rgb(COLOR_BG_ACTIVE)))
                                     .id("min-btn")
-                                    .on_click(cx.listener(|_this, _, window, _| { window.minimize_window(); }))
+                                    .on_click(cx.listener(|_this, _, window, _| {
+                                        window.minimize_window();
+                                    }))
                                     .child("—"),
                             )
                             .child(
@@ -1897,7 +2247,9 @@ impl Render for NovaBuilderApp {
                                     .cursor_pointer()
                                     .hover(|s| s.bg(rgb_a(COLOR_GLASS_RED, 0.2)))
                                     .id("close-btn")
-                                    .on_click(cx.listener(|_this, _, window, _| { window.remove_window(); }))
+                                    .on_click(cx.listener(|_this, _, window, _| {
+                                        window.remove_window();
+                                    }))
                                     .child("✕"),
                             ),
                     ),
@@ -1925,25 +2277,90 @@ impl Render for NovaBuilderApp {
                                     .flex()
                                     .flex_col()
                                     .gap(px(SPACE_XS))
-                                    .child(div().text_size(px(TEXT_2XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("NØVA OS™"))
-                                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child("Builder v0.1.0 • Pro x64")),
+                                    .child(
+                                        div()
+                                            .text_size(px(TEXT_2XL))
+                                            .font_weight(FontWeight::BOLD)
+                                            .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                            .child("NØVA OS™"),
+                                    )
+                                    .child(
+                                        div()
+                                            .text_size(px(TEXT_SM))
+                                            .text_color(rgb(COLOR_TEXT_MUTED))
+                                            .child("Builder v0.1.0 • Pro x64"),
+                                    ),
                             )
                             .child(
                                 div()
                                     .flex()
                                     .flex_col()
                                     .gap(px(SPACE_SM))
-                                    .child(self.render_nav_item("Domů", WizardStep::Home, step, cx, true))
-                                    .child(self.render_nav_item("Zdroj", WizardStep::SourceChoice, step, cx, true))
-                                    .child(self.render_nav_item("Jazyk/Stazeni", WizardStep::LanguageDownload, step, cx, true))
-                                    .child(self.render_nav_item("Inspekce", WizardStep::Inspection, step, cx, self.iso.is_valid()))
-                                    .child(self.render_nav_item("Základní tweaky", WizardStep::Tweaks, step, cx, self.source_ready))
-                                    .child(self.render_nav_item("Sestavení média", WizardStep::Build, step, cx, self.source_ready))
-                                    .child(self.render_nav_item("Dokončení", WizardStep::Completion, step, cx, self.source_ready)),
+                                    .child(self.render_nav_item(
+                                        "Domů",
+                                        WizardStep::Home,
+                                        step,
+                                        cx,
+                                        true,
+                                    ))
+                                    .child(self.render_nav_item(
+                                        "Zdroj",
+                                        WizardStep::SourceChoice,
+                                        step,
+                                        cx,
+                                        true,
+                                    ))
+                                    .child(self.render_nav_item(
+                                        "Jazyk/Stazeni",
+                                        WizardStep::LanguageDownload,
+                                        step,
+                                        cx,
+                                        true,
+                                    ))
+                                    .child(self.render_nav_item(
+                                        "Inspekce",
+                                        WizardStep::Inspection,
+                                        step,
+                                        cx,
+                                        self.iso.is_valid(),
+                                    ))
+                                    .child(self.render_nav_item(
+                                        "Základní tweaky",
+                                        WizardStep::Tweaks,
+                                        step,
+                                        cx,
+                                        self.source_ready,
+                                    ))
+                                    .child(self.render_nav_item(
+                                        "Sestavení média",
+                                        WizardStep::Build,
+                                        step,
+                                        cx,
+                                        self.source_ready,
+                                    ))
+                                    .child(self.render_nav_item(
+                                        "Dokončení",
+                                        WizardStep::Completion,
+                                        step,
+                                        cx,
+                                        self.source_ready,
+                                    )),
                             )
                             .child(div().flex_1())
-                            .child(self.render_nav_item("Nastavení", WizardStep::Settings, step, cx, true))
-                            .child(self.render_nav_item("Informace o NØVA OS™", WizardStep::About, step, cx, true)),
+                            .child(self.render_nav_item(
+                                "Nastavení",
+                                WizardStep::Settings,
+                                step,
+                                cx,
+                                true,
+                            ))
+                            .child(self.render_nav_item(
+                                "Informace o NØVA OS™",
+                                WizardStep::About,
+                                step,
+                                cx,
+                                true,
+                            )),
                     )
                     .child(
                         div()
@@ -1952,44 +2369,93 @@ impl Render for NovaBuilderApp {
                             .flex_1()
                             .min_w_0()
                             .w_full()
-                            .p(px(SPACE_XL))
+                            .p(px(SPACE_LG))
                             .id("scroll-content")
-                                                        .child(
+                            .child(
                                 div()
                                     .flex()
                                     .flex_row()
                                     .justify_between()
                                     .items_center()
-                                    .mb(px(SPACE_XL))
-                                    .gap(px(SPACE_LG))
+                                    .mb(px(SPACE_MD))
+                                    .gap(px(SPACE_MD))
                                     .child(
                                         div()
                                             .flex()
                                             .flex_col()
                                             .gap(px(SPACE_XS))
                                             .min_w_0()
-                                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).child(match step {
-                                                WizardStep::Home => "Domů / Přehled".to_string(),
-                                                WizardStep::SourceChoice => "Zdroj Windows / Krok 2".to_string(),
-                                                WizardStep::LanguageDownload => "Jazyk a stazeni / Krok 3".to_string(),
-                                                WizardStep::Inspection => "Inspekce a hash / Krok 4".to_string(),
-                                                WizardStep::Tweaks => "Zakladni tweaky / Krok 5".to_string(),
-                                                WizardStep::Build => "Sestaveni / Krok 6".to_string(),
-                                                WizardStep::Completion => "Dokončení".to_string(),
-                                                WizardStep::Settings => "Nastavení".to_string(),
-                                                WizardStep::About => "Informace".to_string(),
-                                            }))
-                                            .child(div().text_size(px(TEXT_3XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).whitespace_normal().child(match step {
-                                                WizardStep::Home => "NØVA OS™ Builder".to_string(),
-                                                WizardStep::SourceChoice => "Výběr zdroje Windows".to_string(),
-                                                WizardStep::LanguageDownload => "Jazyk a stažení".to_string(),
-                                                WizardStep::Inspection => "Inspekce a ověření".to_string(),
-                                                WizardStep::Tweaks => "Základní univerzální tweaky".to_string(),
-                                                WizardStep::Build => "Přehled připraveného plánu".to_string(),
-                                                WizardStep::Completion => "Sestavení dokončeno".to_string(),
-                                                WizardStep::Settings => "Nastavení".to_string(),
-                                                WizardStep::About => "Informace o NØVA OS™".to_string(),
-                                            })),
+                                            .child(
+                                                div()
+                                                    .text_size(px(TEXT_SM))
+                                                    .text_color(rgb(COLOR_TEXT_MUTED))
+                                                    .child(match step {
+                                                        WizardStep::Home => {
+                                                            "Domů / Přehled".to_string()
+                                                        }
+                                                        WizardStep::SourceChoice => {
+                                                            "Zdroj Windows / Krok 2".to_string()
+                                                        }
+                                                        WizardStep::LanguageDownload => {
+                                                            "Jazyk a stazeni / Krok 3".to_string()
+                                                        }
+                                                        WizardStep::Inspection => {
+                                                            "Inspekce a hash / Krok 4".to_string()
+                                                        }
+                                                        WizardStep::Tweaks => {
+                                                            "Zakladni tweaky / Krok 5".to_string()
+                                                        }
+                                                        WizardStep::Build => {
+                                                            "Sestaveni / Krok 6".to_string()
+                                                        }
+                                                        WizardStep::Completion => {
+                                                            "Dokončení".to_string()
+                                                        }
+                                                        WizardStep::Settings => {
+                                                            "Nastavení".to_string()
+                                                        }
+                                                        WizardStep::About => {
+                                                            "Informace".to_string()
+                                                        }
+                                                    }),
+                                            )
+                                            .child(
+                                                div()
+                                                    .text_size(px(TEXT_3XL))
+                                                    .font_weight(FontWeight::BOLD)
+                                                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                                    .whitespace_normal()
+                                                    .child(match step {
+                                                        WizardStep::Home => {
+                                                            "NØVA OS™ Builder".to_string()
+                                                        }
+                                                        WizardStep::SourceChoice => {
+                                                            "Výběr zdroje Windows".to_string()
+                                                        }
+                                                        WizardStep::LanguageDownload => {
+                                                            "Jazyk a stažení".to_string()
+                                                        }
+                                                        WizardStep::Inspection => {
+                                                            "Inspekce a ověření".to_string()
+                                                        }
+                                                        WizardStep::Tweaks => {
+                                                            "Základní univerzální tweaky"
+                                                                .to_string()
+                                                        }
+                                                        WizardStep::Build => {
+                                                            "Přehled připraveného plánu".to_string()
+                                                        }
+                                                        WizardStep::Completion => {
+                                                            "Sestavení dokončeno".to_string()
+                                                        }
+                                                        WizardStep::Settings => {
+                                                            "Nastavení".to_string()
+                                                        }
+                                                        WizardStep::About => {
+                                                            "Informace o NØVA OS™".to_string()
+                                                        }
+                                                    }),
+                                            ),
                                     ),
                             )
                             .child(
@@ -2005,15 +2471,33 @@ impl Render for NovaBuilderApp {
                                     .border_color(rgb(COLOR_BORDER_ACCENT).alpha(0.2))
                                     .shadow(shadow_medium())
                                     .child(match step {
-                                        WizardStep::Home => self.render_home_step().into_any_element(),
-                                        WizardStep::SourceChoice => self.render_source_choice_step(cx).into_any_element(),
-                                        WizardStep::LanguageDownload => self.render_language_download_step(cx).into_any_element(),
-                                        WizardStep::Inspection => self.render_inspection_step(cx).into_any_element(),
-                                        WizardStep::Tweaks => self.render_tweaks_step(cx).into_any_element(),
-                                        WizardStep::Build => self.render_build_step(cx).into_any_element(),
-                                        WizardStep::Completion => self.render_completion_step().into_any_element(),
-                                        WizardStep::Settings => self.render_settings_step().into_any_element(),
-                                        WizardStep::About => self.render_about_step().into_any_element(),
+                                        WizardStep::Home => {
+                                            self.render_home_step().into_any_element()
+                                        }
+                                        WizardStep::SourceChoice => {
+                                            self.render_source_choice_step(cx).into_any_element()
+                                        }
+                                        WizardStep::LanguageDownload => self
+                                            .render_language_download_step(cx)
+                                            .into_any_element(),
+                                        WizardStep::Inspection => {
+                                            self.render_inspection_step(cx).into_any_element()
+                                        }
+                                        WizardStep::Tweaks => {
+                                            self.render_tweaks_step(cx).into_any_element()
+                                        }
+                                        WizardStep::Build => {
+                                            self.render_build_step(cx).into_any_element()
+                                        }
+                                        WizardStep::Completion => {
+                                            self.render_completion_step().into_any_element()
+                                        }
+                                        WizardStep::Settings => {
+                                            self.render_settings_step().into_any_element()
+                                        }
+                                        WizardStep::About => {
+                                            self.render_about_step().into_any_element()
+                                        }
                                     }),
                             )
                             .child(
@@ -2025,18 +2509,29 @@ impl Render for NovaBuilderApp {
                                     .mt(px(SPACE_LG))
                                     .flex_wrap()
                                     .child(match step {
-                                        WizardStep::Home => self.btn_primary("Začít", false)
+                                        WizardStep::Home => self
+                                            .btn_primary("Začít", false)
                                             .id("continue-btn")
-                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::SourceChoice; cx.notify(); }))
+                                            .on_click(cx.listener(|this, _, _, cx| {
+                                                this.current_step = WizardStep::SourceChoice;
+                                                cx.notify();
+                                            }))
                                             .into_any_element(),
 
-                                        WizardStep::Tweaks => self.btn_primary("Pokračovat", false)
+                                        WizardStep::Tweaks => self
+                                            .btn_primary("Pokračovat", false)
                                             .id("continue-btn")
-                                            .on_click(cx.listener(|this, _, _, cx| { this.current_step = WizardStep::Build; cx.notify(); }))
+                                            .on_click(cx.listener(|this, _, _, cx| {
+                                                this.current_step = WizardStep::Build;
+                                                cx.notify();
+                                            }))
                                             .into_any_element(),
-                                        WizardStep::Build => self.btn_secondary("Ukončit", false)
+                                        WizardStep::Build => self
+                                            .btn_secondary("Ukončit", false)
                                             .id("quit-btn")
-                                            .on_click(cx.listener(|_this, _, _, cx| { cx.quit(); }))
+                                            .on_click(cx.listener(|_this, _, _, cx| {
+                                                cx.quit();
+                                            }))
                                             .into_any_element(),
                                         _ => div().id("continue-placeholder").into_any_element(),
                                     }),
@@ -2055,24 +2550,51 @@ $dlg.Title = 'Vyber Windows ISO'
 if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { Write-Output $dlg.FileName }
 "#;
     let mut cmd = std::process::Command::new("powershell");
-    cmd.args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", script]);
+    cmd.args([
+        "-NoProfile",
+        "-NonInteractive",
+        "-WindowStyle",
+        "Hidden",
+        "-Command",
+        script,
+    ]);
     #[cfg(windows)]
     cmd.creation_flags(CREATE_NO_WINDOW);
     let out = cmd.output();
     match out {
         Ok(o) => {
             let s = String::from_utf8_lossy(&o.stdout).trim().to_string();
-            if !s.is_empty() { app.validate_iso_path(PathBuf::from(s), cx); }
+            if !s.is_empty() {
+                app.validate_iso_path(PathBuf::from(s), cx);
+            }
         }
-        Err(e) => { app.iso.error = Some(format!("Dialog se nepodařilo spustit: {}", e)); }
+        Err(e) => {
+            app.iso.error = Some(format!("Dialog se nepodařilo spustit: {}", e));
+        }
     }
 }
 
-fn render_language_option(language: HashLanguage, target: HashLanguage, cx: &mut Context<NovaBuilderApp>) -> impl IntoElement {
+fn render_language_option(
+    language: HashLanguage,
+    target: HashLanguage,
+    cx: &mut Context<NovaBuilderApp>,
+) -> impl IntoElement {
     let active = language == target;
-    let bg = if active { rgb_a(COLOR_GLASS_VIOLET, 0.2) } else { rgb(COLOR_BG_ELEVATED) };
-    let border = if active { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) };
-    let text = if active { rgb(COLOR_TEXT_PRIMARY) } else { rgb(COLOR_TEXT_SECONDARY) };
+    let bg = if active {
+        rgb_a(COLOR_GLASS_VIOLET, 0.2)
+    } else {
+        rgb(COLOR_BG_ELEVATED)
+    };
+    let border = if active {
+        rgb(COLOR_BORDER_ACCENT)
+    } else {
+        rgb(COLOR_BORDER_DEFAULT)
+    };
+    let text = if active {
+        rgb(COLOR_TEXT_PRIMARY)
+    } else {
+        rgb(COLOR_TEXT_SECONDARY)
+    };
     div()
         .px(px(SPACE_MD))
         .py(px(SPACE_SM))
@@ -2082,12 +2604,24 @@ fn render_language_option(language: HashLanguage, target: HashLanguage, cx: &mut
         .border_color(border)
         .text_size(px(TEXT_SM))
         .text_color(text)
-        .font_weight(if active { FontWeight::BOLD } else { FontWeight::NORMAL })
+        .font_weight(if active {
+            FontWeight::BOLD
+        } else {
+            FontWeight::NORMAL
+        })
         .cursor_pointer()
         .hover(|s| s.bg(rgb_a(COLOR_GLASS_VIOLET, 0.1)))
         .id(format!("lang-{}-", target.key()))
-        .on_click(cx.listener(move |this, _, _, cx| { this.language = target; this.hash_verification = None; cx.notify(); }))
-        .child(format!("{} — {}", target.label(), if active { "vybrán" } else { "vyber" }))
+        .on_click(cx.listener(move |this, _, _, cx| {
+            this.language = target;
+            this.hash_verification = None;
+            cx.notify();
+        }))
+        .child(format!(
+            "{} — {}",
+            target.label(),
+            if active { "vybrán" } else { "vyber" }
+        ))
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -2103,11 +2637,20 @@ enum BadgeVariant {
 
 fn main() {
     application().run(|cx: &mut App| {
+        if let Err(error) = cx.text_system().add_fonts(vec![std::borrow::Cow::Borrowed(
+            include_bytes!("../assets/Exo2[wght].ttf").as_slice(),
+        )]) {
+            eprintln!("Nepodařilo se načíst vestavěný font Exo 2: {error}");
+        }
         let bounds = Bounds::centered(None, size(px(1400.0), px(900.0)), cx);
         cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
-                titlebar: Some(TitlebarOptions { title: Some("NØVA OS™ Builder".into()), appears_transparent: true, traffic_light_position: None }),
+                titlebar: Some(TitlebarOptions {
+                    title: Some("NØVA OS™ Builder".into()),
+                    appears_transparent: true,
+                    traffic_light_position: None,
+                }),
                 ..Default::default()
             },
             |_, cx| {
@@ -2137,6 +2680,7 @@ fn main() {
                     download_url: None,
                     download_source: DownloadSource::Iso,
                     esd_catalog: None,
+                    esd_catalog_error: None,
                     esd_selected_entry: None,
                     esd_catalog_loading: false,
                     dism_inspection_loading: false,
