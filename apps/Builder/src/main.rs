@@ -1735,6 +1735,16 @@ impl NovaBuilderApp {
         self.download_blocked = false;
         self.download_blocked_reason = None;
         self.download_url = None;
+        self.download_source = DownloadSource::Esd;
+        // Sync download_lang with selected ESD entry language
+        if let Some(entry) = &self.esd_selected_entry {
+            self.download_lang = match entry.language.to_lowercase().as_str() {
+                "cs-cz" => DownloadLanguage::Czech,
+                "sk-sk" => DownloadLanguage::Slovak,
+                "en-us" => DownloadLanguage::English,
+                _ => self.download_lang,
+            };
+        }
         self.download_progress = Some(DownloadProgress {
             downloaded_bytes: 0,
             total_bytes: None,
@@ -1755,7 +1765,6 @@ impl NovaBuilderApp {
         let lang = self.download_lang;
         let client = reqwest::Client::builder()
             .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
-            .timeout(std::time::Duration::from_secs(30))
             .build()
             .expect("HTTP client");
 
@@ -1888,7 +1897,6 @@ impl NovaBuilderApp {
         let source = self.download_source;
         let client = reqwest::Client::builder()
             .user_agent("NVA-OS-Builder/0.1 (+offline build tool)")
-            .timeout(std::time::Duration::from_secs(30))
             .build()
             .expect("HTTP client");
 
