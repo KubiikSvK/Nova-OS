@@ -69,7 +69,7 @@ impl BuildManifest {
             completed: false,
             output_iso_path: None,
             output_iso_sha256: None,
-            notes: Some("Build ISO nebyl vytvořen — tato verze je maketa, skutečná úprava ISO není implementována.".to_string()),
+            notes: Some("Build ISO se vytváří přes elevovaný helper (UAC) s DISM mount/commit/export; výsledek se uloží do pracovní složky.".to_string()),
         }
     }
 

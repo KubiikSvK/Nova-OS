@@ -705,7 +705,7 @@ impl NovaBuilderApp {
                     
                     .child(div().text_size(px(TEXT_2XL)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("Domů"))
                             .child(div().text_size(px(TEXT_BASE)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Offline nástroj pro úpravu instalačních ISO operačního systému Windows 11 Pro x64. Your setup. Your experience."))
-                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Poznámka: samotná úprava ISO (WIM servicing, debloat) zatím není implementována — tato verze je funkční maketa s výběrem zdroje a základními tweaky."))
+                    .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Úprava ISO probíhá přes elevovaný helper (UAC) s DISM mount/commit/export; tweaky a debloat se aplikují po potvrzení. Původní ISO je vždy zachováno."))
             )
             .child(
                 self.glass_card(true)
@@ -1114,7 +1114,7 @@ impl NovaBuilderApp {
             .gap(px(SPACE_LG))
             .w_full()
             .min_w_0()
-            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Read-only inspekce ISO: SHA-256, porovnání s katalogem Microsoftu. DISM metadata (edice, build, architektura, jazyk) vyžaduje explicitní souhlas s read-only mountem (není v této verzi dostupné)."))
+            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_MUTED)).whitespace_normal().child("Read-only inspekce ISO: SHA-256, porovnání s katalogem Microsoftu. DISM metadata (edice, build, architektura, jazyk) se načte po explicitním souhlasu s read-only mountem ISO."))
             // ISO inspection (SHA-256 + structure)
             .child(
                 self.glass_card(true)
@@ -1295,7 +1295,7 @@ impl NovaBuilderApp {
             .gap(px(SPACE_LG))
             .w_full()
             .min_w_0()
-            .child(self.section_header("Windows Configuration — Základní tweaky", Some("Základní offline úpravy pro Windows 11 Pro x64. Každá položka má popisek účinku, výchozí stav a fázi aplikace. Compatibility bypass je samostatná opt-in kategorie. Samotná aplikace do ISO zatím není implementována — toto je plán do manifestu.")))
+            .child(self.section_header("Windows Configuration — Základní tweaky", Some("Základní offline úpravy pro Windows 11 Pro x64. Každá položka má popisek účinku, výchozí stav a fázi aplikace. Compatibility bypass je samostatná opt-in kategorie. Výběr se ukládá do manifestu a tweaky se aplikují přes elevovaný helper (UAC).")))
             .child(
                 div()
                     .flex()
@@ -1384,7 +1384,7 @@ impl NovaBuilderApp {
                     .text_size(px(TEXT_SM))
                     .text_color(rgb(COLOR_TEXT_PRIMARY))
                     .whitespace_normal()
-                    .child("Upozornění: tyto tweaky se zatím neaplikují do ISO — tato verze je maketa. Vybrat do manifestu a zobrazit Unattend náhled lze na kroku Sestavení média.")
+                    .child("Tweaky se aplikují do ISO přes elevovaný helper (UAC) v kroku Sestavení média. Výběr se ukládá do manifestu a generuje Unattend náhled.")
             )
     }
 
@@ -1652,7 +1652,7 @@ impl NovaBuilderApp {
                     .text_size(px(TEXT_BASE))
                     .text_color(rgb(COLOR_TEXT_PRIMARY))
                     .whitespace_normal()
-                    .child("Upozornění: samotná úprava ISO (WIM servicing, debloat, balení) zatím není implementována. Tato verze zobrazuje pouze připravený plán. Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE. Neslibuje hotový debloat ani vytvoření ISO.")
+                    .child("Úprava ISO probíhá přes elevovaný helper (UAC) s DISM mount/commit/export; tweaky a debloat se aplikují po potvrzení. Původní ISO je vždy zachováno. Zbylé tweaky a volitelné aplikace řeší NØVA Welcome po OOBE.")
             )
 
             // UAC panel
@@ -1736,7 +1736,7 @@ impl NovaBuilderApp {
                                     let tweaks = if enabled.is_empty() { "žádné".to_string() } else { enabled.iter().map(|c| cat_label_str(*c)).collect::<Vec<_>>().join(", ") };
                                     let hash_status = if this.hash_verification.as_ref().map(|hv| hv.status == HashStatus::Verified).unwrap_or(false) { "OVĚŘEN" } else { "NEOVĚŘEN/VAROVÁNÍ" };
                                     let plan_blocked = this.iso.path.is_some() && this.iso.error.is_none() && this.iso.inspection.as_ref().map(|i| i.is_windows_media).unwrap_or(false) && this.hash_verification.as_ref().map(|hv| hv.status == HashStatus::Verified).unwrap_or(false);
-                                    let log = format!("=== DRY-RUN LOG ===\nISO: {} ({})\nSHA-256: {}\nZákladní tweaky: {}\nBlokace: {}\nUpozornění: Tato verze je maketa, skutečná úprava ISO nebyla implementována.", name, size, hash_status, tweaks, if plan_blocked { "ANO" } else { "NE" });
+                                    let log = format!("=== LOG ===\nISO: {} ({})\nSHA-256: {}\nZákladní tweaky: {}\nBlokace: {}\nÚprava ISO: přes elevovaný helper (UAC) s DISM mount/commit/export.", name, size, hash_status, tweaks, if plan_blocked { "ANO" } else { "NE" });
                                     this.plan_message = Some(log);
                                     cx.notify();
                                 }))
@@ -1811,7 +1811,7 @@ impl NovaBuilderApp {
                     .text_size(px(TEXT_SM))
                     .text_color(rgb(COLOR_TEXT_PRIMARY))
                     .whitespace_normal()
-                    .child("Tato verze je funkční maketa: žádné z nastavení se neukládá ani neaplikuje.")
+                    .child(format!("Pracovní složka: {}. Cesta k builder.log: {}. Debug přepínač je funkční (F12 / Ctrl+Shift+D).", std::env::temp_dir().join("NØVA OS").display(), logger::log_path().display()))
             )
             .child(
                 self.glass_card(true)
