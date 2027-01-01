@@ -194,6 +194,14 @@ enum WizardStep {
     About,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct DebugElement {
+    id: String,
+    class: Option<String>,
+    name: String,
+    step: String,
+}
+
 #[derive(Clone)]
 struct IsoSelection {
     path: Option<PathBuf>,
@@ -265,6 +273,10 @@ struct NovaBuilderApp {
     tpm_bypass_popup: bool,
     uac_helper_status: Option<String>,
     uac_helper_rx: Option<std_mpsc::Receiver<String>>,
+    // Debug mode
+    debug_mode: bool,
+    debug_mouse: Option<(f32, f32)>,
+    debug_last: Option<String>,
 }
 
 impl NovaBuilderApp {
@@ -1792,6 +1804,31 @@ impl NovaBuilderApp {
                     .whitespace_normal()
                     .child("Tato verze je funkční maketa: žádné z nastavení se neukládá ani neaplikuje.")
             )
+            .child(
+                self.glass_card(true)
+                    .p(px(SPACE_LG))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SPACE_SM))
+                            .child(div().text_size(px(TEXT_BASE)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("Debug režim (inspektor prvků)"))
+                            .child(div().text_size(px(TEXT_SM)).text_color(rgb(COLOR_TEXT_SECONDARY)).whitespace_normal().child("Zobrazí overlay s class/id prvku, názvem kroku, textem a souřadnicemi. Lze zapnout/vypnout také klávesou F12 nebo Ctrl+Shift+D. Výchozí vypnuto."))
+                            .child(
+                                div()
+                                    .px(px(SPACE_LG))
+                                    .py(px(SPACE_MD))
+                                    .rounded_lg()
+                                    .bg(if self.debug_mode { rgb(COLOR_GLASS_VIOLET) } else { rgb(COLOR_BG_ELEVATED) })
+                                    .border(px(1.0))
+                                    .border_color(if self.debug_mode { rgb(COLOR_BORDER_ACCENT) } else { rgb(COLOR_BORDER_DEFAULT) })
+                                    .text_color(rgb(COLOR_TEXT_PRIMARY))
+                                    .font_weight(FontWeight::BOLD)
+                                    .cursor_pointer()
+                                    .child(if self.debug_mode { "Debug: ZAPNUTO" } else { "Debug: VYPNUTO" })
+                            )
+                    )
+            )
     }
 
     fn render_about_step(&self) -> impl IntoElement {
@@ -2924,6 +2961,7 @@ fn main() {
                     tpm_bypass_popup: false,
                     uac_helper_status: None,
                     uac_helper_rx: None,
+                    debug_mode: false,
                 })
             },
         )
