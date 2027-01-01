@@ -1022,7 +1022,7 @@ impl NovaBuilderApp {
                                                     .gap(px(SPACE_XS))
                                                     .p(px(SPACE_SM))
                                                     .max_h(px(300.0))
-                                                    .overflow_hidden()
+                                                    .overflow_y_scroll()
                                                     .bg(rgb(COLOR_BG_ELEVATED))
                                                     .rounded_lg()
                                                     .border(px(1.0))
