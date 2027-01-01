@@ -2197,7 +2197,7 @@ impl Render for NovaBuilderApp {
                     .flex_row()
                     .items_center()
                     .justify_between()
-                    .h(px(56.0))
+                    .h(px(40.0))
                     .px(px(SPACE_LG))
                     .bg(rgb(COLOR_BG_DEEP).alpha(0.9))
                     .border_b(px(1.0))
@@ -2642,7 +2642,7 @@ fn main() {
         )]) {
             eprintln!("Nepodařilo se načíst vestavěný font Exo 2: {error}");
         }
-        let bounds = Bounds::centered(None, size(px(1400.0), px(900.0)), cx);
+        let bounds = Bounds::centered(None, size(px(1920.0), px(1080.0)), cx);
         cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
