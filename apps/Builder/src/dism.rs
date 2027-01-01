@@ -65,7 +65,7 @@ pub fn get_wim_info(wim_path: &PathBuf) -> WimInspectionResult {
         // Check if it's an elevation error
         if stderr.contains("740") || stderr.to_lowercase().contains("elevated") {
             result.error = Some(
-                "Elevated permissions required to run DISM. Run as Administrator.".to_string(),
+                "Pro DISM je potřeba správce (spusťte pomocník s UAC).".to_string(),
             );
         } else {
             result.error = Some(format!("dism.exe failed: {}", stderr));
@@ -189,7 +189,7 @@ pub fn mount_iso_readonly(iso_path: &PathBuf) -> IsoMountResult {
             || stderr.to_lowercase().contains("administrator")
         {
             result.error = Some(
-                "Elevated permissions required to mount ISO. Run as Administrator.".to_string(),
+                "Pro mount ISO je potřeba správce (spusťte pomocník s UAC).".to_string(),
             );
         } else {
             result.error = Some(format!("Mount-DiskImage failed: {}", stderr));
@@ -242,7 +242,7 @@ pub fn dismount_iso(drive_letter: &str) -> Result<(), String> {
             || stderr.to_lowercase().contains("administrator")
         {
             return Err(
-                "Elevated permissions required to dismount ISO. Run as Administrator.".to_string(),
+                "Pro dismount ISO je potřeba správce (spusťte pomocník s UAC).".to_string(),
             );
         }
         return Err(format!("Dismount-DiskImage failed: {}", stderr));

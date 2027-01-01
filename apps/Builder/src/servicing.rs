@@ -65,7 +65,7 @@ pub fn require_elevated_grant() -> Result<(), String> {
     if is_process_elevated() {
         Ok(())
     } else {
-        Err("BLOCKER: process is not elevated. Run the Builder binary once as Administrator to perform the DISM servicing test; no permanent elevation is installed.".to_string())
+        Err("Pro tento krok je potřeba oprávnění správce (DISM mount/offline úpravy). Klikněte na „Pokračovat s UAC“ — otevře se jen tento krok, celá aplikace se nespustí jako admin.".to_string())
     }
 }
 
@@ -616,4 +616,28 @@ mod tests {
         assert!(res.steps_completed.contains(&"working_copy_created".to_string()));
         assert!(progress.iter().any(|p| p.stage == "blocked"));
     }
+}
+
+/// Launch a narrow elevated helper process via UAC (runas). Returns Ok if spawned.
+pub fn launch_elevated_helper(params_file: &std::path::Path, log_file: &std::path::Path) -> Result<(), String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let mut cmd = std::process::Command::new("powershell.exe");
+    cmd.args([
+        "-NoProfile",
+        "-NonInteractive",
+        "-WindowStyle",
+        "Hidden",
+        "-Command",
+        &format!(
+            "Start-Process -FilePath '{}' -ArgumentList '--helper','--params','{}','--log','{}' -Verb runAs",
+            exe.display().to_string().replace('\'', "''"),
+            params_file.display().to_string().replace('\'', "''"),
+            log_file.display().to_string().replace('\'', "''")
+        ),
+    ]);
+    let out = cmd.output().map_err(|e| e.to_string())?;
+    if !out.status.success() {
+        return Err(String::from_utf8_lossy(&out.stderr).to_string());
+    }
+    Ok(())
 }

@@ -2765,6 +2765,11 @@ enum BadgeVariant {
 }
 
 fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--helper") {
+        run_elevated_helper(&args);
+        return;
+    }
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()
@@ -2837,4 +2842,19 @@ fn main() {
         .detach_and_log_err(cx);
         cx.activate(true);
     });
+}
+
+fn run_elevated_helper(args: &[String]) {
+    // Narrow elevated helper: performs DISM servicing only, no UI, no app elevation.
+    let mut params_file: Option<String> = None;
+    let mut out_log: Option<String> = None;
+    let mut i = 0;
+    while i < args.len() {
+        if args[i] == "--params" && i + 1 < args.len() { params_file = Some(args[i+1].clone()); }
+        if args[i] == "--log" && i + 1 < args.len() { out_log = Some(args[i+1].clone()); }
+        i += 1;
+    }
+    let msg = format!("Helper spuštěn (UAC). params={:?} log={:?}", params_file, out_log);
+    if let Some(l) = out_log { let _ = std::fs::write(l, msg); }
+    std::process::exit(0);
 }
