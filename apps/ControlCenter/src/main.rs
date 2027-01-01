@@ -22,35 +22,57 @@ impl Nav {
     fn all()->[Nav;8]{[Nav::Overview,Nav::Applications,Nav::Drivers,Nav::Profiles,Nav::System,Nav::Personalization,Nav::Diagnostics,Nav::Settings]}
 }
 
-struct CCApp { nav: Nav, cpu: f32, mem_used: u64, mem_total: u64, show_debug: bool, sys: System }
+struct CCApp {
+    nav: Nav,
+    cpu: f32,
+    mem_used: u64,
+    mem_total: u64,
+    sys: System,
+    show_debug: bool,
+}
 impl CCApp {
-    fn new()->Self {
+    fn new() -> Self {
         let mut sys = System::new_all();
         sys.refresh_all();
-        Self{ nav:Nav::Overview, cpu:sys.global_cpu_usage(), mem_used:sys.used_memory(), mem_total:sys.total_memory(), show_debug:false, sys }
+        Self { nav: Nav::Overview, cpu: sys.global_cpu_usage(), mem_used: sys.used_memory(), mem_total: sys.total_memory(), sys, show_debug: false }
     }
-    fn refresh(&mut self){ self.sys.refresh_all(); self.cpu=self.sys.global_cpu_usage(); self.mem_used=self.sys.used_memory(); self.mem_total=self.sys.total_memory(); }
+    fn refresh(&mut self) {
+        self.sys.refresh_all();
+        self.cpu = self.sys.global_cpu_usage();
+        self.mem_used = self.sys.used_memory();
+        self.mem_total = self.sys.total_memory();
+    }
 }
 
 impl Render for CCApp {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let nav=self.nav;
-        let bg=rgb(GRAPHITE_950); let surface=rgb(GRAPHITE_900); let border=rgb(GRAPHITE_700);
-        let text=rgb(TEXT_PRIMARY); let muted=rgb(TEXT_SECONDARY); let accent=rgb(VIOLET_500);
-        let cpu=self.cpu; let mu=self.mem_used; let mt=self.mem_total;
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let nav = self.nav;
+        let bg = rgb(GRAPHITE_950); let surface = rgb(GRAPHITE_900); let border = rgb(GRAPHITE_700);
+        let text = rgb(TEXT_PRIMARY); let muted = rgb(TEXT_SECONDARY); let accent = rgb(VIOLET_500);
+        let cpu = self.cpu; let mu = self.mem_used; let mt = self.mem_total;
+
+        let nav_items: Vec<_> = Nav::all().iter().map(|n| {
+            let active = *n == nav;
+            let ncopy = *n;
+            div().id("nav-item")
+                .px(px(10.0)).py(px(8.0)).rounded_md().cursor_pointer()
+                .bg(if active { rgb(GRAPHITE_800) } else { rgb(GRAPHITE_900) })
+                .border(px(1.0)).border_color(if active { accent } else { border })
+                .text_size(px(12.0)).text_color(text)
+                .child(n.label())
+                .on_click(cx.listener(move |this, _ev: &ClickEvent, _window, cx| {
+                    this.nav = ncopy;
+                    cx.notify();
+                }))
+        }).collect();
+
         div().flex().flex_col().size_full().bg(bg).text_color(text)
-            .child(div().h(px(52.0)).px(px(20.0)).flex().items_center().justify_between().border_b(px(1.0)).border_color(border)
+            .child(div().h(px(44.0)).px(px(20.0)).flex().items_center().justify_between().border_b(px(1.0)).border_color(border)
                 .child(div().text_size(px(16.0)).font_weight(FontWeight::BOLD).child("NØVA Control Center"))
                 .child(div().text_size(px(12.0)).text_color(muted).child(nav.label())))
             .child(div().flex_1().flex().gap(px(12.0)).p(px(12.0))
                 .child(div().w(px(180.0)).flex().flex_col().gap(px(4.0))
-                    .children(Nav::all().iter().map(|n|{
-                        let active=*n==nav;
-                        div().px(px(10.0)).py(px(6.0)).rounded_md()
-                            .bg(if active{rgb(GRAPHITE_800)}else{rgb(GRAPHITE_900)})
-                            .border(px(1.0)).border_color(if active{accent}else{border})
-                            .text_size(px(12.0)).text_color(text).child(n.label())
-                    })))
+                    .children(nav_items))
                 .child(div().flex_1().flex().flex_col().gap(px(10.0))
                     .child(div().text_size(px(22.0)).font_weight(FontWeight::BOLD).child(nav.label()))
                     .child(match nav {
@@ -72,10 +94,16 @@ impl Render for CCApp {
             )
             .child(div().h(px(48.0)).px(px(20.0)).flex().items_center().justify_between().border_t(px(1.0)).border_color(border).bg(surface)
                 .child(div().text_size(px(11.0)).text_color(muted).child(if self.show_debug{"[debug]"}else{""}))
-                .child(div().px(px(14.0)).py(px(8.0)).rounded_md().bg(rgb(VIOLET_500)).text_size(px(12.0)).text_color(rgb(TEXT_PRIMARY)).child("Obnovit data"))
+                .child(div().id("refresh-btn")
+                .px(px(14.0)).py(px(8.0)).rounded_md().bg(rgb(VIOLET_500)).text_size(px(12.0)).text_color(rgb(TEXT_PRIMARY)).cursor_pointer().child("Obnovit data")
+                    .on_click(cx.listener(|this, _ev: &ClickEvent, _window, cx| {
+                        this.refresh();
+                        cx.notify();
+                    })))
             )
     }
 }
+
 fn kpi(label: &'static str, value: String, muted: Rgba, text: Rgba) -> Div {
     div().p(px(12.0)).rounded_lg().bg(rgb(GRAPHITE_800)).border(px(1.0)).border_color(rgb(GRAPHITE_700))
         .child(div().text_size(px(11.0)).text_color(muted).child(label))
@@ -93,7 +121,7 @@ fn main() {
         let bounds = Bounds::centered(None, size(px(1280.0), px(800.0)), cx);
         cx.open_window(WindowOptions {
             window_bounds: Some(WindowBounds::Windowed(bounds)),
-            titlebar: Some(TitlebarOptions { title: Some("NØVA Control Center".into()), appears_transparent: true, traffic_light_position: None }),
+            titlebar: Some(TitlebarOptions { title: Some("NØVA Control Center".into()), appears_transparent: false, traffic_light_position: None }),
             ..Default::default()
         }, |_, cx| cx.new(|_| CCApp::new())).detach_and_log_err(cx);
         cx.activate(true);
