@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "apps/Builder",
+    "apps/ControlCenter",
+    "crates/nova_design_system",
+    "crates/nova_shared_contracts",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[profile.release]
+opt-level = 3

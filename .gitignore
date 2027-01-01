@@ -1,0 +1,62 @@
+# Build outputs (Rust + .NET + NuGet)
+/target/
+bin/
+obj/
+out/
+publish/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+
+# Windows App SDK / WinUI generated
+*.pri
+*.appx
+*.msix
+*.msixbundle
+AppPackages/
+
+# NuGet / restore artifacts
+packages/
+*.nupkg
+project.assets.json
+project.assets.cache
+*.nuget.g.props
+*.nuget.g.targets
+
+# Secrets / credentials / tokens
+.env
+*.env
+*.key
+*.pfx
+*.p12
+secrets.json
+appsettings.local.json
+local.settings.json
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Local tooling / VS
+.vs/
+*.user
+*.suo
+.vscode/
+
+# Temp
+*.tmp
+Thumbs.db
+Desktop.ini
+
+# Graphify generated
+graphify-out/cache/
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_labels.json
+graphify-out/.graphify_partition_cache.json
+
+# Local only
+.claude/

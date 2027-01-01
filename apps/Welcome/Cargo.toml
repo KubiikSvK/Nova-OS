@@ -1,0 +1,12 @@
+[package]
+name = "nova-welcome"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+
+[[bin]]
+name = "nova-welcome"
+path = "src/main.rs"
