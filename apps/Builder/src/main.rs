@@ -2962,6 +2962,8 @@ fn main() {
                     uac_helper_status: None,
                     uac_helper_rx: None,
                     debug_mode: false,
+                    debug_mouse: None,
+                    debug_last: None,
                 })
             },
         )
