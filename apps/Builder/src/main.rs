@@ -2416,9 +2416,13 @@ impl Render for NovaBuilderApp {
         }
         if let Some(rx) = &self.hw_receiver {
             if let Ok(hw) = rx.try_recv() {
+                let tpm_ok = hw.tpm_ok();
                 self.hw = Some(hw);
                 self.hw_loading = false;
                 self.hw_receiver = None;
+                if !tpm_ok {
+                    self.tpm_bypass_popup = true;
+                }
             }
         }
         if let Some(rx) = &self.sha_receiver {
@@ -2904,46 +2908,46 @@ fn render_language_option(
 }
 
 /// Zobrazený název jazyka pro dropdown ESD katalogu. Kód jen interně
-/// ("cs-cz"), uživateli se zobrazuje název jazyka ("Čeština").
+/// ("cs-cz"), uživateli se zobrazuje jen název jazyka ("Čeština").
 fn language_display(language: &str) -> String {
     match language.to_ascii_lowercase().as_str() {
-        "bg-bg" | "bg" => "Български (bg-bg)".to_string(),
-        "da-dk" | "da" => "Dansk (da-dk)".to_string(),
-        "el-gr" | "el" => "Ελληνικά (el-gr)".to_string(),
-        "cs-cz" | "cs" | "cs-cz-x" | "cz" => "Čeština (cs-cz)".to_string(),
-        "sk-sk" | "sk" | "sl-sk" => "Slovenský (sk-sk)".to_string(),
-        "en-us" | "en" => "English (en-us)".to_string(),
-        "en-gb" => "English (UK) (en-gb)".to_string(),
-        "de-de" | "de" => "Deutsch (de-de)".to_string(),
-        "fr-fr" | "fr" => "Français (fr-fr)".to_string(),
-        "es-es" | "es" => "Español (es-es)".to_string(),
-        "it-it" | "it" => "Italiano (it-it)".to_string(),
-        "pt-pt" | "pt-br" | "pt" => format!("Português ({language})"),
-        "nl-nl" | "nl" => "Nederlands (nl-nl)".to_string(),
-        "pl-pl" | "pl" => "Polski (pl-pl)".to_string(),
-        "ru-ru" | "ru" => "Русский (ru-ru)".to_string(),
-        "uk-ua" | "uk" => "Українська (uk-ua)".to_string(),
-        "ja-jp" | "ja" => "日本語 (ja-jp)".to_string(),
-        "ko-kr" | "ko" => "한국어 (ko-kr)".to_string(),
-        "zh-cn" | "zh" => "中文 (zh-cn)".to_string(),
-        "tr-tr" | "tr" => "Türkçe (tr-tr)".to_string(),
-        "he-il" | "he" => "עברית (he-il)".to_string(),
-        "ar-sa" | "ar" => "العربية (ar-sa)".to_string(),
-        "hi-in" | "hi" => "हिन्दी (hi-in)".to_string(),
-        "id-id" | "id" => "Bahasa Indonesia (id-id)".to_string(),
-        "vi-vn" | "vi" => "Tiếng Việt (vi-vn)".to_string(),
-        "th-th" | "th" => "ไทย (th-th)".to_string(),
-        "fi-fi" | "fi" => "Suomi (fi-fi)".to_string(),
-        "sv-se" | "sv" => "Svenska (sv-se)".to_string(),
-        "nb-no" | "no" | "nn-no" => "Norsk (nb-no)".to_string(),
-        "da-dk" | "da" => "Dansk (da-dk)".to_string(),
-        "hu-hu" | "hu" => "Magyar (hu-hu)".to_string(),
-        "ro-ro" | "ro" => "Română (ro-ro)".to_string(),
-        "hr-hr" | "hr" => "Hrvatski (hr-hr)".to_string(),
-        "sl-si" | "sl" => "Slovenščina (sl-si)".to_string(),
-        "bg-bg" | "bg" => "Български (bg-bg)".to_string(),
-        "el-gr" | "el" => "Ελληνικά (el-gr)".to_string(),
-        other => format!("{} ({other})", capitalize(language)),
+        "bg-bg" | "bg" => "Български".to_string(),
+        "da-dk" | "da" => "Dansk".to_string(),
+        "el-gr" | "el" => "Ελληνικά".to_string(),
+        "cs-cz" | "cs" | "cs-cz-x" | "cz" => "Čeština".to_string(),
+        "sk-sk" | "sk" | "sl-sk" => "Slovenčina".to_string(),
+        "en-us" | "en" => "English".to_string(),
+        "en-gb" => "English (UK)".to_string(),
+        "de-de" | "de" => "Deutsch".to_string(),
+        "fr-fr" | "fr" => "Français".to_string(),
+        "es-es" | "es" => "Español".to_string(),
+        "it-it" | "it" => "Italiano".to_string(),
+        "pt-pt" | "pt-br" | "pt" => "Português".to_string(),
+        "nl-nl" | "nl" => "Nederlands".to_string(),
+        "pl-pl" | "pl" => "Polski".to_string(),
+        "ru-ru" | "ru" => "Русский".to_string(),
+        "uk-ua" | "uk" => "Українська".to_string(),
+        "ja-jp" | "ja" => "日本語".to_string(),
+        "ko-kr" | "ko" => "한국어".to_string(),
+        "zh-cn" | "zh" => "中文".to_string(),
+        "tr-tr" | "tr" => "Türkçe".to_string(),
+        "he-il" | "he" => "עברית".to_string(),
+        "ar-sa" | "ar" => "العربية".to_string(),
+        "hi-in" | "hi" => "हिन्दी".to_string(),
+        "id-id" | "id" => "Bahasa Indonesia".to_string(),
+        "vi-vn" | "vi" => "Tiếng Việt".to_string(),
+        "th-th" | "th" => "ไทย".to_string(),
+        "fi-fi" | "fi" => "Suomi".to_string(),
+        "sv-se" | "sv" => "Svenska".to_string(),
+        "nb-no" | "no" | "nn-no" => "Norsk".to_string(),
+        "da-dk" | "da" => "Dansk".to_string(),
+        "hu-hu" | "hu" => "Magyar".to_string(),
+        "ro-ro" | "ro" => "Română".to_string(),
+        "hr-hr" | "hr" => "Hrvatski".to_string(),
+        "sl-si" | "sl" => "Slovenščina".to_string(),
+        "bg-bg" | "bg" => "Български".to_string(),
+        "el-gr" | "el" => "Ελληνικά".to_string(),
+        other => capitalize(language),
     }
 }
 
