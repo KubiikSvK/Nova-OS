@@ -18,9 +18,11 @@ mod fido;
 mod hardware;
 mod hash_catalog;
 mod iso;
+mod iso_build;
 mod manifest;
 mod operation;
 mod pipeline;
+mod servicing;
 mod tweaks;
 
 use dism::{WimImageInfo, WimInspectionResult, inspect_esd_file, inspect_iso_install_wim};
