@@ -5,78 +5,41 @@
     xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
     xmlns:local='using:nova_welcome'
     Title='NOVA Welcome'>
-    <Grid Background='{StaticResource NovaBgDeepestBrush}'>
-        <Grid.RowDefinitions>
-            <RowDefinition Height='*' />
-            <RowDefinition Height='Auto' />
-        </Grid.RowDefinitions>
+    <Grid>
+        <Image Source='ms-appx:///Assets/OOBE_bg.png' Stretch='UniformToFill' />
+        <Border Background='{StaticResource NovaBgSurface}' CornerRadius='12' Width='1000' Height='600' VerticalAlignment='Center' HorizontalAlignment='Center'>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width='400' />
+                    <ColumnDefinition Width='*' />
+                </Grid.ColumnDefinitions>
+                
+                <Border Grid.Column='0' Background='{StaticResource NovaBgDeepestBrush}' CornerRadius='12,0,0,12'>
+                    <StackPanel VerticalAlignment='Center' HorizontalAlignment='Center'>
+                        <Image Source='ms-appx:///Assets/SplashScreen.scale-200.png' Width='200' Height='200'/>
+                        <TextBlock Text='NØVA OS' Style='{StaticResource NovaTextBlockTitle}' HorizontalAlignment='Center' Margin='0,20,0,0'/>
+                    </StackPanel>
+                </Border>
 
-        <Grid Grid.Row='0' VerticalAlignment='Center'>
-            <StackPanel Spacing='0' MaxWidth='600'>
-                <TextBlock x:Name='StepTitle'
-                           Text='Vítejte v NOVA OS'
-                           Style='{StaticResource NovaTextBlockTitle}'
-                           HorizontalAlignment='Center'
-                           TextAlignment='Center' />
-                <TextBlock x:Name='StepSubtitle'
-                           Text='Klidný průvodce prvním spuštěním. Nic se neinstaluje automaticky — vše je volitelné.'
-                           Style='{StaticResource NovaTextBlockSubtitle}'
-                           Margin='0,8,0,0'
-                           HorizontalAlignment='Center'
-                           TextAlignment='Center' />
-                <StackPanel Orientation='Horizontal' HorizontalAlignment='Center' Spacing='8' Margin='0,12,0,0'>
-                    <TextBlock x:Name='StepIndicator'
-                               Text='Krok 1 z 8'
-                               Style='{StaticResource NovaTextBlockCaption}' />
-                </StackPanel>
-                <ProgressBar x:Name='StepProgress'
-                             Value='1'
-                             Maximum='8'
-                             Style='{StaticResource NovaProgressBar}'
-                             Margin='0,12,0,0'
-                             HorizontalAlignment='Stretch' />
-                <StackPanel x:Name='ContentPanel'
-                            Spacing='12'
-                            Margin='0,24,0,0' />
-                <TextBlock x:Name='StatusText'
-                           Text=''
-                           Style='{StaticResource NovaTextBlockCaption}'
-                           Margin='0,16,0,0'
-                           HorizontalAlignment='Center'
-                           TextAlignment='Center' />
-            </StackPanel>
-        </Grid>
+                <Grid Grid.Column='1' Margin='48'>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height='*' />
+                        <RowDefinition Height='Auto' />
+                    </Grid.RowDefinitions>
 
-        <Grid Grid.Row='1' Margin='24,0,24,24'>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width='*' />
-                <ColumnDefinition Width='Auto' />
-                <ColumnDefinition Width='Auto' />
-                <ColumnDefinition Width='Auto' />
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column='0'
-                       Text='NOVA OS Reborn™ — Your setup. Your experience.'
-                       Style='{StaticResource NovaTextBlockCaption}'
-                       VerticalAlignment='Center' />
-            <Button x:Name='SkipBtn' 
-                    Grid.Column='1' 
-                    Content='Přeskočit' 
-                    Style='{StaticResource NovaButtonGhost}'
-                    Margin='8,0,0,0' 
-                    Click='SkipBtn_Click' />
-            <Button x:Name='BackBtn' 
-                    Grid.Column='2' 
-                    Content='Zpět' 
-                    Style='{StaticResource NovaButtonSecondary}'
-                    Margin='8,0,0,0' 
-                    Click='BackBtn_Click' 
-                    IsEnabled='False' />
-            <Button x:Name='NextBtn' 
-                    Grid.Column='3' 
-                    Content='Další' 
-                    Style='{StaticResource NovaButtonPrimary}'
-                    Margin='8,0,0,0' 
-                    Click='NextBtn_Click' />
-        </Grid>
+                    <StackPanel VerticalAlignment='Center'>
+                        <TextBlock x:Name='StepTitle' Text='Vítejte v NOVA OS' Style='{StaticResource NovaTextBlockTitle}' />
+                        <TextBlock x:Name='StepSubtitle' Text='Klidný průvodce prvním spuštěním.' Style='{StaticResource NovaTextBlockSubtitle}' Margin='0,8,0,24' />
+                        <StackPanel x:Name='ContentPanel' Spacing='12' />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row='1' Orientation='Horizontal' HorizontalAlignment='Right' Spacing='12'>
+                        <Button x:Name='SkipBtn' Content='Přeskočit' Style='{StaticResource NovaButtonGhost}' Click='SkipBtn_Click' />
+                        <Button x:Name='BackBtn' Content='Zpět' Style='{StaticResource NovaButtonSecondary}' Click='BackBtn_Click' IsEnabled='False' />
+                        <Button x:Name='NextBtn' Content='Další' Style='{StaticResource NovaButtonPrimary}' Click='NextBtn_Click' />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
     </Grid>
 </Window>
