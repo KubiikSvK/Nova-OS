@@ -1,10 +1,11 @@
-//! Hardware servisní logika — read-only dotazy přes PowerShell (CIM).
+//! Hardware servisní logika — read-only dotazy přes skrytý PowerShell (CIM).
 //! Vrací statická data o systému: CPU, RAM, disk, TPM, Secure Boot, UEFI.
 
 use serde_json::Value;
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
 use std::process::Command;
+use std::time::Instant;
 
 const CREATE_NO_WINDOW: u32 = 0x08000000;
 
@@ -20,6 +21,7 @@ pub struct HardwareInfo {
     pub secure_boot: Option<bool>,
     pub firmware_uefi: Option<bool>,
     pub note: Option<String>,
+    pub timings_ms: std::collections::BTreeMap<String, u64>,
 }
 
 impl HardwareInfo {
@@ -27,26 +29,34 @@ impl HardwareInfo {
     pub fn gather() -> Self {
         let script = r#"
 $ErrorActionPreference = 'SilentlyContinue'
-$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1 Name, Architecture, NumberOfCores
-$cs  = Get-CimInstance Win32_ComputerSystem
-$disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" | Select-Object -First 1 FreeSpace
-$tpm = Get-Tpm
-$secureBoot = $null
-try { $secureBoot = Confirm-SecureBootUEFI } catch { $secureBoot = $null }
-$fw = $null
-try { $fw = (Get-ComputerInfo).BiosFirmwareType } catch { $fw = $null }
+$timings = @{}
+function Time-Section($name, $block) {
+    $s = [Diagnostics.Stopwatch]::StartNew()
+    $r = & $block
+    $s.Stop()
+    $timings[$name] = [int]$s.ElapsedMilliseconds
+    return $r
+}
+$cpu = Time-Section 'cpu' { Get-CimInstance Win32_Processor | Select-Object -First 1 Name, Architecture, NumberOfCores }
+$cs  = Time-Section 'ram'  { Get-CimInstance Win32_ComputerSystem }
+$disk = Time-Section 'disk' { Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" | Select-Object -First 1 FreeSpace }
+$tpm = Time-Section 'tpm' { Get-CimInstance -Namespace 'root/cimv2/security/microsofttpm' -ClassName Win32_Tpm | Select-Object -First 1 SpecVersion }
+$secureBoot = Time-Section 'secure_boot' { try { Confirm-SecureBootUEFI } catch { $null } }
+$fw = Time-Section 'uefi' { try { (Get-ComputerInfo).BiosFirmwareType } catch { $null } }
 [ordered]@{
   cpu_name = $cpu.Name
   cpu_arch = $cpu.Architecture
   cpu_cores = $cpu.NumberOfCores
   ram_gb = [math]::Round($cs.TotalPhysicalMemory / 1GB, 2)
   disk_free_gb = [math]::Round($disk.FreeSpace / 1GB, 2)
-  tpm_present = [bool]$tpm.TpmPresent
-  tpm_version = ($tpm.TpmVersion -join '.')
+  tpm_present = [bool]$tpm
+  tpm_version = ($tpm.SpecVersion)
   secure_boot = $secureBoot
   firmware = $fw
-} | ConvertTo-Json -Compress
+  timings = $timings
+} | ConvertTo-Json -Compress -Depth 4
 "#;
+        let started = Instant::now();
         let mut cmd = Command::new("powershell");
         cmd.args([
             "-NoProfile",
@@ -59,6 +69,7 @@ try { $fw = (Get-ComputerInfo).BiosFirmwareType } catch { $fw = $null }
         #[cfg(windows)]
         cmd.creation_flags(CREATE_NO_WINDOW);
         let out = cmd.output();
+        let total = started.elapsed().as_millis() as u64;
         match out {
             Ok(o) => {
                 let text = String::from_utf8_lossy(&o.stdout).trim().to_string();
@@ -77,6 +88,19 @@ try { $fw = (Get-ComputerInfo).BiosFirmwareType } catch { $fw = $null }
                         };
                     }
                 };
+                let mut timings = std::collections::BTreeMap::new();
+                if let Some(t) = v.get("timings").and_then(|x| x.as_object()) {
+                    for (k, val) in t {
+                        if let Some(n) = val.as_u64() {
+                            timings.insert(k.clone(), n);
+                        }
+                    }
+                }
+                // Log real per-part times
+                for (k, ms) in &timings {
+                    crate::logger::info("hw", k, "ok", Some(*ms as u128), None, None);
+                }
+                crate::logger::info("hw", "check_end", "ok", Some(total as u128), None, None);
                 Self {
                     cpu_name: v
                         .get("cpu_name")
@@ -105,6 +129,7 @@ try { $fw = (Get-ComputerInfo).BiosFirmwareType } catch { $fw = $null }
                         .and_then(|x| x.as_str())
                         .map(|s| s.eq_ignore_ascii_case("Uefi")),
                     note: None,
+                    timings_ms: timings,
                 }
             }
             Err(e) => Self {
@@ -186,7 +211,7 @@ try { $fw = (Get-ComputerInfo).BiosFirmwareType } catch { $fw = $null }
         self.disk_free_gb >= 64.0
     }
     pub fn tpm_ok(&self) -> bool {
-        self.tpm_present
+        self.tpm_present && self.tpm_version.starts_with("2.")
     }
     pub fn secure_boot_ok(&self) -> bool {
         self.secure_boot.unwrap_or(false)
