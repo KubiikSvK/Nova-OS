@@ -12,14 +12,14 @@ public sealed partial class MainWindow : Window
     private Step _step = Step.Welcome;
     private readonly Dictionary<Step, string> _subtitles = new()
     {
-        [Step.Welcome] = "Klidný průvodce prvním spuštěním. Nic se neinstaluje automaticky — vše je volitelné.",
-        [Step.DeviceCheck] = "Stav zařízení je poctivě nedostupný, dokud není připojen reálný provider.",
-        [Step.RecommendedApps] = "Uživatel sám vybírá aplikace. Instalace přes winget jen po explicitním souhlasu.",
-        [Step.Drivers] = "Ovladače: doporučení z reálné detekce; instalace není implementována.",
-        [Step.Privacy] = "Soukromí a preference — volby se ukládají (připraveno).",
-        [Step.Review] = "Přehled vybraných volitelných operací před spuštěním.",
-        [Step.Progress] = "Žádné skutečné instalace — stav poctivě nedostupný.",
-        [Step.Completion] = "Předání do Control Centeru.",
+        [Step.Welcome] = "Klidny pruvodce prvnim spustenim. Nic se neinstaluje automaticky - vse je volitelne.",
+        [Step.DeviceCheck] = "Stav zarizeni je poctive nedostupny, dokud neni pripojen realny provider.",
+        [Step.RecommendedApps] = "Uzivatel sam vybira aplikace. Instalace pres winget jen po explicitnim souhlasu.",
+        [Step.Drivers] = "Ovladace: doporuceni z realne detekce; instalace neni implementovana.",
+        [Step.Privacy] = "Soukromi a preference - volby se ukladaji (pripraveno).",
+        [Step.Review] = "Prehled vybranych volitelnych operaci pred spustenim.",
+        [Step.Progress] = "Zadne skutecne instalace - stav poctive nedostupny.",
+        [Step.Completion] = "Predani do Control Centru.",
     };
     private readonly Step[] _steps = { Step.Welcome, Step.DeviceCheck, Step.RecommendedApps, Step.Drivers, Step.Privacy, Step.Review, Step.Progress, Step.Completion };
 
@@ -35,14 +35,14 @@ public sealed partial class MainWindow : Window
     {
         StepTitle.Text = _step.ToString() switch
         {
-            "Welcome" => "Vítejte",
-            "DeviceCheck" => "Kontrola zařízení",
-            "RecommendedApps" => "Doporučené aplikace",
-            "Drivers" => "Ovladače",
-            "Privacy" => "Soukromí a preference",
+            "Welcome" => "Vitejte",
+            "DeviceCheck" => "Kontrola zarizeni",
+            "RecommendedApps" => "Doporucene aplikace",
+            "Drivers" => "Ovladace",
+            "Privacy" => "Soukromi a preference",
             "Review" => "Kontrola a souhlas",
-            "Progress" => "Průběh",
-            "Completion" => "Dokončení",
+            "Progress" => "Prubeh",
+            "Completion" => "Dokonceni",
             _ => _step.ToString()
         };
         StepSubtitle.Text = _subtitles[_step];
@@ -55,11 +55,11 @@ public sealed partial class MainWindow : Window
         NextBtn.IsEnabled = _step != Step.Completion;
         if (_step == Step.Completion)
         {
-            NextBtn.Content = "Dokončit";
+            NextBtn.Content = "Dokoncit";
         }
         else
         {
-            NextBtn.Content = "Další";
+            NextBtn.Content = "Dalsi";
         }
     }
 
