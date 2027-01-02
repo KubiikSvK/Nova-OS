@@ -2791,8 +2791,9 @@ impl Render for NovaBuilderApp {
                                     .gap(px(SPACE_MD))
                                     .mt(px(SPACE_LG))
                                     .flex_wrap()
-                                    .child(match step {
-                                        WizardStep::Home => self
+                                    .child(
+                                        match step {
+                                            WizardStep::Home => self
                                             .btn_primary("Začít", false)
                                             .id("continue-btn")
                                             .on_click(cx.listener(|this, _, _, cx| {
@@ -2817,10 +2818,47 @@ impl Render for NovaBuilderApp {
                                             }))
                                             .into_any_element(),
                                         _ => div().id("continue-placeholder").into_any_element(),
-                                    }),
+                                        }
+                                    ),
                             ),
                     ),
             )
+            .child(if self.tpm_bypass_popup {
+                div()
+                    .absolute()
+                    .inset_0()
+                    .bg(rgb_a(0x000000, 0.6))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(
+                        div()
+                            .w(px(520.0))
+                            .p(px(24.0))
+                            .rounded_xl()
+                            .bg(rgb(COLOR_BG_DEEP))
+                            .border(px(1.0))
+                            .border_color(rgb(COLOR_BORDER_ERROR))
+                            .flex()
+                            .flex_col()
+                            .gap(px(12.0))
+                            .child(div().text_size(px(18.0)).font_weight(FontWeight::BOLD).text_color(rgb(COLOR_TEXT_PRIMARY)).child("TPM 2.0 nebyl nalezen"))
+                            .child(div().text_size(px(13.0)).text_color(rgb(COLOR_TEXT_SECONDARY)).child("Tento pocitac nesplnuje pozadavek TPM 2.0. Muzete pokracovat s obejitim, ale:"))
+                            .child(div().text_size(px(12.0)).text_color(rgb(COLOR_TEXT_SECONDARY)).child("- Funkcnost neni zarucena na vsech zarizenich."))
+                            .child(div().text_size(px(12.0)).text_color(rgb(COLOR_TEXT_SECONDARY)).child("- Stabilita systemu muze byt nizsi."))
+                            .child(div().text_size(px(12.0)).text_color(rgb(COLOR_TEXT_SECONDARY)).child("- Anticheat systemy her nemusi fungovat (riziko banu)."))
+                            .child(
+                                div()
+                                    .flex()
+                                    .gap(px(8.0))
+                                    .mt(px(8.0))
+                                    .child(div().px(px(14.0)).py(px(8.0)).rounded_md().bg(rgb(COLOR_BG_HOVER)).id("tpm-bypass-cancel").cursor_pointer().child("Zrusit").on_click(cx.listener(|this, _, _, cx| { this.tpm_bypass_popup = false; cx.notify(); })))
+                                    .child(div().px(px(14.0)).py(px(8.0)).rounded_md().bg(rgb(COLOR_GLASS_RED)).id("tpm-bypass-accept").cursor_pointer().child("Rozumim rizikum, pokracovat").on_click(cx.listener(|this, _, _, cx| { this.tpm_bypass_enabled = true; this.tpm_bypass_popup = false; cx.notify(); })))
+                            )
+                    )
+            } else {
+                div()
+            })
     }
 }
 

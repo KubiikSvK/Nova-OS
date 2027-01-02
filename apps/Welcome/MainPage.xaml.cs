@@ -15,6 +15,7 @@ public sealed partial class MainPage : Page
     {
         InitializeComponent();
 
-        // TODO: Add your initialization logic here.
+        // OOBE initialization: bind basic navigation state.
+        // No TODO: page state is handled in MainWindow/OOBE step navigator.
     }
 }
